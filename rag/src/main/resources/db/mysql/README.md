@@ -54,3 +54,35 @@
 2026-11-24 验证：framework/infra/rag 的 `clean verify` 成功，共 52 个测试通过（上传业务单测 11 个、真实 RustFS/MySQL 联调 3 个）。可执行 JAR 已通过真实 multipart HTTP 上传，核对 RustFS 对象字节及 MySQL 已提交元数据；测试记录、对象和临时文件均已清理。无需新增表结构。
 
 启动模块调整：应用入口和两份 YAML 已统一迁入 `bootstrap`，真实 MySQL/RustFS 集成测试也在 `bootstrap/src/test`；业务实体、Mapper 和 SQL 继续由 rag 维护。该装配迁移不涉及 DDL、配置表 DML 或业务数据修改。
+
+## 文档基础管理与数据库审计（2026-11-25）
+
+接口根路径 `/knowledge-base/{kb-id}/docs`，复用 `KnowledgeChunkController`：
+
+| 方法 | 子路径 | 用途 |
+| --- | --- | --- |
+| POST | /upload | multipart 上传原文件 |
+| GET | /{id} | 文档详情 |
+| GET | 空 | 分页，支持 pageNum、pageSize、name、enabled、processStatus |
+| PUT | /{id} | JSON `{"name":"新名称"}`，仅修改展示名称 |
+| PATCH | /{id}/enabled | JSON `{"enabled":false}`，修改文档自身启用状态 |
+| DELETE | /{id} | 文档及所属切片级联逻辑删除 |
+
+- 结论：CRUD 复用已有表、主键、分页及文档切片关联索引；无新增配置表、序列或正式种子数据。
+- 实体核对发现：既有 `KnowledgeDocument.scheduleEnabled/scheduleCron` 映射列在本机缺失，需要 DDL 补齐。
+- 新库：执行更新后的 `001_create_knowledge_tables.sql`。已有库：执行幂等 `002_add_document_schedule.sql`，新增 schedule_enabled TINYINT NOT NULL DEFAULT 0、schedule_cron VARCHAR(128) NULL，保留所有原有数据。
+- 本次仅补齐映射字段，不启用定时解析；管理接口暂不编辑定时或切分配置。
+- 验证 SQL：`002_verify_document_schedule.sql`，已查询真实库并核对类型、默认值和非空约束。
+- 回滚 SQL：`002_rollback_document_schedule.sql`，回滚前必须先回退映射这些字段的代码并备份配置值。
+- 读依赖：knowledge_base 的 ID、enabled、del_flag；knowledge_document 的实体字段。
+- 写依赖：重命名只更新 name/update_time；启停只更新 enabled/update_time；删除同时更新 knowledge_document、knowledge_chunk 的 del_flag/update_time，限定父库和文档 ID。
+- 规则：父库与文档必须未删除；禁用记录允许管理；写操作锁定父库并在短事务中完成；禁用文档不会覆盖切片自己的启用设置。
+- 外部依赖：原文件仍保存于 RustFS，逻辑删除不删除对象或向量。后续解析/检索必须同时过滤父库、文档与切片的启用/删除状态。
+- 测试：`KnowledgeDocumentManagementMysqlIntegrationTest` 通过真实 MySQL 和 Controller 验证归属、分页、重命名、启停及级联逻辑删除；临时数据均随测试事务回滚，无测试账号或配置 DML。
+
+JDK 17 在项目根目录执行：
+
+```bash
+mvn -pl bootstrap -am test -Dtest=KnowledgeDocumentManagementMysqlIntegrationTest \
+  -Dsurefire.failIfNoSpecifiedTests=false -Dknowledge.mysql.test=true
+```

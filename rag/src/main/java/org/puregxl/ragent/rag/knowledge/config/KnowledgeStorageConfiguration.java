@@ -16,9 +16,9 @@ import software.amazon.awssdk.services.s3.S3Client;
 
 import java.time.Duration;
 
-/** mysql profile 下的 RustFS S3 客户端，构造 Bean 时不访问外部服务。 */
+/** pgsql profile 下的 RustFS S3 客户端，构造 Bean 时不访问外部服务。 */
 @Configuration(proxyBeanMethods = false)
-@Profile("mysql")
+@Profile("pgsql")
 @EnableConfigurationProperties(KnowledgeStorageProperties.class)
 public class KnowledgeStorageConfiguration {
     /** SDK 客户端由 Spring 管理关闭，连接地址和凭据从配置读取。 */

@@ -8,7 +8,7 @@ import org.puregxl.ragent.rag.knowledge.enums.DocumentProcessStatus;
 
 import java.util.Date;
 
-/** 文档上传返回信息，不包含文件二进制或对象存储凭据。 */
+/** 文档上传、详情及分页共用的信息，不包含文件二进制或对象存储凭据。 */
 @Data
 @Builder
 @NoArgsConstructor

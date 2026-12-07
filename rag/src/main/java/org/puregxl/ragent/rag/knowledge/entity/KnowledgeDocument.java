@@ -35,6 +35,16 @@ public class KnowledgeDocument extends BaseKnowledgeEntity {
     /** 原文件 SHA-256 的 64 位十六进制字符串。 */
     private String sha256;
 
+    /**
+     * 是否开启定时拉取：1-启用，0-禁用
+     */
+    private Integer scheduleEnabled;
+
+    /**
+     * 定时表达式（cron）
+     */
+    private String scheduleCron;
+
     /** 文档解析切分状态，新增时为待处理。 */
     private DocumentProcessStatus processStatus = DocumentProcessStatus.PENDING;
 

@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.AsyncHandlerInterceptor;
 
 @Component
-@Profile("mysql")
+@Profile("pgsql")
 public class UserContextInterceptor implements AsyncHandlerInterceptor {
 
     @Override

@@ -9,6 +9,7 @@ import org.puregxl.ragent.rag.knowledge.dto.request.KnowledgeDocumentUploadReque
 import org.puregxl.ragent.rag.knowledge.entity.KnowledgeBase;
 import org.puregxl.ragent.rag.knowledge.entity.KnowledgeDocument;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeBaseMapper;
+import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeChunkMapper;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeDocumentMapper;
 import org.puregxl.ragent.rag.knowledge.service.impl.KnowledgeDocumentServiceImpl;
 import org.puregxl.ragent.rag.knowledge.storage.DocumentStorage;
@@ -26,9 +27,12 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
-/** 上传业务测试：真实读取文件和计算校验值，模拟数据库及外部存储边界。 */
+/**
+ * 上传业务测试：真实读取文件和计算校验值，模拟数据库及外部存储边界。
+ */
 class KnowledgeDocumentServiceTest {
-    @TempDir Path temporaryDirectory;
+    @TempDir
+    Path temporaryDirectory;
     private KnowledgeBaseMapper baseMapper;
     private KnowledgeDocumentMapper documentMapper;
     private DocumentStorage storage;
@@ -44,13 +48,15 @@ class KnowledgeDocumentServiceTest {
         storage = mock(DocumentStorage.class);
         transactionManager = mock(PlatformTransactionManager.class);
         when(transactionManager.getTransaction(any())).thenReturn(new SimpleTransactionStatus());
-        base = new KnowledgeBase(); base.setId(1L); base.setName("测试库");
+        base = new KnowledgeBase();
+        base.setId(1L);
+        base.setName("测试库");
         when(baseMapper.selectById(1L)).thenReturn(base);
         when(baseMapper.selectActiveForUpdate(1L)).thenReturn(base);
         when(documentMapper.insert(any(KnowledgeDocument.class))).thenReturn(1);
         properties = new KnowledgeStorageProperties();
         properties.setTemporaryDirectory(temporaryDirectory);
-        service = new KnowledgeDocumentServiceImpl(baseMapper, documentMapper, storage, properties, transactionManager);
+        service = new KnowledgeDocumentServiceImpl(baseMapper, documentMapper, storage, properties, transactionManager, mock(KnowledgeChunkMapper.class));
     }
 
     @Test
@@ -61,7 +67,9 @@ class KnowledgeDocumentServiceTest {
             return null;
         }).when(storage).upload(anyString(), any(Path.class), anyString());
         KnowledgeDocumentUploadRequest request = new KnowledgeDocumentUploadRequest();
-        request.setName("自定义展示名称"); request.setChunkSize(500); request.setChunkOverlap(50);
+        request.setName("自定义展示名称");
+        request.setChunkSize(500);
+        request.setChunkOverlap(50);
         var result = service.uploadKnowledgeDocument(1L, request, file("example.txt", "hello"));
         assertThat(stored.get()).isEqualTo("hello".getBytes(StandardCharsets.UTF_8));
         assertThat(result.getId()).isNotBlank();
@@ -83,7 +91,7 @@ class KnowledgeDocumentServiceTest {
         for (var file : new MockMultipartFile[]{null, file("empty.txt", ""), file("program.exe", "x"),
                 file("../escape.txt", "x"), file("..\\escape.txt", "x")}) {
             assertThatThrownBy(() -> service.uploadKnowledgeDocument(1L, new KnowledgeDocumentUploadRequest(), file))
-                .isInstanceOf(ClientException.class);
+                    .isInstanceOf(ClientException.class);
         }
         verifyNoInteractions(storage, documentMapper);
     }
@@ -92,10 +100,11 @@ class KnowledgeDocumentServiceTest {
     void rejectsMissingOrDisabledKnowledgeBase() {
         when(baseMapper.selectById(1L)).thenReturn(null);
         assertThatThrownBy(() -> service.uploadKnowledgeDocument(1L, new KnowledgeDocumentUploadRequest(), file("x.txt", "x")))
-            .isInstanceOf(ClientException.class);
-        when(baseMapper.selectById(1L)).thenReturn(base); base.setEnabled(false);
+                .isInstanceOf(ClientException.class);
+        when(baseMapper.selectById(1L)).thenReturn(base);
+        base.setEnabled(false);
         assertThatThrownBy(() -> service.uploadKnowledgeDocument(1L, new KnowledgeDocumentUploadRequest(), file("x.txt", "x")))
-            .isInstanceOf(ClientException.class);
+                .isInstanceOf(ClientException.class);
         verifyNoInteractions(storage, documentMapper);
     }
 
@@ -103,7 +112,7 @@ class KnowledgeDocumentServiceTest {
     void validatesEffectiveOverlapAgainstKnowledgeBaseDefault() {
         base.setChunkSize(50);
         assertThatThrownBy(() -> service.uploadKnowledgeDocument(1L, new KnowledgeDocumentUploadRequest(), file("x.txt", "x")))
-            .isInstanceOf(ClientException.class).hasMessageContaining("重叠");
+                .isInstanceOf(ClientException.class).hasMessageContaining("重叠");
         verifyNoInteractions(storage, documentMapper);
     }
 
@@ -111,7 +120,7 @@ class KnowledgeDocumentServiceTest {
     void deletesUploadedObjectWhenDatabaseInsertFails() throws Exception {
         when(documentMapper.insert(any(KnowledgeDocument.class))).thenThrow(new IllegalStateException("insert failed"));
         assertThatThrownBy(() -> service.uploadKnowledgeDocument(1L, new KnowledgeDocumentUploadRequest(), file("x.txt", "x")))
-            .hasMessageContaining("insert failed");
+                .hasMessageContaining("insert failed");
         verify(storage).delete(anyString());
         verify(transactionManager).rollback(any());
         assertTemporaryFilesRemoved();
@@ -121,7 +130,7 @@ class KnowledgeDocumentServiceTest {
     void rechecksParentAfterStorageUploadAndCompensatesIfDeleted() throws Exception {
         when(baseMapper.selectActiveForUpdate(1L)).thenReturn(null);
         assertThatThrownBy(() -> service.uploadKnowledgeDocument(1L, new KnowledgeDocumentUploadRequest(), file("x.txt", "x")))
-            .isInstanceOf(ClientException.class);
+                .isInstanceOf(ClientException.class);
         verify(storage).delete(anyString());
         verify(documentMapper, never()).insert(any(KnowledgeDocument.class));
         assertTemporaryFilesRemoved();
@@ -131,7 +140,7 @@ class KnowledgeDocumentServiceTest {
     void cleansUpPossibleObjectAfterStorageFailureAndDoesNotInsertDocument() throws Exception {
         doThrow(new IllegalStateException("storage failed")).when(storage).upload(anyString(), any(Path.class), anyString());
         assertThatThrownBy(() -> service.uploadKnowledgeDocument(1L, new KnowledgeDocumentUploadRequest(), file("x.txt", "x")))
-            .hasMessageContaining("storage failed");
+                .hasMessageContaining("storage failed");
         verify(storage).delete(anyString());
         verifyNoInteractions(documentMapper);
         assertTemporaryFilesRemoved();
@@ -141,10 +150,13 @@ class KnowledgeDocumentServiceTest {
     void limitsActualStreamBytesEvenIfReportedSizeIsSmaller() throws Exception {
         properties.setMaxFileSize(DataSize.ofBytes(2));
         MockMultipartFile misleadingFile = new MockMultipartFile("file", "x.txt", "text/plain", new byte[]{1, 2, 3}) {
-            @Override public long getSize() { return 1; }
+            @Override
+            public long getSize() {
+                return 1;
+            }
         };
         assertThatThrownBy(() -> service.uploadKnowledgeDocument(1L, new KnowledgeDocumentUploadRequest(), misleadingFile))
-            .isInstanceOf(ClientException.class).hasMessageContaining("大小");
+                .isInstanceOf(ClientException.class).hasMessageContaining("大小");
         verifyNoInteractions(storage, documentMapper);
         assertTemporaryFilesRemoved();
     }
@@ -154,10 +166,10 @@ class KnowledgeDocumentServiceTest {
         when(documentMapper.insert(any(KnowledgeDocument.class))).thenThrow(new IllegalStateException("insert failed"));
         doThrow(new IllegalStateException("cleanup failed")).when(storage).delete(anyString());
         assertThatThrownBy(() -> service.uploadKnowledgeDocument(1L, new KnowledgeDocumentUploadRequest(), file("x.txt", "x")))
-            .hasMessageContaining("insert failed").satisfies(error -> {
-                assertThat(error.getSuppressed()).hasSize(1);
-                assertThat(error.getSuppressed()[0]).hasMessageContaining("cleanup failed");
-            });
+                .hasMessageContaining("insert failed").satisfies(error -> {
+                    assertThat(error.getSuppressed()).hasSize(1);
+                    assertThat(error.getSuppressed()[0]).hasMessageContaining("cleanup failed");
+                });
         assertTemporaryFilesRemoved();
     }
 
@@ -165,7 +177,7 @@ class KnowledgeDocumentServiceTest {
     void compensatesWhenTransactionCommitFailsAfterInsert() throws Exception {
         doThrow(new IllegalStateException("commit failed")).when(transactionManager).commit(any());
         assertThatThrownBy(() -> service.uploadKnowledgeDocument(1L, new KnowledgeDocumentUploadRequest(), file("x.txt", "x")))
-            .hasMessageContaining("commit failed");
+                .hasMessageContaining("commit failed");
         verify(documentMapper).insert(any(KnowledgeDocument.class));
         verify(storage).delete(anyString());
         assertTemporaryFilesRemoved();
@@ -173,10 +185,12 @@ class KnowledgeDocumentServiceTest {
 
     @Test
     void compensatesWhenKnowledgeBaseBecomesDisabledDuringUpload() throws Exception {
-        KnowledgeBase disabled = new KnowledgeBase(); disabled.setId(1L); disabled.setEnabled(false);
+        KnowledgeBase disabled = new KnowledgeBase();
+        disabled.setId(1L);
+        disabled.setEnabled(false);
         when(baseMapper.selectActiveForUpdate(1L)).thenReturn(disabled);
         assertThatThrownBy(() -> service.uploadKnowledgeDocument(1L, new KnowledgeDocumentUploadRequest(), file("x.txt", "x")))
-            .isInstanceOf(ClientException.class).hasMessageContaining("禁用");
+                .isInstanceOf(ClientException.class).hasMessageContaining("禁用");
         verify(storage).delete(anyString());
         verify(documentMapper, never()).insert(any(KnowledgeDocument.class));
         assertTemporaryFilesRemoved();

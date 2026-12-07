@@ -1,0 +1,1603 @@
+商城导购评测目录 v2
+类目与系列命名参考小米商城（https://www.mi.com/shop）与 Apple Store（https://www.apple.com.cn/store）。本目录为固定评测样本，型号组合、规格、适配关系、价格和库存均为模拟数据。每行对应一个 SKU，价格单位为元，库存单位为件，套装按一件计价，组合购买按标价相加。
+
+手机
+PH01 | REDMI Note 17 Pro | 12GB+256GB，黑色，支持 NFC | 1599元 | 库存8
+PH02 | REDMI Note 17 Pro | 12GB+512GB，黑色，支持 NFC | 1899元 | 库存0
+PH03 | REDMI Note 17 Pro | 12GB+512GB，白色，支持 NFC | 1899元 | 库存3
+PH04 | REDMI K100 | 16GB+512GB，黑色，支持 NFC | 3499元 | 库存2
+IP15-001 | Apple iPhone 15 | 6.1英寸，5G，USB-C，256GB 存储，黑色 | 4999元 | 库存28
+IP15-002 | Apple iPhone 15 | 6.1英寸，5G，USB-C，256GB 存储，白色 | 4999元 | 库存10
+IP15-003 | Apple iPhone 15 | 6.1英寸，5G，USB-C，256GB 存储，蓝色 | 4999元 | 库存32
+IP15-004 | Apple iPhone 15 | 6.1英寸，5G，USB-C，256GB 存储，绿色 | 4999元 | 库存24
+IP15-005 | Apple iPhone 15 | 6.1英寸，5G，USB-C，512GB 存储，黑色 | 5799元 | 库存0
+IP15-006 | Apple iPhone 15 | 6.1英寸，5G，USB-C，512GB 存储，白色 | 5799元 | 库存0
+IP15-007 | Apple iPhone 15 | 6.1英寸，5G，USB-C，512GB 存储，蓝色 | 5799元 | 库存23
+IP15-008 | Apple iPhone 15 | 6.1英寸，5G，USB-C，512GB 存储，绿色 | 5799元 | 库存14
+IP15-009 | Apple iPhone 15 | 6.1英寸，5G，USB-C，1TB 存储，黑色 | 6999元 | 库存14
+IP15-010 | Apple iPhone 15 | 6.1英寸，5G，USB-C，1TB 存储，白色 | 6999元 | 库存30
+IP15-011 | Apple iPhone 15 | 6.1英寸，5G，USB-C，1TB 存储，蓝色 | 6999元 | 库存37
+IP15-012 | Apple iPhone 15 | 6.1英寸，5G，USB-C，1TB 存储，绿色 | 6999元 | 库存19
+IP15Pro-001 | Apple iPhone 15 Pro | 6.3英寸，5G，USB-C，256GB 存储，黑色 | 7499元 | 库存0
+IP15Pro-002 | Apple iPhone 15 Pro | 6.3英寸，5G，USB-C，256GB 存储，白色 | 7499元 | 库存8
+IP15Pro-003 | Apple iPhone 15 Pro | 6.3英寸，5G，USB-C，256GB 存储，蓝色 | 7499元 | 库存12
+IP15Pro-004 | Apple iPhone 15 Pro | 6.3英寸，5G，USB-C，256GB 存储，绿色 | 7499元 | 库存28
+IP15Pro-005 | Apple iPhone 15 Pro | 6.3英寸，5G，USB-C，512GB 存储，黑色 | 8299元 | 库存22
+IP15Pro-006 | Apple iPhone 15 Pro | 6.3英寸，5G，USB-C，512GB 存储，白色 | 8299元 | 库存32
+IP15Pro-007 | Apple iPhone 15 Pro | 6.3英寸，5G，USB-C，512GB 存储，蓝色 | 8299元 | 库存18
+IP15Pro-008 | Apple iPhone 15 Pro | 6.3英寸，5G，USB-C，512GB 存储，绿色 | 8299元 | 库存4
+IP15Pro-009 | Apple iPhone 15 Pro | 6.3英寸，5G，USB-C，1TB 存储，黑色 | 9499元 | 库存36
+IP15Pro-010 | Apple iPhone 15 Pro | 6.3英寸，5G，USB-C，1TB 存储，白色 | 9499元 | 库存8
+IP15Pro-011 | Apple iPhone 15 Pro | 6.3英寸，5G，USB-C，1TB 存储，蓝色 | 9499元 | 库存0
+IP15Pro-012 | Apple iPhone 15 Pro | 6.3英寸，5G，USB-C，1TB 存储，绿色 | 9499元 | 库存1
+IP15ProMax-001 | Apple iPhone 15 Pro Max | 6.9英寸，5G，USB-C，256GB 存储，黑色 | 8999元 | 库存13
+IP15ProMax-002 | Apple iPhone 15 Pro Max | 6.9英寸，5G，USB-C，256GB 存储，白色 | 8999元 | 库存21
+IP15ProMax-003 | Apple iPhone 15 Pro Max | 6.9英寸，5G，USB-C，256GB 存储，蓝色 | 8999元 | 库存30
+IP15ProMax-004 | Apple iPhone 15 Pro Max | 6.9英寸，5G，USB-C，256GB 存储，绿色 | 8999元 | 库存34
+IP15ProMax-005 | Apple iPhone 15 Pro Max | 6.9英寸，5G，USB-C，512GB 存储，黑色 | 9799元 | 库存0
+IP15ProMax-006 | Apple iPhone 15 Pro Max | 6.9英寸，5G，USB-C，512GB 存储，白色 | 9799元 | 库存0
+IP15ProMax-007 | Apple iPhone 15 Pro Max | 6.9英寸，5G，USB-C，512GB 存储，蓝色 | 9799元 | 库存0
+IP15ProMax-008 | Apple iPhone 15 Pro Max | 6.9英寸，5G，USB-C，512GB 存储，绿色 | 9799元 | 库存26
+IP15ProMax-009 | Apple iPhone 15 Pro Max | 6.9英寸，5G，USB-C，1TB 存储，黑色 | 10999元 | 库存8
+IP15ProMax-010 | Apple iPhone 15 Pro Max | 6.9英寸，5G，USB-C，1TB 存储，白色 | 10999元 | 库存4
+IP15ProMax-011 | Apple iPhone 15 Pro Max | 6.9英寸，5G，USB-C，1TB 存储，蓝色 | 10999元 | 库存7
+IP15ProMax-012 | Apple iPhone 15 Pro Max | 6.9英寸，5G，USB-C，1TB 存储，绿色 | 10999元 | 库存16
+IP16-001 | Apple iPhone 16 | 6.1英寸，5G，USB-C，256GB 存储，黑色 | 5499元 | 库存1
+IP16-002 | Apple iPhone 16 | 6.1英寸，5G，USB-C，256GB 存储，白色 | 5499元 | 库存19
+IP16-003 | Apple iPhone 16 | 6.1英寸，5G，USB-C，256GB 存储，蓝色 | 5499元 | 库存32
+IP16-004 | Apple iPhone 16 | 6.1英寸，5G，USB-C，256GB 存储，绿色 | 5499元 | 库存32
+IP16-005 | Apple iPhone 16 | 6.1英寸，5G，USB-C，512GB 存储，黑色 | 6299元 | 库存21
+IP16-006 | Apple iPhone 16 | 6.1英寸，5G，USB-C，512GB 存储，白色 | 6299元 | 库存34
+IP16-007 | Apple iPhone 16 | 6.1英寸，5G，USB-C，512GB 存储，蓝色 | 6299元 | 库存16
+IP16-008 | Apple iPhone 16 | 6.1英寸，5G，USB-C，512GB 存储，绿色 | 6299元 | 库存27
+IP16-009 | Apple iPhone 16 | 6.1英寸，5G，USB-C，1TB 存储，黑色 | 7499元 | 库存32
+IP16-010 | Apple iPhone 16 | 6.1英寸，5G，USB-C，1TB 存储，白色 | 7499元 | 库存4
+IP16-011 | Apple iPhone 16 | 6.1英寸，5G，USB-C，1TB 存储，蓝色 | 7499元 | 库存35
+IP16-012 | Apple iPhone 16 | 6.1英寸，5G，USB-C，1TB 存储，绿色 | 7499元 | 库存21
+IP16Pro-001 | Apple iPhone 16 Pro | 6.3英寸，5G，USB-C，256GB 存储，黑色 | 7999元 | 库存10
+IP16Pro-002 | Apple iPhone 16 Pro | 6.3英寸，5G，USB-C，256GB 存储，白色 | 7999元 | 库存9
+IP16Pro-003 | Apple iPhone 16 Pro | 6.3英寸，5G，USB-C，256GB 存储，蓝色 | 7999元 | 库存0
+IP16Pro-004 | Apple iPhone 16 Pro | 6.3英寸，5G，USB-C，256GB 存储，绿色 | 7999元 | 库存17
+IP16Pro-005 | Apple iPhone 16 Pro | 6.3英寸，5G，USB-C，512GB 存储，黑色 | 8799元 | 库存33
+IP16Pro-006 | Apple iPhone 16 Pro | 6.3英寸，5G，USB-C，512GB 存储，白色 | 8799元 | 库存25
+IP16Pro-007 | Apple iPhone 16 Pro | 6.3英寸，5G，USB-C，512GB 存储，蓝色 | 8799元 | 库存10
+IP16Pro-008 | Apple iPhone 16 Pro | 6.3英寸，5G，USB-C，512GB 存储，绿色 | 8799元 | 库存9
+IP16Pro-009 | Apple iPhone 16 Pro | 6.3英寸，5G，USB-C，1TB 存储，黑色 | 9999元 | 库存0
+IP16Pro-010 | Apple iPhone 16 Pro | 6.3英寸，5G，USB-C，1TB 存储，白色 | 9999元 | 库存18
+IP16Pro-011 | Apple iPhone 16 Pro | 6.3英寸，5G，USB-C，1TB 存储，蓝色 | 9999元 | 库存0
+IP16Pro-012 | Apple iPhone 16 Pro | 6.3英寸，5G，USB-C，1TB 存储，绿色 | 9999元 | 库存37
+IP16ProMax-001 | Apple iPhone 16 Pro Max | 6.9英寸，5G，USB-C，256GB 存储，黑色 | 9499元 | 库存11
+IP16ProMax-002 | Apple iPhone 16 Pro Max | 6.9英寸，5G，USB-C，256GB 存储，白色 | 9499元 | 库存3
+IP16ProMax-003 | Apple iPhone 16 Pro Max | 6.9英寸，5G，USB-C，256GB 存储，蓝色 | 9499元 | 库存21
+IP16ProMax-004 | Apple iPhone 16 Pro Max | 6.9英寸，5G，USB-C，256GB 存储，绿色 | 9499元 | 库存28
+IP16ProMax-005 | Apple iPhone 16 Pro Max | 6.9英寸，5G，USB-C，512GB 存储，黑色 | 10299元 | 库存0
+IP16ProMax-006 | Apple iPhone 16 Pro Max | 6.9英寸，5G，USB-C，512GB 存储，白色 | 10299元 | 库存35
+IP16ProMax-007 | Apple iPhone 16 Pro Max | 6.9英寸，5G，USB-C，512GB 存储，蓝色 | 10299元 | 库存37
+IP16ProMax-008 | Apple iPhone 16 Pro Max | 6.9英寸，5G，USB-C，512GB 存储，绿色 | 10299元 | 库存31
+IP16ProMax-009 | Apple iPhone 16 Pro Max | 6.9英寸，5G，USB-C，1TB 存储，黑色 | 11499元 | 库存14
+IP16ProMax-010 | Apple iPhone 16 Pro Max | 6.9英寸，5G，USB-C，1TB 存储，白色 | 11499元 | 库存0
+IP16ProMax-011 | Apple iPhone 16 Pro Max | 6.9英寸，5G，USB-C，1TB 存储，蓝色 | 11499元 | 库存5
+IP16ProMax-012 | Apple iPhone 16 Pro Max | 6.9英寸，5G，USB-C，1TB 存储，绿色 | 11499元 | 库存1
+IP17-001 | Apple iPhone 17 | 6.1英寸，5G，USB-C，256GB 存储，黑色 | 5999元 | 库存19
+IP17-002 | Apple iPhone 17 | 6.1英寸，5G，USB-C，256GB 存储，白色 | 5999元 | 库存17
+IP17-003 | Apple iPhone 17 | 6.1英寸，5G，USB-C，256GB 存储，蓝色 | 5999元 | 库存0
+IP17-004 | Apple iPhone 17 | 6.1英寸，5G，USB-C，256GB 存储，绿色 | 5999元 | 库存28
+IP17-005 | Apple iPhone 17 | 6.1英寸，5G，USB-C，512GB 存储，黑色 | 6799元 | 库存26
+IP17-006 | Apple iPhone 17 | 6.1英寸，5G，USB-C，512GB 存储，白色 | 6799元 | 库存6
+IP17-007 | Apple iPhone 17 | 6.1英寸，5G，USB-C，512GB 存储，蓝色 | 6799元 | 库存4
+IP17-008 | Apple iPhone 17 | 6.1英寸，5G，USB-C，512GB 存储，绿色 | 6799元 | 库存15
+IP17-009 | Apple iPhone 17 | 6.1英寸，5G，USB-C，1TB 存储，黑色 | 7999元 | 库存0
+IP17-010 | Apple iPhone 17 | 6.1英寸，5G，USB-C，1TB 存储，白色 | 7999元 | 库存0
+IP17-011 | Apple iPhone 17 | 6.1英寸，5G，USB-C，1TB 存储，蓝色 | 7999元 | 库存30
+IP17-012 | Apple iPhone 17 | 6.1英寸，5G，USB-C，1TB 存储，绿色 | 7999元 | 库存31
+IP17Pro-001 | Apple iPhone 17 Pro | 6.3英寸，5G，USB-C，256GB 存储，黑色 | 8499元 | 库存0
+IP17Pro-002 | Apple iPhone 17 Pro | 6.3英寸，5G，USB-C，256GB 存储，白色 | 8499元 | 库存0
+IP17Pro-003 | Apple iPhone 17 Pro | 6.3英寸，5G，USB-C，256GB 存储，蓝色 | 8499元 | 库存26
+IP17Pro-004 | Apple iPhone 17 Pro | 6.3英寸，5G，USB-C，256GB 存储，绿色 | 8499元 | 库存21
+IP17Pro-005 | Apple iPhone 17 Pro | 6.3英寸，5G，USB-C，512GB 存储，黑色 | 9299元 | 库存14
+IP17Pro-006 | Apple iPhone 17 Pro | 6.3英寸，5G，USB-C，512GB 存储，白色 | 9299元 | 库存26
+IP17Pro-007 | Apple iPhone 17 Pro | 6.3英寸，5G，USB-C，512GB 存储，蓝色 | 9299元 | 库存1
+IP17Pro-008 | Apple iPhone 17 Pro | 6.3英寸，5G，USB-C，512GB 存储，绿色 | 9299元 | 库存0
+IP17Pro-009 | Apple iPhone 17 Pro | 6.3英寸，5G，USB-C，1TB 存储，黑色 | 10499元 | 库存30
+IP17Pro-010 | Apple iPhone 17 Pro | 6.3英寸，5G，USB-C，1TB 存储，白色 | 10499元 | 库存37
+IP17Pro-011 | Apple iPhone 17 Pro | 6.3英寸，5G，USB-C，1TB 存储，蓝色 | 10499元 | 库存5
+IP17Pro-012 | Apple iPhone 17 Pro | 6.3英寸，5G，USB-C，1TB 存储，绿色 | 10499元 | 库存30
+IP17ProMax-001 | Apple iPhone 17 Pro Max | 6.9英寸，5G，USB-C，256GB 存储，黑色 | 9999元 | 库存4
+IP17ProMax-002 | Apple iPhone 17 Pro Max | 6.9英寸，5G，USB-C，256GB 存储，白色 | 9999元 | 库存0
+IP17ProMax-003 | Apple iPhone 17 Pro Max | 6.9英寸，5G，USB-C，256GB 存储，蓝色 | 9999元 | 库存33
+IP17ProMax-004 | Apple iPhone 17 Pro Max | 6.9英寸，5G，USB-C，256GB 存储，绿色 | 9999元 | 库存34
+IP17ProMax-005 | Apple iPhone 17 Pro Max | 6.9英寸，5G，USB-C，512GB 存储，黑色 | 10799元 | 库存25
+IP17ProMax-006 | Apple iPhone 17 Pro Max | 6.9英寸，5G，USB-C，512GB 存储，白色 | 10799元 | 库存0
+IP17ProMax-007 | Apple iPhone 17 Pro Max | 6.9英寸，5G，USB-C，512GB 存储，蓝色 | 10799元 | 库存20
+IP17ProMax-008 | Apple iPhone 17 Pro Max | 6.9英寸，5G，USB-C，512GB 存储，绿色 | 10799元 | 库存0
+IP17ProMax-009 | Apple iPhone 17 Pro Max | 6.9英寸，5G，USB-C，1TB 存储，黑色 | 11999元 | 库存0
+IP17ProMax-010 | Apple iPhone 17 Pro Max | 6.9英寸，5G，USB-C，1TB 存储，白色 | 11999元 | 库存0
+IP17ProMax-011 | Apple iPhone 17 Pro Max | 6.9英寸，5G，USB-C，1TB 存储，蓝色 | 11999元 | 库存31
+IP17ProMax-012 | Apple iPhone 17 Pro Max | 6.9英寸，5G，USB-C，1TB 存储，绿色 | 11999元 | 库存27
+MP10-001 | Xiaomi 14 | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 3499元 | 库存17
+MP10-002 | Xiaomi 14 | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 3499元 | 库存0
+MP10-003 | Xiaomi 14 | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 3499元 | 库存19
+MP10-004 | Xiaomi 14 | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 3499元 | 库存24
+MP10-005 | Xiaomi 14 | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 3799元 | 库存5
+MP10-006 | Xiaomi 14 | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 3799元 | 库存31
+MP10-007 | Xiaomi 14 | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 3799元 | 库存19
+MP10-008 | Xiaomi 14 | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 3799元 | 库存36
+MP10-009 | Xiaomi 14 | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 4149元 | 库存8
+MP10-010 | Xiaomi 14 | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 4149元 | 库存5
+MP10-011 | Xiaomi 14 | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 4149元 | 库存35
+MP10-012 | Xiaomi 14 | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 4149元 | 库存17
+MP11-001 | Xiaomi 14 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 4099元 | 库存11
+MP11-002 | Xiaomi 14 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 4099元 | 库存0
+MP11-003 | Xiaomi 14 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 4099元 | 库存14
+MP11-004 | Xiaomi 14 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 4099元 | 库存12
+MP11-005 | Xiaomi 14 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 4399元 | 库存34
+MP11-006 | Xiaomi 14 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 4399元 | 库存22
+MP11-007 | Xiaomi 14 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 4399元 | 库存3
+MP11-008 | Xiaomi 14 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 4399元 | 库存32
+MP11-009 | Xiaomi 14 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 4749元 | 库存28
+MP11-010 | Xiaomi 14 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 4749元 | 库存21
+MP11-011 | Xiaomi 14 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 4749元 | 库存2
+MP11-012 | Xiaomi 14 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 4749元 | 库存0
+MP12-001 | Xiaomi 15 | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 3519元 | 库存18
+MP12-002 | Xiaomi 15 | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 3519元 | 库存34
+MP12-003 | Xiaomi 15 | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 3519元 | 库存0
+MP12-004 | Xiaomi 15 | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 3519元 | 库存27
+MP12-005 | Xiaomi 15 | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 3819元 | 库存28
+MP12-006 | Xiaomi 15 | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 3819元 | 库存34
+MP12-007 | Xiaomi 15 | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 3819元 | 库存4
+MP12-008 | Xiaomi 15 | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 3819元 | 库存27
+MP12-009 | Xiaomi 15 | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 4169元 | 库存35
+MP12-010 | Xiaomi 15 | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 4169元 | 库存2
+MP12-011 | Xiaomi 15 | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 4169元 | 库存0
+MP12-012 | Xiaomi 15 | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 4169元 | 库存31
+MP13-001 | Xiaomi 15 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 4119元 | 库存9
+MP13-002 | Xiaomi 15 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 4119元 | 库存0
+MP13-003 | Xiaomi 15 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 4119元 | 库存0
+MP13-004 | Xiaomi 15 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 4119元 | 库存7
+MP13-005 | Xiaomi 15 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 4419元 | 库存12
+MP13-006 | Xiaomi 15 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 4419元 | 库存10
+MP13-007 | Xiaomi 15 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 4419元 | 库存5
+MP13-008 | Xiaomi 15 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 4419元 | 库存24
+MP13-009 | Xiaomi 15 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 4769元 | 库存1
+MP13-010 | Xiaomi 15 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 4769元 | 库存23
+MP13-011 | Xiaomi 15 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 4769元 | 库存19
+MP13-012 | Xiaomi 15 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 4769元 | 库存20
+MP14-001 | Xiaomi 17 | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 3559元 | 库存0
+MP14-002 | Xiaomi 17 | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 3559元 | 库存0
+MP14-003 | Xiaomi 17 | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 3559元 | 库存11
+MP14-004 | Xiaomi 17 | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 3559元 | 库存1
+MP14-005 | Xiaomi 17 | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 3859元 | 库存17
+MP14-006 | Xiaomi 17 | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 3859元 | 库存28
+MP14-007 | Xiaomi 17 | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 3859元 | 库存18
+MP14-008 | Xiaomi 17 | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 3859元 | 库存10
+MP14-009 | Xiaomi 17 | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 4209元 | 库存0
+MP14-010 | Xiaomi 17 | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 4209元 | 库存20
+MP14-011 | Xiaomi 17 | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 4209元 | 库存31
+MP14-012 | Xiaomi 17 | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 4209元 | 库存0
+MP15-001 | Xiaomi 17 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 4159元 | 库存5
+MP15-002 | Xiaomi 17 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 4159元 | 库存1
+MP15-003 | Xiaomi 17 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 4159元 | 库存15
+MP15-004 | Xiaomi 17 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 4159元 | 库存32
+MP15-005 | Xiaomi 17 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 4459元 | 库存0
+MP15-006 | Xiaomi 17 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 4459元 | 库存25
+MP15-007 | Xiaomi 17 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 4459元 | 库存36
+MP15-008 | Xiaomi 17 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 4459元 | 库存23
+MP15-009 | Xiaomi 17 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 4809元 | 库存18
+MP15-010 | Xiaomi 17 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 4809元 | 库存5
+MP15-011 | Xiaomi 17 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 4809元 | 库存17
+MP15-012 | Xiaomi 17 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 4809元 | 库存0
+MP16-001 | REDMI K70 | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 2399元 | 库存36
+MP16-002 | REDMI K70 | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 2399元 | 库存32
+MP16-003 | REDMI K70 | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 2399元 | 库存20
+MP16-004 | REDMI K70 | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 2399元 | 库存31
+MP16-005 | REDMI K70 | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 2699元 | 库存5
+MP16-006 | REDMI K70 | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 2699元 | 库存9
+MP16-007 | REDMI K70 | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 2699元 | 库存0
+MP16-008 | REDMI K70 | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 2699元 | 库存8
+MP16-009 | REDMI K70 | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 3049元 | 库存34
+MP16-010 | REDMI K70 | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 3049元 | 库存29
+MP16-011 | REDMI K70 | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 3049元 | 库存25
+MP16-012 | REDMI K70 | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 3049元 | 库存31
+MP17-001 | REDMI K70 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 2999元 | 库存9
+MP17-002 | REDMI K70 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 2999元 | 库存6
+MP17-003 | REDMI K70 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 2999元 | 库存16
+MP17-004 | REDMI K70 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 2999元 | 库存0
+MP17-005 | REDMI K70 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 3299元 | 库存17
+MP17-006 | REDMI K70 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 3299元 | 库存5
+MP17-007 | REDMI K70 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 3299元 | 库存19
+MP17-008 | REDMI K70 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 3299元 | 库存20
+MP17-009 | REDMI K70 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 3649元 | 库存24
+MP17-010 | REDMI K70 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 3649元 | 库存17
+MP17-011 | REDMI K70 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 3649元 | 库存28
+MP17-012 | REDMI K70 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 3649元 | 库存7
+MP18-001 | REDMI K80 | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 2599元 | 库存31
+MP18-002 | REDMI K80 | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 2599元 | 库存12
+MP18-003 | REDMI K80 | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 2599元 | 库存34
+MP18-004 | REDMI K80 | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 2599元 | 库存0
+MP18-005 | REDMI K80 | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 2899元 | 库存17
+MP18-006 | REDMI K80 | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 2899元 | 库存23
+MP18-007 | REDMI K80 | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 2899元 | 库存12
+MP18-008 | REDMI K80 | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 2899元 | 库存13
+MP18-009 | REDMI K80 | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 3249元 | 库存6
+MP18-010 | REDMI K80 | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 3249元 | 库存22
+MP18-011 | REDMI K80 | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 3249元 | 库存27
+MP18-012 | REDMI K80 | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 3249元 | 库存0
+MP19-001 | REDMI K80 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 3199元 | 库存32
+MP19-002 | REDMI K80 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 3199元 | 库存32
+MP19-003 | REDMI K80 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 3199元 | 库存19
+MP19-004 | REDMI K80 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 3199元 | 库存25
+MP19-005 | REDMI K80 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 3499元 | 库存15
+MP19-006 | REDMI K80 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 3499元 | 库存18
+MP19-007 | REDMI K80 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 3499元 | 库存23
+MP19-008 | REDMI K80 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 3499元 | 库存2
+MP19-009 | REDMI K80 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 3849元 | 库存30
+MP19-010 | REDMI K80 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 3849元 | 库存23
+MP19-011 | REDMI K80 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 3849元 | 库存36
+MP19-012 | REDMI K80 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 3849元 | 库存2
+MP20-001 | REDMI K90 | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 2799元 | 库存0
+MP20-002 | REDMI K90 | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 2799元 | 库存31
+MP20-003 | REDMI K90 | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 2799元 | 库存15
+MP20-004 | REDMI K90 | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 2799元 | 库存0
+MP20-005 | REDMI K90 | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 3099元 | 库存0
+MP20-006 | REDMI K90 | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 3099元 | 库存8
+MP20-007 | REDMI K90 | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 3099元 | 库存1
+MP20-008 | REDMI K90 | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 3099元 | 库存0
+MP20-009 | REDMI K90 | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 3449元 | 库存18
+MP20-010 | REDMI K90 | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 3449元 | 库存24
+MP20-011 | REDMI K90 | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 3449元 | 库存7
+MP20-012 | REDMI K90 | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 3449元 | 库存15
+MP21-001 | REDMI K90 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 3399元 | 库存0
+MP21-002 | REDMI K90 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 3399元 | 库存20
+MP21-003 | REDMI K90 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 3399元 | 库存11
+MP21-004 | REDMI K90 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 3399元 | 库存0
+MP21-005 | REDMI K90 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 3699元 | 库存26
+MP21-006 | REDMI K90 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 3699元 | 库存14
+MP21-007 | REDMI K90 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 3699元 | 库存0
+MP21-008 | REDMI K90 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 3699元 | 库存24
+MP21-009 | REDMI K90 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 4049元 | 库存24
+MP21-010 | REDMI K90 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 4049元 | 库存7
+MP21-011 | REDMI K90 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 4049元 | 库存29
+MP21-012 | REDMI K90 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 4049元 | 库存17
+MP22-001 | REDMI Note 13 | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 1199元 | 库存16
+MP22-002 | REDMI Note 13 | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 1199元 | 库存19
+MP22-003 | REDMI Note 13 | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 1199元 | 库存3
+MP22-004 | REDMI Note 13 | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 1199元 | 库存0
+MP22-005 | REDMI Note 13 | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 1499元 | 库存33
+MP22-006 | REDMI Note 13 | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 1499元 | 库存0
+MP22-007 | REDMI Note 13 | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 1499元 | 库存36
+MP22-008 | REDMI Note 13 | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 1499元 | 库存0
+MP22-009 | REDMI Note 13 | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 1849元 | 库存0
+MP22-010 | REDMI Note 13 | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 1849元 | 库存30
+MP22-011 | REDMI Note 13 | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 1849元 | 库存0
+MP22-012 | REDMI Note 13 | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 1849元 | 库存5
+MP23-001 | REDMI Note 13 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 1799元 | 库存12
+MP23-002 | REDMI Note 13 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 1799元 | 库存36
+MP23-003 | REDMI Note 13 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 1799元 | 库存0
+MP23-004 | REDMI Note 13 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 1799元 | 库存3
+MP23-005 | REDMI Note 13 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 2099元 | 库存29
+MP23-006 | REDMI Note 13 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 2099元 | 库存0
+MP23-007 | REDMI Note 13 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 2099元 | 库存30
+MP23-008 | REDMI Note 13 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 2099元 | 库存16
+MP23-009 | REDMI Note 13 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 2449元 | 库存10
+MP23-010 | REDMI Note 13 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 2449元 | 库存19
+MP23-011 | REDMI Note 13 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 2449元 | 库存37
+MP23-012 | REDMI Note 13 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 2449元 | 库存5
+MP24-001 | REDMI Note 14 | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 1219元 | 库存0
+MP24-002 | REDMI Note 14 | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 1219元 | 库存10
+MP24-003 | REDMI Note 14 | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 1219元 | 库存29
+MP24-004 | REDMI Note 14 | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 1219元 | 库存4
+MP24-005 | REDMI Note 14 | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 1519元 | 库存34
+MP24-006 | REDMI Note 14 | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 1519元 | 库存22
+MP24-007 | REDMI Note 14 | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 1519元 | 库存22
+MP24-008 | REDMI Note 14 | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 1519元 | 库存34
+MP24-009 | REDMI Note 14 | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 1869元 | 库存14
+MP24-010 | REDMI Note 14 | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 1869元 | 库存6
+MP24-011 | REDMI Note 14 | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 1869元 | 库存27
+MP24-012 | REDMI Note 14 | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 1869元 | 库存21
+MP25-001 | REDMI Note 14 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 1819元 | 库存16
+MP25-002 | REDMI Note 14 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 1819元 | 库存35
+MP25-003 | REDMI Note 14 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 1819元 | 库存26
+MP25-004 | REDMI Note 14 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 1819元 | 库存33
+MP25-005 | REDMI Note 14 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 2119元 | 库存35
+MP25-006 | REDMI Note 14 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 2119元 | 库存33
+MP25-007 | REDMI Note 14 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 2119元 | 库存15
+MP25-008 | REDMI Note 14 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 2119元 | 库存21
+MP25-009 | REDMI Note 14 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 2469元 | 库存4
+MP25-010 | REDMI Note 14 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 2469元 | 库存25
+MP25-011 | REDMI Note 14 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 2469元 | 库存28
+MP25-012 | REDMI Note 14 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 2469元 | 库存11
+MP26-001 | REDMI Note 15 | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 1239元 | 库存3
+MP26-002 | REDMI Note 15 | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 1239元 | 库存25
+MP26-003 | REDMI Note 15 | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 1239元 | 库存8
+MP26-004 | REDMI Note 15 | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 1239元 | 库存35
+MP26-005 | REDMI Note 15 | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 1539元 | 库存14
+MP26-006 | REDMI Note 15 | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 1539元 | 库存32
+MP26-007 | REDMI Note 15 | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 1539元 | 库存10
+MP26-008 | REDMI Note 15 | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 1539元 | 库存20
+MP26-009 | REDMI Note 15 | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 1889元 | 库存28
+MP26-010 | REDMI Note 15 | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 1889元 | 库存16
+MP26-011 | REDMI Note 15 | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 1889元 | 库存5
+MP26-012 | REDMI Note 15 | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 1889元 | 库存2
+MP27-001 | REDMI Note 15 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 1839元 | 库存15
+MP27-002 | REDMI Note 15 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 1839元 | 库存23
+MP27-003 | REDMI Note 15 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 1839元 | 库存6
+MP27-004 | REDMI Note 15 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 1839元 | 库存16
+MP27-005 | REDMI Note 15 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 2139元 | 库存22
+MP27-006 | REDMI Note 15 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 2139元 | 库存24
+MP27-007 | REDMI Note 15 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 2139元 | 库存4
+MP27-008 | REDMI Note 15 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 2139元 | 库存2
+MP27-009 | REDMI Note 15 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 2489元 | 库存10
+MP27-010 | REDMI Note 15 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 2489元 | 库存0
+MP27-011 | REDMI Note 15 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 2489元 | 库存2
+MP27-012 | REDMI Note 15 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 2489元 | 库存24
+MP28-001 | REDMI Turbo 3 | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 1799元 | 库存15
+MP28-002 | REDMI Turbo 3 | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 1799元 | 库存2
+MP28-003 | REDMI Turbo 3 | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 1799元 | 库存0
+MP28-004 | REDMI Turbo 3 | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 1799元 | 库存32
+MP28-005 | REDMI Turbo 3 | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 2099元 | 库存8
+MP28-006 | REDMI Turbo 3 | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 2099元 | 库存11
+MP28-007 | REDMI Turbo 3 | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 2099元 | 库存30
+MP28-008 | REDMI Turbo 3 | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 2099元 | 库存29
+MP28-009 | REDMI Turbo 3 | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 2449元 | 库存31
+MP28-010 | REDMI Turbo 3 | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 2449元 | 库存12
+MP28-011 | REDMI Turbo 3 | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 2449元 | 库存15
+MP28-012 | REDMI Turbo 3 | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 2449元 | 库存0
+MP29-001 | REDMI Turbo 3 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 2399元 | 库存23
+MP29-002 | REDMI Turbo 3 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 2399元 | 库存14
+MP29-003 | REDMI Turbo 3 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 2399元 | 库存23
+MP29-004 | REDMI Turbo 3 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 2399元 | 库存4
+MP29-005 | REDMI Turbo 3 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 2699元 | 库存6
+MP29-006 | REDMI Turbo 3 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 2699元 | 库存37
+MP29-007 | REDMI Turbo 3 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 2699元 | 库存25
+MP29-008 | REDMI Turbo 3 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 2699元 | 库存11
+MP29-009 | REDMI Turbo 3 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 3049元 | 库存0
+MP29-010 | REDMI Turbo 3 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 3049元 | 库存0
+MP29-011 | REDMI Turbo 3 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 3049元 | 库存13
+MP29-012 | REDMI Turbo 3 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 3049元 | 库存34
+MP30-001 | REDMI Turbo 4 | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 1819元 | 库存30
+MP30-002 | REDMI Turbo 4 | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 1819元 | 库存10
+MP30-003 | REDMI Turbo 4 | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 1819元 | 库存21
+MP30-004 | REDMI Turbo 4 | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 1819元 | 库存20
+MP30-005 | REDMI Turbo 4 | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 2119元 | 库存0
+MP30-006 | REDMI Turbo 4 | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 2119元 | 库存15
+MP30-007 | REDMI Turbo 4 | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 2119元 | 库存8
+MP30-008 | REDMI Turbo 4 | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 2119元 | 库存18
+MP30-009 | REDMI Turbo 4 | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 2469元 | 库存20
+MP30-010 | REDMI Turbo 4 | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 2469元 | 库存0
+MP30-011 | REDMI Turbo 4 | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 2469元 | 库存10
+MP30-012 | REDMI Turbo 4 | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 2469元 | 库存33
+MP31-001 | REDMI Turbo 4 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 2419元 | 库存10
+MP31-002 | REDMI Turbo 4 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 2419元 | 库存0
+MP31-003 | REDMI Turbo 4 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 2419元 | 库存31
+MP31-004 | REDMI Turbo 4 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 2419元 | 库存9
+MP31-005 | REDMI Turbo 4 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 2719元 | 库存8
+MP31-006 | REDMI Turbo 4 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 2719元 | 库存9
+MP31-007 | REDMI Turbo 4 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 2719元 | 库存32
+MP31-008 | REDMI Turbo 4 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 2719元 | 库存13
+MP31-009 | REDMI Turbo 4 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 3069元 | 库存1
+MP31-010 | REDMI Turbo 4 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 3069元 | 库存16
+MP31-011 | REDMI Turbo 4 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 3069元 | 库存31
+MP31-012 | REDMI Turbo 4 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 3069元 | 库存1
+MP32-001 | REDMI Turbo 5 | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 1839元 | 库存5
+MP32-002 | REDMI Turbo 5 | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 1839元 | 库存34
+MP32-003 | REDMI Turbo 5 | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 1839元 | 库存24
+MP32-004 | REDMI Turbo 5 | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 1839元 | 库存7
+MP32-005 | REDMI Turbo 5 | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 2139元 | 库存16
+MP32-006 | REDMI Turbo 5 | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 2139元 | 库存30
+MP32-007 | REDMI Turbo 5 | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 2139元 | 库存15
+MP32-008 | REDMI Turbo 5 | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 2139元 | 库存35
+MP32-009 | REDMI Turbo 5 | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 2489元 | 库存18
+MP32-010 | REDMI Turbo 5 | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 2489元 | 库存22
+MP32-011 | REDMI Turbo 5 | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 2489元 | 库存5
+MP32-012 | REDMI Turbo 5 | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 2489元 | 库存7
+MP33-001 | REDMI Turbo 5 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，黑色 | 2439元 | 库存33
+MP33-002 | REDMI Turbo 5 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，白色 | 2439元 | 库存13
+MP33-003 | REDMI Turbo 5 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，蓝色 | 2439元 | 库存0
+MP33-004 | REDMI Turbo 5 Pro | 5G，双卡双待，支持 NFC，12GB+256GB，绿色 | 2439元 | 库存4
+MP33-005 | REDMI Turbo 5 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，黑色 | 2739元 | 库存0
+MP33-006 | REDMI Turbo 5 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，白色 | 2739元 | 库存19
+MP33-007 | REDMI Turbo 5 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，蓝色 | 2739元 | 库存6
+MP33-008 | REDMI Turbo 5 Pro | 5G，双卡双待，支持 NFC，12GB+512GB，绿色 | 2739元 | 库存36
+MP33-009 | REDMI Turbo 5 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，黑色 | 3089元 | 库存20
+MP33-010 | REDMI Turbo 5 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，白色 | 3089元 | 库存2
+MP33-011 | REDMI Turbo 5 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，蓝色 | 3089元 | 库存24
+MP33-012 | REDMI Turbo 5 Pro | 5G，双卡双待，支持 NFC，16GB+1TB，绿色 | 3089元 | 库存32
+
+平板
+TB01 | Xiaomi Pad 9 | 8GB+256GB，Wi-Fi 版，适配键盘 KB01 | 3199元 | 库存5
+TB02 | Xiaomi Pad 9 Pro | 12GB+256GB，Wi-Fi 版，适配键盘 KB02 | 3999元 | 库存4
+TB03 | REDMI Pad 2 SE | 6GB+128GB，Wi-Fi 版，未列出适配键盘 | 1399元 | 库存6
+PD01-001 | Apple iPad mini（8.3英寸） | 8.3英寸，USB-C，256GB 存储，Wi-Fi 版，银色 | 3499元 | 库存10
+PD01-002 | Apple iPad mini（8.3英寸） | 8.3英寸，USB-C，256GB 存储，Wi-Fi 版，深空灰色 | 3499元 | 库存7
+PD01-003 | Apple iPad mini（8.3英寸） | 8.3英寸，USB-C，256GB 存储，无线局域网 + 蜂窝网络版，银色 | 4599元 | 库存22
+PD01-004 | Apple iPad mini（8.3英寸） | 8.3英寸，USB-C，256GB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 4599元 | 库存4
+PD01-005 | Apple iPad mini（8.3英寸） | 8.3英寸，USB-C，512GB 存储，Wi-Fi 版，银色 | 4299元 | 库存5
+PD01-006 | Apple iPad mini（8.3英寸） | 8.3英寸，USB-C，512GB 存储，Wi-Fi 版，深空灰色 | 4299元 | 库存7
+PD01-007 | Apple iPad mini（8.3英寸） | 8.3英寸，USB-C，512GB 存储，无线局域网 + 蜂窝网络版，银色 | 5399元 | 库存0
+PD01-008 | Apple iPad mini（8.3英寸） | 8.3英寸，USB-C，512GB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 5399元 | 库存20
+PD01-009 | Apple iPad mini（8.3英寸） | 8.3英寸，USB-C，1TB 存储，Wi-Fi 版，银色 | 5499元 | 库存26
+PD01-010 | Apple iPad mini（8.3英寸） | 8.3英寸，USB-C，1TB 存储，Wi-Fi 版，深空灰色 | 5499元 | 库存1
+PD01-011 | Apple iPad mini（8.3英寸） | 8.3英寸，USB-C，1TB 存储，无线局域网 + 蜂窝网络版，银色 | 6599元 | 库存30
+PD01-012 | Apple iPad mini（8.3英寸） | 8.3英寸，USB-C，1TB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 6599元 | 库存21
+PD02-001 | Apple iPad（11英寸） | 11英寸，USB-C，256GB 存储，Wi-Fi 版，银色 | 2999元 | 库存7
+PD02-002 | Apple iPad（11英寸） | 11英寸，USB-C，256GB 存储，Wi-Fi 版，深空灰色 | 2999元 | 库存32
+PD02-003 | Apple iPad（11英寸） | 11英寸，USB-C，256GB 存储，无线局域网 + 蜂窝网络版，银色 | 4099元 | 库存6
+PD02-004 | Apple iPad（11英寸） | 11英寸，USB-C，256GB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 4099元 | 库存30
+PD02-005 | Apple iPad（11英寸） | 11英寸，USB-C，512GB 存储，Wi-Fi 版，银色 | 3799元 | 库存11
+PD02-006 | Apple iPad（11英寸） | 11英寸，USB-C，512GB 存储，Wi-Fi 版，深空灰色 | 3799元 | 库存20
+PD02-007 | Apple iPad（11英寸） | 11英寸，USB-C，512GB 存储，无线局域网 + 蜂窝网络版，银色 | 4899元 | 库存5
+PD02-008 | Apple iPad（11英寸） | 11英寸，USB-C，512GB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 4899元 | 库存33
+PD02-009 | Apple iPad（11英寸） | 11英寸，USB-C，1TB 存储，Wi-Fi 版，银色 | 4999元 | 库存30
+PD02-010 | Apple iPad（11英寸） | 11英寸，USB-C，1TB 存储，Wi-Fi 版，深空灰色 | 4999元 | 库存32
+PD02-011 | Apple iPad（11英寸） | 11英寸，USB-C，1TB 存储，无线局域网 + 蜂窝网络版，银色 | 6099元 | 库存5
+PD02-012 | Apple iPad（11英寸） | 11英寸，USB-C，1TB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 6099元 | 库存9
+PD03-001 | Apple iPad Air（11英寸） | 11英寸，USB-C，256GB 存储，Wi-Fi 版，银色 | 4499元 | 库存36
+PD03-002 | Apple iPad Air（11英寸） | 11英寸，USB-C，256GB 存储，Wi-Fi 版，深空灰色 | 4499元 | 库存34
+PD03-003 | Apple iPad Air（11英寸） | 11英寸，USB-C，256GB 存储，无线局域网 + 蜂窝网络版，银色 | 5599元 | 库存6
+PD03-004 | Apple iPad Air（11英寸） | 11英寸，USB-C，256GB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 5599元 | 库存34
+PD03-005 | Apple iPad Air（11英寸） | 11英寸，USB-C，512GB 存储，Wi-Fi 版，银色 | 5299元 | 库存2
+PD03-006 | Apple iPad Air（11英寸） | 11英寸，USB-C，512GB 存储，Wi-Fi 版，深空灰色 | 5299元 | 库存18
+PD03-007 | Apple iPad Air（11英寸） | 11英寸，USB-C，512GB 存储，无线局域网 + 蜂窝网络版，银色 | 6399元 | 库存10
+PD03-008 | Apple iPad Air（11英寸） | 11英寸，USB-C，512GB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 6399元 | 库存1
+PD03-009 | Apple iPad Air（11英寸） | 11英寸，USB-C，1TB 存储，Wi-Fi 版，银色 | 6499元 | 库存14
+PD03-010 | Apple iPad Air（11英寸） | 11英寸，USB-C，1TB 存储，Wi-Fi 版，深空灰色 | 6499元 | 库存21
+PD03-011 | Apple iPad Air（11英寸） | 11英寸，USB-C，1TB 存储，无线局域网 + 蜂窝网络版，银色 | 7599元 | 库存12
+PD03-012 | Apple iPad Air（11英寸） | 11英寸，USB-C，1TB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 7599元 | 库存0
+PD04-001 | Apple iPad Air（13英寸） | 13英寸，USB-C，256GB 存储，Wi-Fi 版，银色 | 5999元 | 库存33
+PD04-002 | Apple iPad Air（13英寸） | 13英寸，USB-C，256GB 存储，Wi-Fi 版，深空灰色 | 5999元 | 库存8
+PD04-003 | Apple iPad Air（13英寸） | 13英寸，USB-C，256GB 存储，无线局域网 + 蜂窝网络版，银色 | 7099元 | 库存11
+PD04-004 | Apple iPad Air（13英寸） | 13英寸，USB-C，256GB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 7099元 | 库存2
+PD04-005 | Apple iPad Air（13英寸） | 13英寸，USB-C，512GB 存储，Wi-Fi 版，银色 | 6799元 | 库存34
+PD04-006 | Apple iPad Air（13英寸） | 13英寸，USB-C，512GB 存储，Wi-Fi 版，深空灰色 | 6799元 | 库存9
+PD04-007 | Apple iPad Air（13英寸） | 13英寸，USB-C，512GB 存储，无线局域网 + 蜂窝网络版，银色 | 7899元 | 库存6
+PD04-008 | Apple iPad Air（13英寸） | 13英寸，USB-C，512GB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 7899元 | 库存16
+PD04-009 | Apple iPad Air（13英寸） | 13英寸，USB-C，1TB 存储，Wi-Fi 版，银色 | 7999元 | 库存8
+PD04-010 | Apple iPad Air（13英寸） | 13英寸，USB-C，1TB 存储，Wi-Fi 版，深空灰色 | 7999元 | 库存13
+PD04-011 | Apple iPad Air（13英寸） | 13英寸，USB-C，1TB 存储，无线局域网 + 蜂窝网络版，银色 | 9099元 | 库存18
+PD04-012 | Apple iPad Air（13英寸） | 13英寸，USB-C，1TB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 9099元 | 库存28
+PD05-001 | Apple iPad Pro（11英寸） | 11英寸，USB-C，256GB 存储，Wi-Fi 版，银色 | 7999元 | 库存0
+PD05-002 | Apple iPad Pro（11英寸） | 11英寸，USB-C，256GB 存储，Wi-Fi 版，深空灰色 | 7999元 | 库存34
+PD05-003 | Apple iPad Pro（11英寸） | 11英寸，USB-C，256GB 存储，无线局域网 + 蜂窝网络版，银色 | 9099元 | 库存29
+PD05-004 | Apple iPad Pro（11英寸） | 11英寸，USB-C，256GB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 9099元 | 库存30
+PD05-005 | Apple iPad Pro（11英寸） | 11英寸，USB-C，512GB 存储，Wi-Fi 版，银色 | 8799元 | 库存27
+PD05-006 | Apple iPad Pro（11英寸） | 11英寸，USB-C，512GB 存储，Wi-Fi 版，深空灰色 | 8799元 | 库存0
+PD05-007 | Apple iPad Pro（11英寸） | 11英寸，USB-C，512GB 存储，无线局域网 + 蜂窝网络版，银色 | 9899元 | 库存0
+PD05-008 | Apple iPad Pro（11英寸） | 11英寸，USB-C，512GB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 9899元 | 库存0
+PD05-009 | Apple iPad Pro（11英寸） | 11英寸，USB-C，1TB 存储，Wi-Fi 版，银色 | 9999元 | 库存34
+PD05-010 | Apple iPad Pro（11英寸） | 11英寸，USB-C，1TB 存储，Wi-Fi 版，深空灰色 | 9999元 | 库存37
+PD05-011 | Apple iPad Pro（11英寸） | 11英寸，USB-C，1TB 存储，无线局域网 + 蜂窝网络版，银色 | 11099元 | 库存8
+PD05-012 | Apple iPad Pro（11英寸） | 11英寸，USB-C，1TB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 11099元 | 库存23
+PD06-001 | Apple iPad Pro（13英寸） | 13英寸，USB-C，256GB 存储，Wi-Fi 版，银色 | 9999元 | 库存0
+PD06-002 | Apple iPad Pro（13英寸） | 13英寸，USB-C，256GB 存储，Wi-Fi 版，深空灰色 | 9999元 | 库存4
+PD06-003 | Apple iPad Pro（13英寸） | 13英寸，USB-C，256GB 存储，无线局域网 + 蜂窝网络版，银色 | 11099元 | 库存24
+PD06-004 | Apple iPad Pro（13英寸） | 13英寸，USB-C，256GB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 11099元 | 库存29
+PD06-005 | Apple iPad Pro（13英寸） | 13英寸，USB-C，512GB 存储，Wi-Fi 版，银色 | 10799元 | 库存32
+PD06-006 | Apple iPad Pro（13英寸） | 13英寸，USB-C，512GB 存储，Wi-Fi 版，深空灰色 | 10799元 | 库存17
+PD06-007 | Apple iPad Pro（13英寸） | 13英寸，USB-C，512GB 存储，无线局域网 + 蜂窝网络版，银色 | 11899元 | 库存13
+PD06-008 | Apple iPad Pro（13英寸） | 13英寸，USB-C，512GB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 11899元 | 库存6
+PD06-009 | Apple iPad Pro（13英寸） | 13英寸，USB-C，1TB 存储，Wi-Fi 版，银色 | 11999元 | 库存8
+PD06-010 | Apple iPad Pro（13英寸） | 13英寸，USB-C，1TB 存储，Wi-Fi 版，深空灰色 | 11999元 | 库存9
+PD06-011 | Apple iPad Pro（13英寸） | 13英寸，USB-C，1TB 存储，无线局域网 + 蜂窝网络版，银色 | 13099元 | 库存7
+PD06-012 | Apple iPad Pro（13英寸） | 13英寸，USB-C，1TB 存储，无线局域网 + 蜂窝网络版，深空灰色 | 13099元 | 库存27
+PD07-001 | Xiaomi Pad 7（11.2英寸） | 11.2英寸，USB-C，256GB 存储，Wi-Fi 版，银色 | 1999元 | 库存37
+PD07-002 | Xiaomi Pad 7（11.2英寸） | 11.2英寸，USB-C，256GB 存储，Wi-Fi 版，深空灰色 | 1999元 | 库存28
+PD07-003 | Xiaomi Pad 7（11.2英寸） | 11.2英寸，USB-C，512GB 存储，Wi-Fi 版，银色 | 2799元 | 库存35
+PD07-004 | Xiaomi Pad 7（11.2英寸） | 11.2英寸，USB-C，512GB 存储，Wi-Fi 版，深空灰色 | 2799元 | 库存20
+PD07-005 | Xiaomi Pad 7（11.2英寸） | 11.2英寸，USB-C，1TB 存储，Wi-Fi 版，银色 | 3999元 | 库存0
+PD07-006 | Xiaomi Pad 7（11.2英寸） | 11.2英寸，USB-C，1TB 存储，Wi-Fi 版，深空灰色 | 3999元 | 库存8
+PD08-001 | Xiaomi Pad 7 Pro（11.2英寸） | 11.2英寸，USB-C，256GB 存储，Wi-Fi 版，银色 | 2499元 | 库存21
+PD08-002 | Xiaomi Pad 7 Pro（11.2英寸） | 11.2英寸，USB-C，256GB 存储，Wi-Fi 版，深空灰色 | 2499元 | 库存34
+PD08-003 | Xiaomi Pad 7 Pro（11.2英寸） | 11.2英寸，USB-C，512GB 存储，Wi-Fi 版，银色 | 3299元 | 库存1
+PD08-004 | Xiaomi Pad 7 Pro（11.2英寸） | 11.2英寸，USB-C，512GB 存储，Wi-Fi 版，深空灰色 | 3299元 | 库存37
+PD08-005 | Xiaomi Pad 7 Pro（11.2英寸） | 11.2英寸，USB-C，1TB 存储，Wi-Fi 版，银色 | 4499元 | 库存28
+PD08-006 | Xiaomi Pad 7 Pro（11.2英寸） | 11.2英寸，USB-C，1TB 存储，Wi-Fi 版，深空灰色 | 4499元 | 库存34
+PD09-001 | REDMI Pad 2（11英寸） | 11英寸，USB-C，256GB 存储，Wi-Fi 版，银色 | 1199元 | 库存17
+PD09-002 | REDMI Pad 2（11英寸） | 11英寸，USB-C，256GB 存储，Wi-Fi 版，深空灰色 | 1199元 | 库存27
+PD09-003 | REDMI Pad 2（11英寸） | 11英寸，USB-C，512GB 存储，Wi-Fi 版，银色 | 1999元 | 库存20
+PD09-004 | REDMI Pad 2（11英寸） | 11英寸，USB-C，512GB 存储，Wi-Fi 版，深空灰色 | 1999元 | 库存13
+PD09-005 | REDMI Pad 2（11英寸） | 11英寸，USB-C，1TB 存储，Wi-Fi 版，银色 | 3199元 | 库存16
+PD09-006 | REDMI Pad 2（11英寸） | 11英寸，USB-C，1TB 存储，Wi-Fi 版，深空灰色 | 3199元 | 库存24
+PD10-001 | REDMI K Pad（8.8英寸） | 8.8英寸，USB-C，256GB 存储，Wi-Fi 版，银色 | 2499元 | 库存21
+PD10-002 | REDMI K Pad（8.8英寸） | 8.8英寸，USB-C，256GB 存储，Wi-Fi 版，深空灰色 | 2499元 | 库存35
+PD10-003 | REDMI K Pad（8.8英寸） | 8.8英寸，USB-C，512GB 存储，Wi-Fi 版，银色 | 3299元 | 库存15
+PD10-004 | REDMI K Pad（8.8英寸） | 8.8英寸，USB-C，512GB 存储，Wi-Fi 版，深空灰色 | 3299元 | 库存17
+PD10-005 | REDMI K Pad（8.8英寸） | 8.8英寸，USB-C，1TB 存储，Wi-Fi 版，银色 | 4499元 | 库存0
+PD10-006 | REDMI K Pad（8.8英寸） | 8.8英寸，USB-C，1TB 存储，Wi-Fi 版，深空灰色 | 4499元 | 库存37
+
+平板配件
+KB01 | Xiaomi Pad 9 键盘保护套 | 仅适配 Xiaomi Pad 9 标准版 | 399元 | 库存5
+KB02 | Xiaomi Pad 9 Pro 键盘保护套 | 仅适配 Xiaomi Pad 9 Pro | 499元 | 库存3
+CV01-001 | Apple iPad mini（8.3英寸） 折叠保护套 | 仅适配 Apple iPad mini（8.3英寸），支持横放，黑色 | 159元 | 库存13
+CV01-002 | Apple iPad mini（8.3英寸） 折叠保护套 | 仅适配 Apple iPad mini（8.3英寸），支持横放，白色 | 159元 | 库存1
+CV01-003 | Apple iPad mini（8.3英寸） 折叠保护套 | 仅适配 Apple iPad mini（8.3英寸），支持横放，蓝色 | 159元 | 库存6
+CV01-004 | Apple iPad mini（8.3英寸） 折叠保护套 | 仅适配 Apple iPad mini（8.3英寸），支持横放，绿色 | 159元 | 库存13
+CV02-001 | Apple iPad（11英寸） 折叠保护套 | 仅适配 Apple iPad（11英寸），支持横放，黑色 | 159元 | 库存14
+CV02-002 | Apple iPad（11英寸） 折叠保护套 | 仅适配 Apple iPad（11英寸），支持横放，白色 | 159元 | 库存28
+CV02-003 | Apple iPad（11英寸） 折叠保护套 | 仅适配 Apple iPad（11英寸），支持横放，蓝色 | 159元 | 库存31
+CV02-004 | Apple iPad（11英寸） 折叠保护套 | 仅适配 Apple iPad（11英寸），支持横放，绿色 | 159元 | 库存12
+CV03-001 | Apple iPad Air（11英寸） 折叠保护套 | 仅适配 Apple iPad Air（11英寸），支持横放，黑色 | 159元 | 库存1
+CV03-002 | Apple iPad Air（11英寸） 折叠保护套 | 仅适配 Apple iPad Air（11英寸），支持横放，白色 | 159元 | 库存33
+CV03-003 | Apple iPad Air（11英寸） 折叠保护套 | 仅适配 Apple iPad Air（11英寸），支持横放，蓝色 | 159元 | 库存22
+CV03-004 | Apple iPad Air（11英寸） 折叠保护套 | 仅适配 Apple iPad Air（11英寸），支持横放，绿色 | 159元 | 库存19
+CV04-001 | Apple iPad Air（13英寸） 折叠保护套 | 仅适配 Apple iPad Air（13英寸），支持横放，黑色 | 159元 | 库存13
+CV04-002 | Apple iPad Air（13英寸） 折叠保护套 | 仅适配 Apple iPad Air（13英寸），支持横放，白色 | 159元 | 库存37
+CV04-003 | Apple iPad Air（13英寸） 折叠保护套 | 仅适配 Apple iPad Air（13英寸），支持横放，蓝色 | 159元 | 库存17
+CV04-004 | Apple iPad Air（13英寸） 折叠保护套 | 仅适配 Apple iPad Air（13英寸），支持横放，绿色 | 159元 | 库存9
+CV05-001 | Apple iPad Pro（11英寸） 折叠保护套 | 仅适配 Apple iPad Pro（11英寸），支持横放，黑色 | 159元 | 库存10
+CV05-002 | Apple iPad Pro（11英寸） 折叠保护套 | 仅适配 Apple iPad Pro（11英寸），支持横放，白色 | 159元 | 库存29
+CV05-003 | Apple iPad Pro（11英寸） 折叠保护套 | 仅适配 Apple iPad Pro（11英寸），支持横放，蓝色 | 159元 | 库存23
+CV05-004 | Apple iPad Pro（11英寸） 折叠保护套 | 仅适配 Apple iPad Pro（11英寸），支持横放，绿色 | 159元 | 库存30
+CV06-001 | Apple iPad Pro（13英寸） 折叠保护套 | 仅适配 Apple iPad Pro（13英寸），支持横放，黑色 | 159元 | 库存13
+CV06-002 | Apple iPad Pro（13英寸） 折叠保护套 | 仅适配 Apple iPad Pro（13英寸），支持横放，白色 | 159元 | 库存28
+CV06-003 | Apple iPad Pro（13英寸） 折叠保护套 | 仅适配 Apple iPad Pro（13英寸），支持横放，蓝色 | 159元 | 库存0
+CV06-004 | Apple iPad Pro（13英寸） 折叠保护套 | 仅适配 Apple iPad Pro（13英寸），支持横放，绿色 | 159元 | 库存16
+CV07-001 | Xiaomi Pad 7（11.2英寸） 折叠保护套 | 仅适配 Xiaomi Pad 7（11.2英寸），支持横放，黑色 | 159元 | 库存23
+CV07-002 | Xiaomi Pad 7（11.2英寸） 折叠保护套 | 仅适配 Xiaomi Pad 7（11.2英寸），支持横放，白色 | 159元 | 库存5
+CV07-003 | Xiaomi Pad 7（11.2英寸） 折叠保护套 | 仅适配 Xiaomi Pad 7（11.2英寸），支持横放，蓝色 | 159元 | 库存17
+CV07-004 | Xiaomi Pad 7（11.2英寸） 折叠保护套 | 仅适配 Xiaomi Pad 7（11.2英寸），支持横放，绿色 | 159元 | 库存34
+CV08-001 | Xiaomi Pad 7 Pro（11.2英寸） 折叠保护套 | 仅适配 Xiaomi Pad 7 Pro（11.2英寸），支持横放，黑色 | 159元 | 库存0
+CV08-002 | Xiaomi Pad 7 Pro（11.2英寸） 折叠保护套 | 仅适配 Xiaomi Pad 7 Pro（11.2英寸），支持横放，白色 | 159元 | 库存0
+CV08-003 | Xiaomi Pad 7 Pro（11.2英寸） 折叠保护套 | 仅适配 Xiaomi Pad 7 Pro（11.2英寸），支持横放，蓝色 | 159元 | 库存0
+CV08-004 | Xiaomi Pad 7 Pro（11.2英寸） 折叠保护套 | 仅适配 Xiaomi Pad 7 Pro（11.2英寸），支持横放，绿色 | 159元 | 库存14
+CV09-001 | REDMI Pad 2（11英寸） 折叠保护套 | 仅适配 REDMI Pad 2（11英寸），支持横放，黑色 | 159元 | 库存11
+CV09-002 | REDMI Pad 2（11英寸） 折叠保护套 | 仅适配 REDMI Pad 2（11英寸），支持横放，白色 | 159元 | 库存26
+CV09-003 | REDMI Pad 2（11英寸） 折叠保护套 | 仅适配 REDMI Pad 2（11英寸），支持横放，蓝色 | 159元 | 库存8
+CV09-004 | REDMI Pad 2（11英寸） 折叠保护套 | 仅适配 REDMI Pad 2（11英寸），支持横放，绿色 | 159元 | 库存16
+CV10-001 | REDMI K Pad（8.8英寸） 折叠保护套 | 仅适配 REDMI K Pad（8.8英寸），支持横放，黑色 | 159元 | 库存22
+CV10-002 | REDMI K Pad（8.8英寸） 折叠保护套 | 仅适配 REDMI K Pad（8.8英寸），支持横放，白色 | 159元 | 库存31
+CV10-003 | REDMI K Pad（8.8英寸） 折叠保护套 | 仅适配 REDMI K Pad（8.8英寸），支持横放，蓝色 | 159元 | 库存28
+CV10-004 | REDMI K Pad（8.8英寸） 折叠保护套 | 仅适配 REDMI K Pad（8.8英寸），支持横放，绿色 | 159元 | 库存37
+
+出行穿戴
+WR01 | 小米手环 11 标准版 | 黑色，无 NFC | 249元 | 库存9
+WR02 | 小米手环 11 NFC 版 | 黑色，支持 NFC 公交卡 | 299元 | 库存4
+WR03 | 小米手环 11 NFC 版 | 银色，支持 NFC 公交卡 | 299元 | 库存0
+SW1-001 | Apple Watch SE | 光学心率传感器，运动记录，40毫米表壳，蓝牙连接，黑色运动表带 | 1899元 | 库存4
+SW1-002 | Apple Watch SE | 光学心率传感器，运动记录，40毫米表壳，蓝牙连接，蓝色运动表带 | 1899元 | 库存22
+SW1-003 | Apple Watch SE | 光学心率传感器，运动记录，40毫米表壳，蓝牙连接，米色编织表带 | 1999元 | 库存12
+SW1-004 | Apple Watch SE | 光学心率传感器，运动记录，40毫米表壳，蜂窝网络版，黑色运动表带 | 2449元 | 库存27
+SW1-005 | Apple Watch SE | 光学心率传感器，运动记录，40毫米表壳，蜂窝网络版，蓝色运动表带 | 2449元 | 库存8
+SW1-006 | Apple Watch SE | 光学心率传感器，运动记录，40毫米表壳，蜂窝网络版，米色编织表带 | 2549元 | 库存1
+SW1-007 | Apple Watch SE | 光学心率传感器，运动记录，44毫米表壳，蓝牙连接，黑色运动表带 | 2099元 | 库存19
+SW1-008 | Apple Watch SE | 光学心率传感器，运动记录，44毫米表壳，蓝牙连接，蓝色运动表带 | 2099元 | 库存0
+SW1-009 | Apple Watch SE | 光学心率传感器，运动记录，44毫米表壳，蓝牙连接，米色编织表带 | 2199元 | 库存25
+SW1-010 | Apple Watch SE | 光学心率传感器，运动记录，44毫米表壳，蜂窝网络版，黑色运动表带 | 2649元 | 库存22
+SW1-011 | Apple Watch SE | 光学心率传感器，运动记录，44毫米表壳，蜂窝网络版，蓝色运动表带 | 2649元 | 库存6
+SW1-012 | Apple Watch SE | 光学心率传感器，运动记录，44毫米表壳，蜂窝网络版，米色编织表带 | 2749元 | 库存11
+SW2-001 | Apple Watch Series 9 | 光学心率传感器，运动记录，40毫米表壳，蓝牙连接，黑色运动表带 | 2399元 | 库存20
+SW2-002 | Apple Watch Series 9 | 光学心率传感器，运动记录，40毫米表壳，蓝牙连接，蓝色运动表带 | 2399元 | 库存24
+SW2-003 | Apple Watch Series 9 | 光学心率传感器，运动记录，40毫米表壳，蓝牙连接，米色编织表带 | 2499元 | 库存23
+SW2-004 | Apple Watch Series 9 | 光学心率传感器，运动记录，40毫米表壳，蜂窝网络版，黑色运动表带 | 2949元 | 库存30
+SW2-005 | Apple Watch Series 9 | 光学心率传感器，运动记录，40毫米表壳，蜂窝网络版，蓝色运动表带 | 2949元 | 库存14
+SW2-006 | Apple Watch Series 9 | 光学心率传感器，运动记录，40毫米表壳，蜂窝网络版，米色编织表带 | 3049元 | 库存0
+SW2-007 | Apple Watch Series 9 | 光学心率传感器，运动记录，44毫米表壳，蓝牙连接，黑色运动表带 | 2599元 | 库存2
+SW2-008 | Apple Watch Series 9 | 光学心率传感器，运动记录，44毫米表壳，蓝牙连接，蓝色运动表带 | 2599元 | 库存35
+SW2-009 | Apple Watch Series 9 | 光学心率传感器，运动记录，44毫米表壳，蓝牙连接，米色编织表带 | 2699元 | 库存37
+SW2-010 | Apple Watch Series 9 | 光学心率传感器，运动记录，44毫米表壳，蜂窝网络版，黑色运动表带 | 3149元 | 库存4
+SW2-011 | Apple Watch Series 9 | 光学心率传感器，运动记录，44毫米表壳，蜂窝网络版，蓝色运动表带 | 3149元 | 库存8
+SW2-012 | Apple Watch Series 9 | 光学心率传感器，运动记录，44毫米表壳，蜂窝网络版，米色编织表带 | 3249元 | 库存0
+SW3-001 | Apple Watch Series 10 | 光学心率传感器，运动记录，42毫米表壳，蓝牙连接，黑色运动表带 | 2999元 | 库存11
+SW3-002 | Apple Watch Series 10 | 光学心率传感器，运动记录，42毫米表壳，蓝牙连接，蓝色运动表带 | 2999元 | 库存15
+SW3-003 | Apple Watch Series 10 | 光学心率传感器，运动记录，42毫米表壳，蓝牙连接，米色编织表带 | 3099元 | 库存17
+SW3-004 | Apple Watch Series 10 | 光学心率传感器，运动记录，42毫米表壳，蜂窝网络版，黑色运动表带 | 3549元 | 库存27
+SW3-005 | Apple Watch Series 10 | 光学心率传感器，运动记录，42毫米表壳，蜂窝网络版，蓝色运动表带 | 3549元 | 库存32
+SW3-006 | Apple Watch Series 10 | 光学心率传感器，运动记录，42毫米表壳，蜂窝网络版，米色编织表带 | 3649元 | 库存18
+SW3-007 | Apple Watch Series 10 | 光学心率传感器，运动记录，46毫米表壳，蓝牙连接，黑色运动表带 | 3199元 | 库存32
+SW3-008 | Apple Watch Series 10 | 光学心率传感器，运动记录，46毫米表壳，蓝牙连接，蓝色运动表带 | 3199元 | 库存37
+SW3-009 | Apple Watch Series 10 | 光学心率传感器，运动记录，46毫米表壳，蓝牙连接，米色编织表带 | 3299元 | 库存0
+SW3-010 | Apple Watch Series 10 | 光学心率传感器，运动记录，46毫米表壳，蜂窝网络版，黑色运动表带 | 3749元 | 库存15
+SW3-011 | Apple Watch Series 10 | 光学心率传感器，运动记录，46毫米表壳，蜂窝网络版，蓝色运动表带 | 3749元 | 库存34
+SW3-012 | Apple Watch Series 10 | 光学心率传感器，运动记录，46毫米表壳，蜂窝网络版，米色编织表带 | 3849元 | 库存1
+SW4-001 | Xiaomi Watch S4 | 光学心率传感器，运动记录，42毫米表壳，蓝牙连接，黑色运动表带 | 899元 | 库存10
+SW4-002 | Xiaomi Watch S4 | 光学心率传感器，运动记录，42毫米表壳，蓝牙连接，蓝色运动表带 | 899元 | 库存33
+SW4-003 | Xiaomi Watch S4 | 光学心率传感器，运动记录，42毫米表壳，蓝牙连接，米色编织表带 | 999元 | 库存35
+SW4-004 | Xiaomi Watch S4 | 光学心率传感器，运动记录，46毫米表壳，蓝牙连接，黑色运动表带 | 1099元 | 库存24
+SW4-005 | Xiaomi Watch S4 | 光学心率传感器，运动记录，46毫米表壳，蓝牙连接，蓝色运动表带 | 1099元 | 库存16
+SW4-006 | Xiaomi Watch S4 | 光学心率传感器，运动记录，46毫米表壳，蓝牙连接，米色编织表带 | 1199元 | 库存24
+SW5-001 | REDMI Watch 5 | 光学心率传感器，运动记录，42毫米表壳，蓝牙连接，黑色运动表带 | 449元 | 库存32
+SW5-002 | REDMI Watch 5 | 光学心率传感器，运动记录，42毫米表壳，蓝牙连接，蓝色运动表带 | 449元 | 库存32
+SW5-003 | REDMI Watch 5 | 光学心率传感器，运动记录，42毫米表壳，蓝牙连接，米色编织表带 | 549元 | 库存19
+SW5-004 | REDMI Watch 5 | 光学心率传感器，运动记录，46毫米表壳，蓝牙连接，黑色运动表带 | 649元 | 库存33
+SW5-005 | REDMI Watch 5 | 光学心率传感器，运动记录，46毫米表壳，蓝牙连接，蓝色运动表带 | 649元 | 库存21
+SW5-006 | REDMI Watch 5 | 光学心率传感器，运动记录，46毫米表壳，蓝牙连接，米色编织表带 | 749元 | 库存8
+
+耳机
+AU01 | REDMI Buds 8 青春版 | 入耳式，仅通话降噪，含充电盒续航30小时 | 149元 | 库存10
+AU02 | REDMI Buds 8 | 入耳式，主动降噪，含充电盒续航36小时 | 249元 | 库存7
+AU03 | REDMI Buds 8 Pro | 入耳式，主动降噪，含充电盒续航40小时 | 399元 | 库存2
+EP1-001 | Apple AirPods Pro | 入耳式，主动降噪，含充电盒续航30小时，白色，单品装 | 1699元 | 库存34
+EP1-002 | Apple AirPods Pro | 入耳式，主动降噪，含充电盒续航30小时，白色，附收纳袋套装 | 1749元 | 库存23
+EP2-001 | Apple AirPods | 半入耳式，含充电盒续航28小时，白色，单品装 | 899元 | 库存36
+EP2-002 | Apple AirPods | 半入耳式，含充电盒续航28小时，白色，附收纳袋套装 | 949元 | 库存16
+EP3-001 | Xiaomi Buds 5 Pro | 入耳式，主动降噪，含充电盒续航40小时，银色，单品装 | 999元 | 库存4
+EP3-002 | Xiaomi Buds 5 Pro | 入耳式，主动降噪，含充电盒续航40小时，银色，附收纳袋套装 | 1049元 | 库存0
+EP3-003 | Xiaomi Buds 5 Pro | 入耳式，主动降噪，含充电盒续航40小时，深空灰色，单品装 | 999元 | 库存34
+EP3-004 | Xiaomi Buds 5 Pro | 入耳式，主动降噪，含充电盒续航40小时，深空灰色，附收纳袋套装 | 1049元 | 库存3
+EP4-001 | Xiaomi 开放式耳机 | 开放式，含充电盒续航36小时，银色，单品装 | 599元 | 库存18
+EP4-002 | Xiaomi 开放式耳机 | 开放式，含充电盒续航36小时，银色，附收纳袋套装 | 649元 | 库存29
+EP4-003 | Xiaomi 开放式耳机 | 开放式，含充电盒续航36小时，深空灰色，单品装 | 599元 | 库存29
+EP4-004 | Xiaomi 开放式耳机 | 开放式，含充电盒续航36小时，深空灰色，附收纳袋套装 | 649元 | 库存15
+EP5-001 | REDMI 头戴耳机 | 头戴式，主动降噪，续航60小时，银色，单品装 | 349元 | 库存37
+EP5-002 | REDMI 头戴耳机 | 头戴式，主动降噪，续航60小时，银色，附收纳袋套装 | 399元 | 库存9
+EP5-003 | REDMI 头戴耳机 | 头戴式，主动降噪，续航60小时，深空灰色，单品装 | 349元 | 库存30
+EP5-004 | REDMI 头戴耳机 | 头戴式，主动降噪，续航60小时，深空灰色，附收纳袋套装 | 399元 | 库存11
+
+智能路由器
+RT01 | Xiaomi 路由器 AX3000T | Wi-Fi 6，单只装 | 159元 | 库存5
+RT02 | Xiaomi 路由器 BE3600 | Wi-Fi 7，单只装 | 229元 | 库存1
+RT03 | Xiaomi 全屋路由 BE3600 Pro 套装 | Wi-Fi 7，每套含2只 | 699元 | 库存2
+
+家电
+HA01 | 米家空气净化器 标准版 | 适用面积20至35平方米，最大适用面积35平方米 | 699元 | 库存2
+HA02 | 米家空气净化器 Pro | 适用面积35至60平方米，最大适用面积60平方米 | 1099元 | 库存3
+HA03 | 米家加湿器 Pro | 水箱容量5升，适用面积20至40平方米 | 349元 | 库存4
+
+手机配件
+CS011-001 | Apple iPhone 15 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 15，黑色 | 79元 | 库存24
+CS011-002 | Apple iPhone 15 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 15，白色 | 79元 | 库存0
+CS011-003 | Apple iPhone 15 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 15，蓝色 | 79元 | 库存3
+CS011-004 | Apple iPhone 15 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 15，绿色 | 79元 | 库存0
+CS012-001 | Apple iPhone 15 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 15，黑色 | 109元 | 库存25
+CS012-002 | Apple iPhone 15 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 15，白色 | 109元 | 库存0
+CS012-003 | Apple iPhone 15 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 15，蓝色 | 109元 | 库存8
+CS012-004 | Apple iPhone 15 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 15，绿色 | 109元 | 库存7
+GL01-001 | Apple iPhone 15 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 15，高清款，单片装 | 39元 | 库存9
+GL01-002 | Apple iPhone 15 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 15，高清款，两片装 | 64元 | 库存17
+GL01-003 | Apple iPhone 15 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 15，防窥款，单片装 | 59元 | 库存18
+GL01-004 | Apple iPhone 15 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 15，防窥款，两片装 | 84元 | 库存18
+CS021-001 | Apple iPhone 15 Pro 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 15 Pro，黑色 | 79元 | 库存1
+CS021-002 | Apple iPhone 15 Pro 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 15 Pro，白色 | 79元 | 库存25
+CS021-003 | Apple iPhone 15 Pro 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 15 Pro，蓝色 | 79元 | 库存0
+CS021-004 | Apple iPhone 15 Pro 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 15 Pro，绿色 | 79元 | 库存17
+CS022-001 | Apple iPhone 15 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 15 Pro，黑色 | 109元 | 库存29
+CS022-002 | Apple iPhone 15 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 15 Pro，白色 | 109元 | 库存34
+CS022-003 | Apple iPhone 15 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 15 Pro，蓝色 | 109元 | 库存1
+CS022-004 | Apple iPhone 15 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 15 Pro，绿色 | 109元 | 库存21
+GL02-001 | Apple iPhone 15 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 15 Pro，高清款，单片装 | 39元 | 库存14
+GL02-002 | Apple iPhone 15 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 15 Pro，高清款，两片装 | 64元 | 库存33
+GL02-003 | Apple iPhone 15 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 15 Pro，防窥款，单片装 | 59元 | 库存21
+GL02-004 | Apple iPhone 15 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 15 Pro，防窥款，两片装 | 84元 | 库存36
+CS031-001 | Apple iPhone 15 Pro Max 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 15 Pro Max，黑色 | 79元 | 库存5
+CS031-002 | Apple iPhone 15 Pro Max 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 15 Pro Max，白色 | 79元 | 库存14
+CS031-003 | Apple iPhone 15 Pro Max 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 15 Pro Max，蓝色 | 79元 | 库存1
+CS031-004 | Apple iPhone 15 Pro Max 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 15 Pro Max，绿色 | 79元 | 库存0
+CS032-001 | Apple iPhone 15 Pro Max 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 15 Pro Max，黑色 | 109元 | 库存26
+CS032-002 | Apple iPhone 15 Pro Max 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 15 Pro Max，白色 | 109元 | 库存27
+CS032-003 | Apple iPhone 15 Pro Max 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 15 Pro Max，蓝色 | 109元 | 库存28
+CS032-004 | Apple iPhone 15 Pro Max 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 15 Pro Max，绿色 | 109元 | 库存33
+GL03-001 | Apple iPhone 15 Pro Max 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 15 Pro Max，高清款，单片装 | 39元 | 库存13
+GL03-002 | Apple iPhone 15 Pro Max 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 15 Pro Max，高清款，两片装 | 64元 | 库存2
+GL03-003 | Apple iPhone 15 Pro Max 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 15 Pro Max，防窥款，单片装 | 59元 | 库存12
+GL03-004 | Apple iPhone 15 Pro Max 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 15 Pro Max，防窥款，两片装 | 84元 | 库存0
+CS041-001 | Apple iPhone 16 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 16，黑色 | 79元 | 库存30
+CS041-002 | Apple iPhone 16 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 16，白色 | 79元 | 库存4
+CS041-003 | Apple iPhone 16 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 16，蓝色 | 79元 | 库存19
+CS041-004 | Apple iPhone 16 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 16，绿色 | 79元 | 库存13
+CS042-001 | Apple iPhone 16 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 16，黑色 | 109元 | 库存21
+CS042-002 | Apple iPhone 16 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 16，白色 | 109元 | 库存0
+CS042-003 | Apple iPhone 16 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 16，蓝色 | 109元 | 库存0
+CS042-004 | Apple iPhone 16 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 16，绿色 | 109元 | 库存5
+GL04-001 | Apple iPhone 16 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 16，高清款，单片装 | 39元 | 库存37
+GL04-002 | Apple iPhone 16 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 16，高清款，两片装 | 64元 | 库存28
+GL04-003 | Apple iPhone 16 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 16，防窥款，单片装 | 59元 | 库存28
+GL04-004 | Apple iPhone 16 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 16，防窥款，两片装 | 84元 | 库存1
+CS051-001 | Apple iPhone 16 Pro 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 16 Pro，黑色 | 79元 | 库存0
+CS051-002 | Apple iPhone 16 Pro 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 16 Pro，白色 | 79元 | 库存15
+CS051-003 | Apple iPhone 16 Pro 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 16 Pro，蓝色 | 79元 | 库存6
+CS051-004 | Apple iPhone 16 Pro 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 16 Pro，绿色 | 79元 | 库存2
+CS052-001 | Apple iPhone 16 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 16 Pro，黑色 | 109元 | 库存0
+CS052-002 | Apple iPhone 16 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 16 Pro，白色 | 109元 | 库存23
+CS052-003 | Apple iPhone 16 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 16 Pro，蓝色 | 109元 | 库存22
+CS052-004 | Apple iPhone 16 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 16 Pro，绿色 | 109元 | 库存0
+GL05-001 | Apple iPhone 16 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 16 Pro，高清款，单片装 | 39元 | 库存11
+GL05-002 | Apple iPhone 16 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 16 Pro，高清款，两片装 | 64元 | 库存0
+GL05-003 | Apple iPhone 16 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 16 Pro，防窥款，单片装 | 59元 | 库存34
+GL05-004 | Apple iPhone 16 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 16 Pro，防窥款，两片装 | 84元 | 库存24
+CS061-001 | Apple iPhone 16 Pro Max 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 16 Pro Max，黑色 | 79元 | 库存18
+CS061-002 | Apple iPhone 16 Pro Max 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 16 Pro Max，白色 | 79元 | 库存34
+CS061-003 | Apple iPhone 16 Pro Max 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 16 Pro Max，蓝色 | 79元 | 库存20
+CS061-004 | Apple iPhone 16 Pro Max 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 16 Pro Max，绿色 | 79元 | 库存11
+CS062-001 | Apple iPhone 16 Pro Max 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 16 Pro Max，黑色 | 109元 | 库存31
+CS062-002 | Apple iPhone 16 Pro Max 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 16 Pro Max，白色 | 109元 | 库存36
+CS062-003 | Apple iPhone 16 Pro Max 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 16 Pro Max，蓝色 | 109元 | 库存25
+CS062-004 | Apple iPhone 16 Pro Max 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 16 Pro Max，绿色 | 109元 | 库存32
+GL06-001 | Apple iPhone 16 Pro Max 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 16 Pro Max，高清款，单片装 | 39元 | 库存3
+GL06-002 | Apple iPhone 16 Pro Max 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 16 Pro Max，高清款，两片装 | 64元 | 库存19
+GL06-003 | Apple iPhone 16 Pro Max 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 16 Pro Max，防窥款，单片装 | 59元 | 库存26
+GL06-004 | Apple iPhone 16 Pro Max 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 16 Pro Max，防窥款，两片装 | 84元 | 库存19
+CS071-001 | Apple iPhone 17 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 17，黑色 | 79元 | 库存26
+CS071-002 | Apple iPhone 17 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 17，白色 | 79元 | 库存34
+CS071-003 | Apple iPhone 17 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 17，蓝色 | 79元 | 库存0
+CS071-004 | Apple iPhone 17 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 17，绿色 | 79元 | 库存3
+CS072-001 | Apple iPhone 17 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 17，黑色 | 109元 | 库存18
+CS072-002 | Apple iPhone 17 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 17，白色 | 109元 | 库存10
+CS072-003 | Apple iPhone 17 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 17，蓝色 | 109元 | 库存0
+CS072-004 | Apple iPhone 17 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 17，绿色 | 109元 | 库存31
+GL07-001 | Apple iPhone 17 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 17，高清款，单片装 | 39元 | 库存14
+GL07-002 | Apple iPhone 17 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 17，高清款，两片装 | 64元 | 库存22
+GL07-003 | Apple iPhone 17 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 17，防窥款，单片装 | 59元 | 库存24
+GL07-004 | Apple iPhone 17 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 17，防窥款，两片装 | 84元 | 库存27
+CS081-001 | Apple iPhone 17 Pro 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 17 Pro，黑色 | 79元 | 库存15
+CS081-002 | Apple iPhone 17 Pro 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 17 Pro，白色 | 79元 | 库存37
+CS081-003 | Apple iPhone 17 Pro 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 17 Pro，蓝色 | 79元 | 库存32
+CS081-004 | Apple iPhone 17 Pro 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 17 Pro，绿色 | 79元 | 库存7
+CS082-001 | Apple iPhone 17 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 17 Pro，黑色 | 109元 | 库存21
+CS082-002 | Apple iPhone 17 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 17 Pro，白色 | 109元 | 库存26
+CS082-003 | Apple iPhone 17 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 17 Pro，蓝色 | 109元 | 库存27
+CS082-004 | Apple iPhone 17 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 17 Pro，绿色 | 109元 | 库存37
+GL08-001 | Apple iPhone 17 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 17 Pro，高清款，单片装 | 39元 | 库存37
+GL08-002 | Apple iPhone 17 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 17 Pro，高清款，两片装 | 64元 | 库存17
+GL08-003 | Apple iPhone 17 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 17 Pro，防窥款，单片装 | 59元 | 库存20
+GL08-004 | Apple iPhone 17 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 17 Pro，防窥款，两片装 | 84元 | 库存37
+CS091-001 | Apple iPhone 17 Pro Max 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 17 Pro Max，黑色 | 79元 | 库存5
+CS091-002 | Apple iPhone 17 Pro Max 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 17 Pro Max，白色 | 79元 | 库存23
+CS091-003 | Apple iPhone 17 Pro Max 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 17 Pro Max，蓝色 | 79元 | 库存20
+CS091-004 | Apple iPhone 17 Pro Max 轻薄保护壳 | 液态硅胶，仅适配 Apple iPhone 17 Pro Max，绿色 | 79元 | 库存30
+CS092-001 | Apple iPhone 17 Pro Max 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 17 Pro Max，黑色 | 109元 | 库存28
+CS092-002 | Apple iPhone 17 Pro Max 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 17 Pro Max，白色 | 109元 | 库存0
+CS092-003 | Apple iPhone 17 Pro Max 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 17 Pro Max，蓝色 | 109元 | 库存11
+CS092-004 | Apple iPhone 17 Pro Max 防摔保护壳 | TPU 包边，四角加固，仅适配 Apple iPhone 17 Pro Max，绿色 | 109元 | 库存26
+GL09-001 | Apple iPhone 17 Pro Max 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 17 Pro Max，高清款，单片装 | 39元 | 库存21
+GL09-002 | Apple iPhone 17 Pro Max 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 17 Pro Max，高清款，两片装 | 64元 | 库存0
+GL09-003 | Apple iPhone 17 Pro Max 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 17 Pro Max，防窥款，单片装 | 59元 | 库存22
+GL09-004 | Apple iPhone 17 Pro Max 屏幕保护膜 | 钢化玻璃，仅适配 Apple iPhone 17 Pro Max，防窥款，两片装 | 84元 | 库存20
+CS101-001 | Xiaomi 14 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 14，黑色 | 79元 | 库存6
+CS101-002 | Xiaomi 14 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 14，白色 | 79元 | 库存34
+CS101-003 | Xiaomi 14 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 14，蓝色 | 79元 | 库存25
+CS101-004 | Xiaomi 14 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 14，绿色 | 79元 | 库存21
+CS102-001 | Xiaomi 14 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 14，黑色 | 109元 | 库存23
+CS102-002 | Xiaomi 14 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 14，白色 | 109元 | 库存15
+CS102-003 | Xiaomi 14 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 14，蓝色 | 109元 | 库存4
+CS102-004 | Xiaomi 14 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 14，绿色 | 109元 | 库存17
+GL10-001 | Xiaomi 14 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 14，高清款，单片装 | 39元 | 库存9
+GL10-002 | Xiaomi 14 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 14，高清款，两片装 | 64元 | 库存0
+GL10-003 | Xiaomi 14 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 14，防窥款，单片装 | 59元 | 库存23
+GL10-004 | Xiaomi 14 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 14，防窥款，两片装 | 84元 | 库存28
+CS111-001 | Xiaomi 14 Pro 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 14 Pro，黑色 | 79元 | 库存18
+CS111-002 | Xiaomi 14 Pro 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 14 Pro，白色 | 79元 | 库存9
+CS111-003 | Xiaomi 14 Pro 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 14 Pro，蓝色 | 79元 | 库存0
+CS111-004 | Xiaomi 14 Pro 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 14 Pro，绿色 | 79元 | 库存32
+CS112-001 | Xiaomi 14 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 14 Pro，黑色 | 109元 | 库存16
+CS112-002 | Xiaomi 14 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 14 Pro，白色 | 109元 | 库存33
+CS112-003 | Xiaomi 14 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 14 Pro，蓝色 | 109元 | 库存13
+CS112-004 | Xiaomi 14 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 14 Pro，绿色 | 109元 | 库存3
+GL11-001 | Xiaomi 14 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 14 Pro，高清款，单片装 | 39元 | 库存13
+GL11-002 | Xiaomi 14 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 14 Pro，高清款，两片装 | 64元 | 库存28
+GL11-003 | Xiaomi 14 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 14 Pro，防窥款，单片装 | 59元 | 库存32
+GL11-004 | Xiaomi 14 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 14 Pro，防窥款，两片装 | 84元 | 库存23
+CS121-001 | Xiaomi 15 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 15，黑色 | 79元 | 库存9
+CS121-002 | Xiaomi 15 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 15，白色 | 79元 | 库存26
+CS121-003 | Xiaomi 15 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 15，蓝色 | 79元 | 库存37
+CS121-004 | Xiaomi 15 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 15，绿色 | 79元 | 库存16
+CS122-001 | Xiaomi 15 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 15，黑色 | 109元 | 库存6
+CS122-002 | Xiaomi 15 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 15，白色 | 109元 | 库存21
+CS122-003 | Xiaomi 15 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 15，蓝色 | 109元 | 库存0
+CS122-004 | Xiaomi 15 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 15，绿色 | 109元 | 库存36
+GL12-001 | Xiaomi 15 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 15，高清款，单片装 | 39元 | 库存14
+GL12-002 | Xiaomi 15 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 15，高清款，两片装 | 64元 | 库存0
+GL12-003 | Xiaomi 15 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 15，防窥款，单片装 | 59元 | 库存0
+GL12-004 | Xiaomi 15 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 15，防窥款，两片装 | 84元 | 库存14
+CS131-001 | Xiaomi 15 Pro 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 15 Pro，黑色 | 79元 | 库存25
+CS131-002 | Xiaomi 15 Pro 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 15 Pro，白色 | 79元 | 库存18
+CS131-003 | Xiaomi 15 Pro 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 15 Pro，蓝色 | 79元 | 库存33
+CS131-004 | Xiaomi 15 Pro 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 15 Pro，绿色 | 79元 | 库存7
+CS132-001 | Xiaomi 15 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 15 Pro，黑色 | 109元 | 库存36
+CS132-002 | Xiaomi 15 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 15 Pro，白色 | 109元 | 库存14
+CS132-003 | Xiaomi 15 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 15 Pro，蓝色 | 109元 | 库存32
+CS132-004 | Xiaomi 15 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 15 Pro，绿色 | 109元 | 库存9
+GL13-001 | Xiaomi 15 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 15 Pro，高清款，单片装 | 39元 | 库存25
+GL13-002 | Xiaomi 15 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 15 Pro，高清款，两片装 | 64元 | 库存33
+GL13-003 | Xiaomi 15 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 15 Pro，防窥款，单片装 | 59元 | 库存11
+GL13-004 | Xiaomi 15 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 15 Pro，防窥款，两片装 | 84元 | 库存12
+CS141-001 | Xiaomi 17 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 17，黑色 | 79元 | 库存6
+CS141-002 | Xiaomi 17 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 17，白色 | 79元 | 库存0
+CS141-003 | Xiaomi 17 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 17，蓝色 | 79元 | 库存33
+CS141-004 | Xiaomi 17 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 17，绿色 | 79元 | 库存2
+CS142-001 | Xiaomi 17 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 17，黑色 | 109元 | 库存6
+CS142-002 | Xiaomi 17 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 17，白色 | 109元 | 库存30
+CS142-003 | Xiaomi 17 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 17，蓝色 | 109元 | 库存34
+CS142-004 | Xiaomi 17 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 17，绿色 | 109元 | 库存18
+GL14-001 | Xiaomi 17 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 17，高清款，单片装 | 39元 | 库存26
+GL14-002 | Xiaomi 17 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 17，高清款，两片装 | 64元 | 库存21
+GL14-003 | Xiaomi 17 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 17，防窥款，单片装 | 59元 | 库存6
+GL14-004 | Xiaomi 17 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 17，防窥款，两片装 | 84元 | 库存25
+CS151-001 | Xiaomi 17 Pro 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 17 Pro，黑色 | 79元 | 库存20
+CS151-002 | Xiaomi 17 Pro 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 17 Pro，白色 | 79元 | 库存16
+CS151-003 | Xiaomi 17 Pro 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 17 Pro，蓝色 | 79元 | 库存36
+CS151-004 | Xiaomi 17 Pro 轻薄保护壳 | 液态硅胶，仅适配 Xiaomi 17 Pro，绿色 | 79元 | 库存20
+CS152-001 | Xiaomi 17 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 17 Pro，黑色 | 109元 | 库存30
+CS152-002 | Xiaomi 17 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 17 Pro，白色 | 109元 | 库存0
+CS152-003 | Xiaomi 17 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 17 Pro，蓝色 | 109元 | 库存19
+CS152-004 | Xiaomi 17 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 Xiaomi 17 Pro，绿色 | 109元 | 库存10
+GL15-001 | Xiaomi 17 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 17 Pro，高清款，单片装 | 39元 | 库存4
+GL15-002 | Xiaomi 17 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 17 Pro，高清款，两片装 | 64元 | 库存18
+GL15-003 | Xiaomi 17 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 17 Pro，防窥款，单片装 | 59元 | 库存10
+GL15-004 | Xiaomi 17 Pro 屏幕保护膜 | 钢化玻璃，仅适配 Xiaomi 17 Pro，防窥款，两片装 | 84元 | 库存28
+CS161-001 | REDMI K70 轻薄保护壳 | 液态硅胶，仅适配 REDMI K70，黑色 | 79元 | 库存19
+CS161-002 | REDMI K70 轻薄保护壳 | 液态硅胶，仅适配 REDMI K70，白色 | 79元 | 库存15
+CS161-003 | REDMI K70 轻薄保护壳 | 液态硅胶，仅适配 REDMI K70，蓝色 | 79元 | 库存27
+CS161-004 | REDMI K70 轻薄保护壳 | 液态硅胶，仅适配 REDMI K70，绿色 | 79元 | 库存0
+CS162-001 | REDMI K70 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K70，黑色 | 109元 | 库存11
+CS162-002 | REDMI K70 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K70，白色 | 109元 | 库存25
+CS162-003 | REDMI K70 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K70，蓝色 | 109元 | 库存21
+CS162-004 | REDMI K70 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K70，绿色 | 109元 | 库存37
+GL16-001 | REDMI K70 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K70，高清款，单片装 | 39元 | 库存16
+GL16-002 | REDMI K70 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K70，高清款，两片装 | 64元 | 库存22
+GL16-003 | REDMI K70 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K70，防窥款，单片装 | 59元 | 库存17
+GL16-004 | REDMI K70 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K70，防窥款，两片装 | 84元 | 库存26
+CS171-001 | REDMI K70 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI K70 Pro，黑色 | 79元 | 库存8
+CS171-002 | REDMI K70 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI K70 Pro，白色 | 79元 | 库存25
+CS171-003 | REDMI K70 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI K70 Pro，蓝色 | 79元 | 库存35
+CS171-004 | REDMI K70 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI K70 Pro，绿色 | 79元 | 库存11
+CS172-001 | REDMI K70 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K70 Pro，黑色 | 109元 | 库存0
+CS172-002 | REDMI K70 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K70 Pro，白色 | 109元 | 库存0
+CS172-003 | REDMI K70 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K70 Pro，蓝色 | 109元 | 库存9
+CS172-004 | REDMI K70 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K70 Pro，绿色 | 109元 | 库存0
+GL17-001 | REDMI K70 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K70 Pro，高清款，单片装 | 39元 | 库存27
+GL17-002 | REDMI K70 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K70 Pro，高清款，两片装 | 64元 | 库存8
+GL17-003 | REDMI K70 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K70 Pro，防窥款，单片装 | 59元 | 库存12
+GL17-004 | REDMI K70 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K70 Pro，防窥款，两片装 | 84元 | 库存4
+CS181-001 | REDMI K80 轻薄保护壳 | 液态硅胶，仅适配 REDMI K80，黑色 | 79元 | 库存4
+CS181-002 | REDMI K80 轻薄保护壳 | 液态硅胶，仅适配 REDMI K80，白色 | 79元 | 库存22
+CS181-003 | REDMI K80 轻薄保护壳 | 液态硅胶，仅适配 REDMI K80，蓝色 | 79元 | 库存26
+CS181-004 | REDMI K80 轻薄保护壳 | 液态硅胶，仅适配 REDMI K80，绿色 | 79元 | 库存16
+CS182-001 | REDMI K80 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K80，黑色 | 109元 | 库存31
+CS182-002 | REDMI K80 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K80，白色 | 109元 | 库存30
+CS182-003 | REDMI K80 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K80，蓝色 | 109元 | 库存31
+CS182-004 | REDMI K80 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K80，绿色 | 109元 | 库存31
+GL18-001 | REDMI K80 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K80，高清款，单片装 | 39元 | 库存33
+GL18-002 | REDMI K80 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K80，高清款，两片装 | 64元 | 库存34
+GL18-003 | REDMI K80 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K80，防窥款，单片装 | 59元 | 库存12
+GL18-004 | REDMI K80 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K80，防窥款，两片装 | 84元 | 库存0
+CS191-001 | REDMI K80 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI K80 Pro，黑色 | 79元 | 库存20
+CS191-002 | REDMI K80 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI K80 Pro，白色 | 79元 | 库存34
+CS191-003 | REDMI K80 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI K80 Pro，蓝色 | 79元 | 库存22
+CS191-004 | REDMI K80 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI K80 Pro，绿色 | 79元 | 库存0
+CS192-001 | REDMI K80 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K80 Pro，黑色 | 109元 | 库存3
+CS192-002 | REDMI K80 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K80 Pro，白色 | 109元 | 库存17
+CS192-003 | REDMI K80 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K80 Pro，蓝色 | 109元 | 库存18
+CS192-004 | REDMI K80 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K80 Pro，绿色 | 109元 | 库存16
+GL19-001 | REDMI K80 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K80 Pro，高清款，单片装 | 39元 | 库存16
+GL19-002 | REDMI K80 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K80 Pro，高清款，两片装 | 64元 | 库存8
+GL19-003 | REDMI K80 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K80 Pro，防窥款，单片装 | 59元 | 库存27
+GL19-004 | REDMI K80 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K80 Pro，防窥款，两片装 | 84元 | 库存0
+CS201-001 | REDMI K90 轻薄保护壳 | 液态硅胶，仅适配 REDMI K90，黑色 | 79元 | 库存17
+CS201-002 | REDMI K90 轻薄保护壳 | 液态硅胶，仅适配 REDMI K90，白色 | 79元 | 库存5
+CS201-003 | REDMI K90 轻薄保护壳 | 液态硅胶，仅适配 REDMI K90，蓝色 | 79元 | 库存0
+CS201-004 | REDMI K90 轻薄保护壳 | 液态硅胶，仅适配 REDMI K90，绿色 | 79元 | 库存32
+CS202-001 | REDMI K90 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K90，黑色 | 109元 | 库存34
+CS202-002 | REDMI K90 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K90，白色 | 109元 | 库存31
+CS202-003 | REDMI K90 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K90，蓝色 | 109元 | 库存10
+CS202-004 | REDMI K90 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K90，绿色 | 109元 | 库存37
+GL20-001 | REDMI K90 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K90，高清款，单片装 | 39元 | 库存28
+GL20-002 | REDMI K90 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K90，高清款，两片装 | 64元 | 库存35
+GL20-003 | REDMI K90 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K90，防窥款，单片装 | 59元 | 库存7
+GL20-004 | REDMI K90 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K90，防窥款，两片装 | 84元 | 库存31
+CS211-001 | REDMI K90 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI K90 Pro，黑色 | 79元 | 库存36
+CS211-002 | REDMI K90 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI K90 Pro，白色 | 79元 | 库存14
+CS211-003 | REDMI K90 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI K90 Pro，蓝色 | 79元 | 库存4
+CS211-004 | REDMI K90 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI K90 Pro，绿色 | 79元 | 库存0
+CS212-001 | REDMI K90 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K90 Pro，黑色 | 109元 | 库存25
+CS212-002 | REDMI K90 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K90 Pro，白色 | 109元 | 库存19
+CS212-003 | REDMI K90 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K90 Pro，蓝色 | 109元 | 库存30
+CS212-004 | REDMI K90 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI K90 Pro，绿色 | 109元 | 库存36
+GL21-001 | REDMI K90 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K90 Pro，高清款，单片装 | 39元 | 库存8
+GL21-002 | REDMI K90 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K90 Pro，高清款，两片装 | 64元 | 库存14
+GL21-003 | REDMI K90 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K90 Pro，防窥款，单片装 | 59元 | 库存20
+GL21-004 | REDMI K90 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI K90 Pro，防窥款，两片装 | 84元 | 库存31
+CS221-001 | REDMI Note 13 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 13，黑色 | 79元 | 库存0
+CS221-002 | REDMI Note 13 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 13，白色 | 79元 | 库存20
+CS221-003 | REDMI Note 13 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 13，蓝色 | 79元 | 库存30
+CS221-004 | REDMI Note 13 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 13，绿色 | 79元 | 库存21
+CS222-001 | REDMI Note 13 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 13，黑色 | 109元 | 库存0
+CS222-002 | REDMI Note 13 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 13，白色 | 109元 | 库存20
+CS222-003 | REDMI Note 13 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 13，蓝色 | 109元 | 库存34
+CS222-004 | REDMI Note 13 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 13，绿色 | 109元 | 库存27
+GL22-001 | REDMI Note 13 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 13，高清款，单片装 | 39元 | 库存5
+GL22-002 | REDMI Note 13 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 13，高清款，两片装 | 64元 | 库存29
+GL22-003 | REDMI Note 13 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 13，防窥款，单片装 | 59元 | 库存19
+GL22-004 | REDMI Note 13 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 13，防窥款，两片装 | 84元 | 库存0
+CS231-001 | REDMI Note 13 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 13 Pro，黑色 | 79元 | 库存34
+CS231-002 | REDMI Note 13 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 13 Pro，白色 | 79元 | 库存7
+CS231-003 | REDMI Note 13 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 13 Pro，蓝色 | 79元 | 库存31
+CS231-004 | REDMI Note 13 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 13 Pro，绿色 | 79元 | 库存0
+CS232-001 | REDMI Note 13 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 13 Pro，黑色 | 109元 | 库存35
+CS232-002 | REDMI Note 13 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 13 Pro，白色 | 109元 | 库存1
+CS232-003 | REDMI Note 13 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 13 Pro，蓝色 | 109元 | 库存37
+CS232-004 | REDMI Note 13 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 13 Pro，绿色 | 109元 | 库存12
+GL23-001 | REDMI Note 13 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 13 Pro，高清款，单片装 | 39元 | 库存0
+GL23-002 | REDMI Note 13 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 13 Pro，高清款，两片装 | 64元 | 库存10
+GL23-003 | REDMI Note 13 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 13 Pro，防窥款，单片装 | 59元 | 库存15
+GL23-004 | REDMI Note 13 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 13 Pro，防窥款，两片装 | 84元 | 库存21
+CS241-001 | REDMI Note 14 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 14，黑色 | 79元 | 库存17
+CS241-002 | REDMI Note 14 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 14，白色 | 79元 | 库存36
+CS241-003 | REDMI Note 14 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 14，蓝色 | 79元 | 库存6
+CS241-004 | REDMI Note 14 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 14，绿色 | 79元 | 库存0
+CS242-001 | REDMI Note 14 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 14，黑色 | 109元 | 库存18
+CS242-002 | REDMI Note 14 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 14，白色 | 109元 | 库存17
+CS242-003 | REDMI Note 14 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 14，蓝色 | 109元 | 库存6
+CS242-004 | REDMI Note 14 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 14，绿色 | 109元 | 库存24
+GL24-001 | REDMI Note 14 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 14，高清款，单片装 | 39元 | 库存36
+GL24-002 | REDMI Note 14 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 14，高清款，两片装 | 64元 | 库存0
+GL24-003 | REDMI Note 14 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 14，防窥款，单片装 | 59元 | 库存17
+GL24-004 | REDMI Note 14 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 14，防窥款，两片装 | 84元 | 库存35
+CS251-001 | REDMI Note 14 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 14 Pro，黑色 | 79元 | 库存17
+CS251-002 | REDMI Note 14 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 14 Pro，白色 | 79元 | 库存0
+CS251-003 | REDMI Note 14 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 14 Pro，蓝色 | 79元 | 库存3
+CS251-004 | REDMI Note 14 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 14 Pro，绿色 | 79元 | 库存27
+CS252-001 | REDMI Note 14 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 14 Pro，黑色 | 109元 | 库存29
+CS252-002 | REDMI Note 14 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 14 Pro，白色 | 109元 | 库存34
+CS252-003 | REDMI Note 14 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 14 Pro，蓝色 | 109元 | 库存30
+CS252-004 | REDMI Note 14 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 14 Pro，绿色 | 109元 | 库存25
+GL25-001 | REDMI Note 14 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 14 Pro，高清款，单片装 | 39元 | 库存30
+GL25-002 | REDMI Note 14 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 14 Pro，高清款，两片装 | 64元 | 库存31
+GL25-003 | REDMI Note 14 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 14 Pro，防窥款，单片装 | 59元 | 库存26
+GL25-004 | REDMI Note 14 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 14 Pro，防窥款，两片装 | 84元 | 库存12
+CS261-001 | REDMI Note 15 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 15，黑色 | 79元 | 库存0
+CS261-002 | REDMI Note 15 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 15，白色 | 79元 | 库存35
+CS261-003 | REDMI Note 15 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 15，蓝色 | 79元 | 库存20
+CS261-004 | REDMI Note 15 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 15，绿色 | 79元 | 库存17
+CS262-001 | REDMI Note 15 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 15，黑色 | 109元 | 库存3
+CS262-002 | REDMI Note 15 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 15，白色 | 109元 | 库存0
+CS262-003 | REDMI Note 15 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 15，蓝色 | 109元 | 库存12
+CS262-004 | REDMI Note 15 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 15，绿色 | 109元 | 库存29
+GL26-001 | REDMI Note 15 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 15，高清款，单片装 | 39元 | 库存9
+GL26-002 | REDMI Note 15 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 15，高清款，两片装 | 64元 | 库存29
+GL26-003 | REDMI Note 15 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 15，防窥款，单片装 | 59元 | 库存6
+GL26-004 | REDMI Note 15 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 15，防窥款，两片装 | 84元 | 库存27
+CS271-001 | REDMI Note 15 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 15 Pro，黑色 | 79元 | 库存29
+CS271-002 | REDMI Note 15 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 15 Pro，白色 | 79元 | 库存37
+CS271-003 | REDMI Note 15 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 15 Pro，蓝色 | 79元 | 库存0
+CS271-004 | REDMI Note 15 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Note 15 Pro，绿色 | 79元 | 库存0
+CS272-001 | REDMI Note 15 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 15 Pro，黑色 | 109元 | 库存30
+CS272-002 | REDMI Note 15 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 15 Pro，白色 | 109元 | 库存26
+CS272-003 | REDMI Note 15 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 15 Pro，蓝色 | 109元 | 库存3
+CS272-004 | REDMI Note 15 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Note 15 Pro，绿色 | 109元 | 库存26
+GL27-001 | REDMI Note 15 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 15 Pro，高清款，单片装 | 39元 | 库存22
+GL27-002 | REDMI Note 15 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 15 Pro，高清款，两片装 | 64元 | 库存0
+GL27-003 | REDMI Note 15 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 15 Pro，防窥款，单片装 | 59元 | 库存0
+GL27-004 | REDMI Note 15 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Note 15 Pro，防窥款，两片装 | 84元 | 库存32
+CS281-001 | REDMI Turbo 3 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 3，黑色 | 79元 | 库存12
+CS281-002 | REDMI Turbo 3 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 3，白色 | 79元 | 库存29
+CS281-003 | REDMI Turbo 3 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 3，蓝色 | 79元 | 库存0
+CS281-004 | REDMI Turbo 3 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 3，绿色 | 79元 | 库存36
+CS282-001 | REDMI Turbo 3 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 3，黑色 | 109元 | 库存32
+CS282-002 | REDMI Turbo 3 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 3，白色 | 109元 | 库存12
+CS282-003 | REDMI Turbo 3 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 3，蓝色 | 109元 | 库存0
+CS282-004 | REDMI Turbo 3 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 3，绿色 | 109元 | 库存7
+GL28-001 | REDMI Turbo 3 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 3，高清款，单片装 | 39元 | 库存30
+GL28-002 | REDMI Turbo 3 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 3，高清款，两片装 | 64元 | 库存6
+GL28-003 | REDMI Turbo 3 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 3，防窥款，单片装 | 59元 | 库存30
+GL28-004 | REDMI Turbo 3 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 3，防窥款，两片装 | 84元 | 库存11
+CS291-001 | REDMI Turbo 3 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 3 Pro，黑色 | 79元 | 库存5
+CS291-002 | REDMI Turbo 3 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 3 Pro，白色 | 79元 | 库存20
+CS291-003 | REDMI Turbo 3 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 3 Pro，蓝色 | 79元 | 库存17
+CS291-004 | REDMI Turbo 3 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 3 Pro，绿色 | 79元 | 库存25
+CS292-001 | REDMI Turbo 3 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 3 Pro，黑色 | 109元 | 库存29
+CS292-002 | REDMI Turbo 3 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 3 Pro，白色 | 109元 | 库存21
+CS292-003 | REDMI Turbo 3 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 3 Pro，蓝色 | 109元 | 库存21
+CS292-004 | REDMI Turbo 3 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 3 Pro，绿色 | 109元 | 库存17
+GL29-001 | REDMI Turbo 3 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 3 Pro，高清款，单片装 | 39元 | 库存32
+GL29-002 | REDMI Turbo 3 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 3 Pro，高清款，两片装 | 64元 | 库存23
+GL29-003 | REDMI Turbo 3 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 3 Pro，防窥款，单片装 | 59元 | 库存22
+GL29-004 | REDMI Turbo 3 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 3 Pro，防窥款，两片装 | 84元 | 库存35
+CS301-001 | REDMI Turbo 4 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 4，黑色 | 79元 | 库存16
+CS301-002 | REDMI Turbo 4 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 4，白色 | 79元 | 库存0
+CS301-003 | REDMI Turbo 4 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 4，蓝色 | 79元 | 库存6
+CS301-004 | REDMI Turbo 4 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 4，绿色 | 79元 | 库存8
+CS302-001 | REDMI Turbo 4 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 4，黑色 | 109元 | 库存6
+CS302-002 | REDMI Turbo 4 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 4，白色 | 109元 | 库存15
+CS302-003 | REDMI Turbo 4 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 4，蓝色 | 109元 | 库存13
+CS302-004 | REDMI Turbo 4 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 4，绿色 | 109元 | 库存20
+GL30-001 | REDMI Turbo 4 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 4，高清款，单片装 | 39元 | 库存19
+GL30-002 | REDMI Turbo 4 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 4，高清款，两片装 | 64元 | 库存17
+GL30-003 | REDMI Turbo 4 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 4，防窥款，单片装 | 59元 | 库存23
+GL30-004 | REDMI Turbo 4 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 4，防窥款，两片装 | 84元 | 库存8
+CS311-001 | REDMI Turbo 4 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 4 Pro，黑色 | 79元 | 库存25
+CS311-002 | REDMI Turbo 4 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 4 Pro，白色 | 79元 | 库存11
+CS311-003 | REDMI Turbo 4 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 4 Pro，蓝色 | 79元 | 库存18
+CS311-004 | REDMI Turbo 4 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 4 Pro，绿色 | 79元 | 库存34
+CS312-001 | REDMI Turbo 4 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 4 Pro，黑色 | 109元 | 库存13
+CS312-002 | REDMI Turbo 4 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 4 Pro，白色 | 109元 | 库存13
+CS312-003 | REDMI Turbo 4 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 4 Pro，蓝色 | 109元 | 库存0
+CS312-004 | REDMI Turbo 4 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 4 Pro，绿色 | 109元 | 库存27
+GL31-001 | REDMI Turbo 4 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 4 Pro，高清款，单片装 | 39元 | 库存4
+GL31-002 | REDMI Turbo 4 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 4 Pro，高清款，两片装 | 64元 | 库存28
+GL31-003 | REDMI Turbo 4 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 4 Pro，防窥款，单片装 | 59元 | 库存0
+GL31-004 | REDMI Turbo 4 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 4 Pro，防窥款，两片装 | 84元 | 库存36
+CS321-001 | REDMI Turbo 5 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 5，黑色 | 79元 | 库存22
+CS321-002 | REDMI Turbo 5 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 5，白色 | 79元 | 库存33
+CS321-003 | REDMI Turbo 5 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 5，蓝色 | 79元 | 库存16
+CS321-004 | REDMI Turbo 5 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 5，绿色 | 79元 | 库存0
+CS322-001 | REDMI Turbo 5 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 5，黑色 | 109元 | 库存6
+CS322-002 | REDMI Turbo 5 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 5，白色 | 109元 | 库存28
+CS322-003 | REDMI Turbo 5 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 5，蓝色 | 109元 | 库存0
+CS322-004 | REDMI Turbo 5 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 5，绿色 | 109元 | 库存27
+GL32-001 | REDMI Turbo 5 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 5，高清款，单片装 | 39元 | 库存10
+GL32-002 | REDMI Turbo 5 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 5，高清款，两片装 | 64元 | 库存3
+GL32-003 | REDMI Turbo 5 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 5，防窥款，单片装 | 59元 | 库存32
+GL32-004 | REDMI Turbo 5 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 5，防窥款，两片装 | 84元 | 库存10
+CS331-001 | REDMI Turbo 5 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 5 Pro，黑色 | 79元 | 库存30
+CS331-002 | REDMI Turbo 5 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 5 Pro，白色 | 79元 | 库存27
+CS331-003 | REDMI Turbo 5 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 5 Pro，蓝色 | 79元 | 库存22
+CS331-004 | REDMI Turbo 5 Pro 轻薄保护壳 | 液态硅胶，仅适配 REDMI Turbo 5 Pro，绿色 | 79元 | 库存0
+CS332-001 | REDMI Turbo 5 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 5 Pro，黑色 | 109元 | 库存22
+CS332-002 | REDMI Turbo 5 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 5 Pro，白色 | 109元 | 库存11
+CS332-003 | REDMI Turbo 5 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 5 Pro，蓝色 | 109元 | 库存37
+CS332-004 | REDMI Turbo 5 Pro 防摔保护壳 | TPU 包边，四角加固，仅适配 REDMI Turbo 5 Pro，绿色 | 109元 | 库存0
+GL33-001 | REDMI Turbo 5 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 5 Pro，高清款，单片装 | 39元 | 库存0
+GL33-002 | REDMI Turbo 5 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 5 Pro，高清款，两片装 | 64元 | 库存18
+GL33-003 | REDMI Turbo 5 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 5 Pro，防窥款，单片装 | 59元 | 库存34
+GL33-004 | REDMI Turbo 5 Pro 屏幕保护膜 | 钢化玻璃，仅适配 REDMI Turbo 5 Pro，防窥款，两片装 | 84元 | 库存23
+
+笔记本
+MA01-001 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，16GB+256GB，黑色 | 6499元 | 库存32
+MA01-002 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，16GB+256GB，白色 | 6499元 | 库存4
+MA01-003 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，16GB+256GB，蓝色 | 6499元 | 库存0
+MA01-004 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，16GB+256GB，绿色 | 6499元 | 库存0
+MA01-005 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，16GB+512GB，黑色 | 7699元 | 库存4
+MA01-006 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，16GB+512GB，白色 | 7699元 | 库存1
+MA01-007 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，16GB+512GB，蓝色 | 7699元 | 库存17
+MA01-008 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，16GB+512GB，绿色 | 7699元 | 库存4
+MA01-009 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，24GB+512GB，黑色 | 8899元 | 库存13
+MA01-010 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，24GB+512GB，白色 | 8899元 | 库存36
+MA01-011 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，24GB+512GB，蓝色 | 8899元 | 库存10
+MA01-012 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，24GB+512GB，绿色 | 8899元 | 库存22
+MA01-013 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，24GB+1TB，黑色 | 10099元 | 库存4
+MA01-014 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，24GB+1TB，白色 | 10099元 | 库存4
+MA01-015 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，24GB+1TB，蓝色 | 10099元 | 库存0
+MA01-016 | Apple MacBook Air 13英寸（M2） | M2 芯片，无风扇设计，24GB+1TB，绿色 | 10099元 | 库存7
+MA02-001 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，16GB+256GB，黑色 | 7999元 | 库存7
+MA02-002 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，16GB+256GB，白色 | 7999元 | 库存17
+MA02-003 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，16GB+256GB，蓝色 | 7999元 | 库存9
+MA02-004 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，16GB+256GB，绿色 | 7999元 | 库存3
+MA02-005 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，16GB+512GB，黑色 | 9199元 | 库存14
+MA02-006 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，16GB+512GB，白色 | 9199元 | 库存0
+MA02-007 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，16GB+512GB，蓝色 | 9199元 | 库存8
+MA02-008 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，16GB+512GB，绿色 | 9199元 | 库存14
+MA02-009 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，24GB+512GB，黑色 | 10399元 | 库存25
+MA02-010 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，24GB+512GB，白色 | 10399元 | 库存2
+MA02-011 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，24GB+512GB，蓝色 | 10399元 | 库存34
+MA02-012 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，24GB+512GB，绿色 | 10399元 | 库存4
+MA02-013 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，24GB+1TB，黑色 | 11599元 | 库存13
+MA02-014 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，24GB+1TB，白色 | 11599元 | 库存17
+MA02-015 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，24GB+1TB，蓝色 | 11599元 | 库存9
+MA02-016 | Apple MacBook Air 15英寸（M2） | M2 芯片，无风扇设计，24GB+1TB，绿色 | 11599元 | 库存0
+MA03-001 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，16GB+256GB，黑色 | 6999元 | 库存12
+MA03-002 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，16GB+256GB，白色 | 6999元 | 库存2
+MA03-003 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，16GB+256GB，蓝色 | 6999元 | 库存29
+MA03-004 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，16GB+256GB，绿色 | 6999元 | 库存0
+MA03-005 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，16GB+512GB，黑色 | 8199元 | 库存36
+MA03-006 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，16GB+512GB，白色 | 8199元 | 库存13
+MA03-007 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，16GB+512GB，蓝色 | 8199元 | 库存36
+MA03-008 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，16GB+512GB，绿色 | 8199元 | 库存10
+MA03-009 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，24GB+512GB，黑色 | 9399元 | 库存5
+MA03-010 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，24GB+512GB，白色 | 9399元 | 库存31
+MA03-011 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，24GB+512GB，蓝色 | 9399元 | 库存18
+MA03-012 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，24GB+512GB，绿色 | 9399元 | 库存34
+MA03-013 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，24GB+1TB，黑色 | 10599元 | 库存9
+MA03-014 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，24GB+1TB，白色 | 10599元 | 库存22
+MA03-015 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，24GB+1TB，蓝色 | 10599元 | 库存3
+MA03-016 | Apple MacBook Air 13英寸（M3） | M3 芯片，无风扇设计，24GB+1TB，绿色 | 10599元 | 库存37
+MA04-001 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，16GB+256GB，黑色 | 8499元 | 库存20
+MA04-002 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，16GB+256GB，白色 | 8499元 | 库存2
+MA04-003 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，16GB+256GB，蓝色 | 8499元 | 库存16
+MA04-004 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，16GB+256GB，绿色 | 8499元 | 库存19
+MA04-005 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，16GB+512GB，黑色 | 9699元 | 库存13
+MA04-006 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，16GB+512GB，白色 | 9699元 | 库存17
+MA04-007 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，16GB+512GB，蓝色 | 9699元 | 库存0
+MA04-008 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，16GB+512GB，绿色 | 9699元 | 库存5
+MA04-009 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，24GB+512GB，黑色 | 10899元 | 库存13
+MA04-010 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，24GB+512GB，白色 | 10899元 | 库存27
+MA04-011 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，24GB+512GB，蓝色 | 10899元 | 库存0
+MA04-012 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，24GB+512GB，绿色 | 10899元 | 库存3
+MA04-013 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，24GB+1TB，黑色 | 12099元 | 库存8
+MA04-014 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，24GB+1TB，白色 | 12099元 | 库存13
+MA04-015 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，24GB+1TB，蓝色 | 12099元 | 库存16
+MA04-016 | Apple MacBook Air 15英寸（M3） | M3 芯片，无风扇设计，24GB+1TB，绿色 | 12099元 | 库存5
+MA05-001 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，16GB+256GB，黑色 | 7499元 | 库存10
+MA05-002 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，16GB+256GB，白色 | 7499元 | 库存30
+MA05-003 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，16GB+256GB，蓝色 | 7499元 | 库存1
+MA05-004 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，16GB+256GB，绿色 | 7499元 | 库存5
+MA05-005 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，16GB+512GB，黑色 | 8699元 | 库存6
+MA05-006 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，16GB+512GB，白色 | 8699元 | 库存13
+MA05-007 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，16GB+512GB，蓝色 | 8699元 | 库存19
+MA05-008 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，16GB+512GB，绿色 | 8699元 | 库存25
+MA05-009 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，24GB+512GB，黑色 | 9899元 | 库存14
+MA05-010 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，24GB+512GB，白色 | 9899元 | 库存33
+MA05-011 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，24GB+512GB，蓝色 | 9899元 | 库存21
+MA05-012 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，24GB+512GB，绿色 | 9899元 | 库存8
+MA05-013 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，24GB+1TB，黑色 | 11099元 | 库存21
+MA05-014 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，24GB+1TB，白色 | 11099元 | 库存5
+MA05-015 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，24GB+1TB，蓝色 | 11099元 | 库存6
+MA05-016 | Apple MacBook Air 13英寸（M4） | M4 芯片，无风扇设计，24GB+1TB，绿色 | 11099元 | 库存23
+MA06-001 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，16GB+256GB，黑色 | 8999元 | 库存7
+MA06-002 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，16GB+256GB，白色 | 8999元 | 库存4
+MA06-003 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，16GB+256GB，蓝色 | 8999元 | 库存16
+MA06-004 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，16GB+256GB，绿色 | 8999元 | 库存24
+MA06-005 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，16GB+512GB，黑色 | 10199元 | 库存10
+MA06-006 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，16GB+512GB，白色 | 10199元 | 库存20
+MA06-007 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，16GB+512GB，蓝色 | 10199元 | 库存28
+MA06-008 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，16GB+512GB，绿色 | 10199元 | 库存4
+MA06-009 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，24GB+512GB，黑色 | 11399元 | 库存13
+MA06-010 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，24GB+512GB，白色 | 11399元 | 库存0
+MA06-011 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，24GB+512GB，蓝色 | 11399元 | 库存0
+MA06-012 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，24GB+512GB，绿色 | 11399元 | 库存8
+MA06-013 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，24GB+1TB，黑色 | 12599元 | 库存21
+MA06-014 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，24GB+1TB，白色 | 12599元 | 库存0
+MA06-015 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，24GB+1TB，蓝色 | 12599元 | 库存3
+MA06-016 | Apple MacBook Air 15英寸（M4） | M4 芯片，无风扇设计，24GB+1TB，绿色 | 12599元 | 库存18
+NB114-001 | MacBook Pro 14英寸（Apple M4） | Apple M4，14英寸屏幕，16GB+512GB，银色 | 11999元 | 库存31
+NB114-002 | MacBook Pro 14英寸（Apple M4） | Apple M4，14英寸屏幕，16GB+512GB，深空灰色 | 11999元 | 库存11
+NB114-003 | MacBook Pro 14英寸（Apple M4） | Apple M4，14英寸屏幕，24GB+1TB，银色 | 12899元 | 库存9
+NB114-004 | MacBook Pro 14英寸（Apple M4） | Apple M4，14英寸屏幕，24GB+1TB，深空灰色 | 12899元 | 库存16
+NB114-005 | MacBook Pro 14英寸（Apple M4） | Apple M4，14英寸屏幕，32GB+1TB，银色 | 13699元 | 库存30
+NB114-006 | MacBook Pro 14英寸（Apple M4） | Apple M4，14英寸屏幕，32GB+1TB，深空灰色 | 13699元 | 库存0
+NB116-001 | MacBook Pro 16英寸（Apple M4） | Apple M4，16英寸屏幕，16GB+512GB，银色 | 12999元 | 库存13
+NB116-002 | MacBook Pro 16英寸（Apple M4） | Apple M4，16英寸屏幕，16GB+512GB，深空灰色 | 12999元 | 库存19
+NB116-003 | MacBook Pro 16英寸（Apple M4） | Apple M4，16英寸屏幕，24GB+1TB，银色 | 13899元 | 库存5
+NB116-004 | MacBook Pro 16英寸（Apple M4） | Apple M4，16英寸屏幕，24GB+1TB，深空灰色 | 13899元 | 库存1
+NB116-005 | MacBook Pro 16英寸（Apple M4） | Apple M4，16英寸屏幕，32GB+1TB，银色 | 14699元 | 库存20
+NB116-006 | MacBook Pro 16英寸（Apple M4） | Apple M4，16英寸屏幕，32GB+1TB，深空灰色 | 14699元 | 库存11
+NB214-001 | REDMI Book 14英寸（酷睿 Ultra 5） | 酷睿 Ultra 5，14英寸屏幕，16GB+512GB，银色 | 3999元 | 库存9
+NB214-002 | REDMI Book 14英寸（酷睿 Ultra 5） | 酷睿 Ultra 5，14英寸屏幕，16GB+512GB，深空灰色 | 3999元 | 库存24
+NB214-003 | REDMI Book 14英寸（酷睿 Ultra 5） | 酷睿 Ultra 5，14英寸屏幕，24GB+1TB，银色 | 4899元 | 库存0
+NB214-004 | REDMI Book 14英寸（酷睿 Ultra 5） | 酷睿 Ultra 5，14英寸屏幕，24GB+1TB，深空灰色 | 4899元 | 库存14
+NB214-005 | REDMI Book 14英寸（酷睿 Ultra 5） | 酷睿 Ultra 5，14英寸屏幕，32GB+1TB，银色 | 5699元 | 库存33
+NB214-006 | REDMI Book 14英寸（酷睿 Ultra 5） | 酷睿 Ultra 5，14英寸屏幕，32GB+1TB，深空灰色 | 5699元 | 库存2
+NB216-001 | REDMI Book 16英寸（酷睿 Ultra 5） | 酷睿 Ultra 5，16英寸屏幕，16GB+512GB，银色 | 4999元 | 库存6
+NB216-002 | REDMI Book 16英寸（酷睿 Ultra 5） | 酷睿 Ultra 5，16英寸屏幕，16GB+512GB，深空灰色 | 4999元 | 库存24
+NB216-003 | REDMI Book 16英寸（酷睿 Ultra 5） | 酷睿 Ultra 5，16英寸屏幕，24GB+1TB，银色 | 5899元 | 库存20
+NB216-004 | REDMI Book 16英寸（酷睿 Ultra 5） | 酷睿 Ultra 5，16英寸屏幕，24GB+1TB，深空灰色 | 5899元 | 库存0
+NB216-005 | REDMI Book 16英寸（酷睿 Ultra 5） | 酷睿 Ultra 5，16英寸屏幕，32GB+1TB，银色 | 6699元 | 库存12
+NB216-006 | REDMI Book 16英寸（酷睿 Ultra 5） | 酷睿 Ultra 5，16英寸屏幕，32GB+1TB，深空灰色 | 6699元 | 库存26
+NB314-001 | REDMI Book Pro 14英寸（酷睿 Ultra 7） | 酷睿 Ultra 7，14英寸屏幕，16GB+512GB，银色 | 5999元 | 库存10
+NB314-002 | REDMI Book Pro 14英寸（酷睿 Ultra 7） | 酷睿 Ultra 7，14英寸屏幕，16GB+512GB，深空灰色 | 5999元 | 库存36
+NB314-003 | REDMI Book Pro 14英寸（酷睿 Ultra 7） | 酷睿 Ultra 7，14英寸屏幕，24GB+1TB，银色 | 6899元 | 库存0
+NB314-004 | REDMI Book Pro 14英寸（酷睿 Ultra 7） | 酷睿 Ultra 7，14英寸屏幕，24GB+1TB，深空灰色 | 6899元 | 库存30
+NB314-005 | REDMI Book Pro 14英寸（酷睿 Ultra 7） | 酷睿 Ultra 7，14英寸屏幕，32GB+1TB，银色 | 7699元 | 库存34
+NB314-006 | REDMI Book Pro 14英寸（酷睿 Ultra 7） | 酷睿 Ultra 7，14英寸屏幕，32GB+1TB，深空灰色 | 7699元 | 库存23
+NB316-001 | REDMI Book Pro 16英寸（酷睿 Ultra 7） | 酷睿 Ultra 7，16英寸屏幕，16GB+512GB，银色 | 6999元 | 库存3
+NB316-002 | REDMI Book Pro 16英寸（酷睿 Ultra 7） | 酷睿 Ultra 7，16英寸屏幕，16GB+512GB，深空灰色 | 6999元 | 库存0
+NB316-003 | REDMI Book Pro 16英寸（酷睿 Ultra 7） | 酷睿 Ultra 7，16英寸屏幕，24GB+1TB，银色 | 7899元 | 库存16
+NB316-004 | REDMI Book Pro 16英寸（酷睿 Ultra 7） | 酷睿 Ultra 7，16英寸屏幕，24GB+1TB，深空灰色 | 7899元 | 库存23
+NB316-005 | REDMI Book Pro 16英寸（酷睿 Ultra 7） | 酷睿 Ultra 7，16英寸屏幕，32GB+1TB，银色 | 8699元 | 库存0
+NB316-006 | REDMI Book Pro 16英寸（酷睿 Ultra 7） | 酷睿 Ultra 7，16英寸屏幕，32GB+1TB，深空灰色 | 8699元 | 库存33
+
+穿戴配件
+SB140-001 | Apple Watch SE 替换表带（40毫米） | 适配 Apple Watch SE 40毫米表壳，硅胶，黑色 | 99元 | 库存22
+SB140-002 | Apple Watch SE 替换表带（40毫米） | 适配 Apple Watch SE 40毫米表壳，硅胶，白色 | 99元 | 库存20
+SB140-003 | Apple Watch SE 替换表带（40毫米） | 适配 Apple Watch SE 40毫米表壳，硅胶，蓝色 | 99元 | 库存0
+SB140-004 | Apple Watch SE 替换表带（40毫米） | 适配 Apple Watch SE 40毫米表壳，硅胶，绿色 | 99元 | 库存0
+SB140-005 | Apple Watch SE 替换表带（40毫米） | 适配 Apple Watch SE 40毫米表壳，编织尼龙，黑色 | 129元 | 库存32
+SB140-006 | Apple Watch SE 替换表带（40毫米） | 适配 Apple Watch SE 40毫米表壳，编织尼龙，白色 | 129元 | 库存21
+SB140-007 | Apple Watch SE 替换表带（40毫米） | 适配 Apple Watch SE 40毫米表壳，编织尼龙，蓝色 | 129元 | 库存11
+SB140-008 | Apple Watch SE 替换表带（40毫米） | 适配 Apple Watch SE 40毫米表壳，编织尼龙，绿色 | 129元 | 库存14
+SB140-009 | Apple Watch SE 替换表带（40毫米） | 适配 Apple Watch SE 40毫米表壳，不锈钢，黑色 | 199元 | 库存34
+SB140-010 | Apple Watch SE 替换表带（40毫米） | 适配 Apple Watch SE 40毫米表壳，不锈钢，白色 | 199元 | 库存30
+SB140-011 | Apple Watch SE 替换表带（40毫米） | 适配 Apple Watch SE 40毫米表壳，不锈钢，蓝色 | 199元 | 库存4
+SB140-012 | Apple Watch SE 替换表带（40毫米） | 适配 Apple Watch SE 40毫米表壳，不锈钢，绿色 | 199元 | 库存1
+SB144-001 | Apple Watch SE 替换表带（44毫米） | 适配 Apple Watch SE 44毫米表壳，硅胶，黑色 | 99元 | 库存1
+SB144-002 | Apple Watch SE 替换表带（44毫米） | 适配 Apple Watch SE 44毫米表壳，硅胶，白色 | 99元 | 库存20
+SB144-003 | Apple Watch SE 替换表带（44毫米） | 适配 Apple Watch SE 44毫米表壳，硅胶，蓝色 | 99元 | 库存10
+SB144-004 | Apple Watch SE 替换表带（44毫米） | 适配 Apple Watch SE 44毫米表壳，硅胶，绿色 | 99元 | 库存0
+SB144-005 | Apple Watch SE 替换表带（44毫米） | 适配 Apple Watch SE 44毫米表壳，编织尼龙，黑色 | 129元 | 库存22
+SB144-006 | Apple Watch SE 替换表带（44毫米） | 适配 Apple Watch SE 44毫米表壳，编织尼龙，白色 | 129元 | 库存3
+SB144-007 | Apple Watch SE 替换表带（44毫米） | 适配 Apple Watch SE 44毫米表壳，编织尼龙，蓝色 | 129元 | 库存24
+SB144-008 | Apple Watch SE 替换表带（44毫米） | 适配 Apple Watch SE 44毫米表壳，编织尼龙，绿色 | 129元 | 库存7
+SB144-009 | Apple Watch SE 替换表带（44毫米） | 适配 Apple Watch SE 44毫米表壳，不锈钢，黑色 | 199元 | 库存16
+SB144-010 | Apple Watch SE 替换表带（44毫米） | 适配 Apple Watch SE 44毫米表壳，不锈钢，白色 | 199元 | 库存22
+SB144-011 | Apple Watch SE 替换表带（44毫米） | 适配 Apple Watch SE 44毫米表壳，不锈钢，蓝色 | 199元 | 库存31
+SB144-012 | Apple Watch SE 替换表带（44毫米） | 适配 Apple Watch SE 44毫米表壳，不锈钢，绿色 | 199元 | 库存24
+SB240-001 | Apple Watch Series 9 替换表带（40毫米） | 适配 Apple Watch Series 9 40毫米表壳，硅胶，黑色 | 99元 | 库存14
+SB240-002 | Apple Watch Series 9 替换表带（40毫米） | 适配 Apple Watch Series 9 40毫米表壳，硅胶，白色 | 99元 | 库存27
+SB240-003 | Apple Watch Series 9 替换表带（40毫米） | 适配 Apple Watch Series 9 40毫米表壳，硅胶，蓝色 | 99元 | 库存15
+SB240-004 | Apple Watch Series 9 替换表带（40毫米） | 适配 Apple Watch Series 9 40毫米表壳，硅胶，绿色 | 99元 | 库存16
+SB240-005 | Apple Watch Series 9 替换表带（40毫米） | 适配 Apple Watch Series 9 40毫米表壳，编织尼龙，黑色 | 129元 | 库存5
+SB240-006 | Apple Watch Series 9 替换表带（40毫米） | 适配 Apple Watch Series 9 40毫米表壳，编织尼龙，白色 | 129元 | 库存21
+SB240-007 | Apple Watch Series 9 替换表带（40毫米） | 适配 Apple Watch Series 9 40毫米表壳，编织尼龙，蓝色 | 129元 | 库存21
+SB240-008 | Apple Watch Series 9 替换表带（40毫米） | 适配 Apple Watch Series 9 40毫米表壳，编织尼龙，绿色 | 129元 | 库存19
+SB240-009 | Apple Watch Series 9 替换表带（40毫米） | 适配 Apple Watch Series 9 40毫米表壳，不锈钢，黑色 | 199元 | 库存36
+SB240-010 | Apple Watch Series 9 替换表带（40毫米） | 适配 Apple Watch Series 9 40毫米表壳，不锈钢，白色 | 199元 | 库存6
+SB240-011 | Apple Watch Series 9 替换表带（40毫米） | 适配 Apple Watch Series 9 40毫米表壳，不锈钢，蓝色 | 199元 | 库存16
+SB240-012 | Apple Watch Series 9 替换表带（40毫米） | 适配 Apple Watch Series 9 40毫米表壳，不锈钢，绿色 | 199元 | 库存25
+SB244-001 | Apple Watch Series 9 替换表带（44毫米） | 适配 Apple Watch Series 9 44毫米表壳，硅胶，黑色 | 99元 | 库存1
+SB244-002 | Apple Watch Series 9 替换表带（44毫米） | 适配 Apple Watch Series 9 44毫米表壳，硅胶，白色 | 99元 | 库存17
+SB244-003 | Apple Watch Series 9 替换表带（44毫米） | 适配 Apple Watch Series 9 44毫米表壳，硅胶，蓝色 | 99元 | 库存14
+SB244-004 | Apple Watch Series 9 替换表带（44毫米） | 适配 Apple Watch Series 9 44毫米表壳，硅胶，绿色 | 99元 | 库存37
+SB244-005 | Apple Watch Series 9 替换表带（44毫米） | 适配 Apple Watch Series 9 44毫米表壳，编织尼龙，黑色 | 129元 | 库存20
+SB244-006 | Apple Watch Series 9 替换表带（44毫米） | 适配 Apple Watch Series 9 44毫米表壳，编织尼龙，白色 | 129元 | 库存26
+SB244-007 | Apple Watch Series 9 替换表带（44毫米） | 适配 Apple Watch Series 9 44毫米表壳，编织尼龙，蓝色 | 129元 | 库存1
+SB244-008 | Apple Watch Series 9 替换表带（44毫米） | 适配 Apple Watch Series 9 44毫米表壳，编织尼龙，绿色 | 129元 | 库存10
+SB244-009 | Apple Watch Series 9 替换表带（44毫米） | 适配 Apple Watch Series 9 44毫米表壳，不锈钢，黑色 | 199元 | 库存32
+SB244-010 | Apple Watch Series 9 替换表带（44毫米） | 适配 Apple Watch Series 9 44毫米表壳，不锈钢，白色 | 199元 | 库存11
+SB244-011 | Apple Watch Series 9 替换表带（44毫米） | 适配 Apple Watch Series 9 44毫米表壳，不锈钢，蓝色 | 199元 | 库存33
+SB244-012 | Apple Watch Series 9 替换表带（44毫米） | 适配 Apple Watch Series 9 44毫米表壳，不锈钢，绿色 | 199元 | 库存2
+SB342-001 | Apple Watch Series 10 替换表带（42毫米） | 适配 Apple Watch Series 10 42毫米表壳，硅胶，黑色 | 99元 | 库存27
+SB342-002 | Apple Watch Series 10 替换表带（42毫米） | 适配 Apple Watch Series 10 42毫米表壳，硅胶，白色 | 99元 | 库存0
+SB342-003 | Apple Watch Series 10 替换表带（42毫米） | 适配 Apple Watch Series 10 42毫米表壳，硅胶，蓝色 | 99元 | 库存0
+SB342-004 | Apple Watch Series 10 替换表带（42毫米） | 适配 Apple Watch Series 10 42毫米表壳，硅胶，绿色 | 99元 | 库存33
+SB342-005 | Apple Watch Series 10 替换表带（42毫米） | 适配 Apple Watch Series 10 42毫米表壳，编织尼龙，黑色 | 129元 | 库存28
+SB342-006 | Apple Watch Series 10 替换表带（42毫米） | 适配 Apple Watch Series 10 42毫米表壳，编织尼龙，白色 | 129元 | 库存11
+SB342-007 | Apple Watch Series 10 替换表带（42毫米） | 适配 Apple Watch Series 10 42毫米表壳，编织尼龙，蓝色 | 129元 | 库存2
+SB342-008 | Apple Watch Series 10 替换表带（42毫米） | 适配 Apple Watch Series 10 42毫米表壳，编织尼龙，绿色 | 129元 | 库存5
+SB342-009 | Apple Watch Series 10 替换表带（42毫米） | 适配 Apple Watch Series 10 42毫米表壳，不锈钢，黑色 | 199元 | 库存0
+SB342-010 | Apple Watch Series 10 替换表带（42毫米） | 适配 Apple Watch Series 10 42毫米表壳，不锈钢，白色 | 199元 | 库存0
+SB342-011 | Apple Watch Series 10 替换表带（42毫米） | 适配 Apple Watch Series 10 42毫米表壳，不锈钢，蓝色 | 199元 | 库存33
+SB342-012 | Apple Watch Series 10 替换表带（42毫米） | 适配 Apple Watch Series 10 42毫米表壳，不锈钢，绿色 | 199元 | 库存21
+SB346-001 | Apple Watch Series 10 替换表带（46毫米） | 适配 Apple Watch Series 10 46毫米表壳，硅胶，黑色 | 99元 | 库存0
+SB346-002 | Apple Watch Series 10 替换表带（46毫米） | 适配 Apple Watch Series 10 46毫米表壳，硅胶，白色 | 99元 | 库存13
+SB346-003 | Apple Watch Series 10 替换表带（46毫米） | 适配 Apple Watch Series 10 46毫米表壳，硅胶，蓝色 | 99元 | 库存28
+SB346-004 | Apple Watch Series 10 替换表带（46毫米） | 适配 Apple Watch Series 10 46毫米表壳，硅胶，绿色 | 99元 | 库存37
+SB346-005 | Apple Watch Series 10 替换表带（46毫米） | 适配 Apple Watch Series 10 46毫米表壳，编织尼龙，黑色 | 129元 | 库存1
+SB346-006 | Apple Watch Series 10 替换表带（46毫米） | 适配 Apple Watch Series 10 46毫米表壳，编织尼龙，白色 | 129元 | 库存31
+SB346-007 | Apple Watch Series 10 替换表带（46毫米） | 适配 Apple Watch Series 10 46毫米表壳，编织尼龙，蓝色 | 129元 | 库存5
+SB346-008 | Apple Watch Series 10 替换表带（46毫米） | 适配 Apple Watch Series 10 46毫米表壳，编织尼龙，绿色 | 129元 | 库存29
+SB346-009 | Apple Watch Series 10 替换表带（46毫米） | 适配 Apple Watch Series 10 46毫米表壳，不锈钢，黑色 | 199元 | 库存15
+SB346-010 | Apple Watch Series 10 替换表带（46毫米） | 适配 Apple Watch Series 10 46毫米表壳，不锈钢，白色 | 199元 | 库存24
+SB346-011 | Apple Watch Series 10 替换表带（46毫米） | 适配 Apple Watch Series 10 46毫米表壳，不锈钢，蓝色 | 199元 | 库存23
+SB346-012 | Apple Watch Series 10 替换表带（46毫米） | 适配 Apple Watch Series 10 46毫米表壳，不锈钢，绿色 | 199元 | 库存9
+SB442-001 | Xiaomi Watch S4 替换表带（42毫米） | 适配 Xiaomi Watch S4 42毫米表壳，硅胶，黑色 | 99元 | 库存23
+SB442-002 | Xiaomi Watch S4 替换表带（42毫米） | 适配 Xiaomi Watch S4 42毫米表壳，硅胶，白色 | 99元 | 库存14
+SB442-003 | Xiaomi Watch S4 替换表带（42毫米） | 适配 Xiaomi Watch S4 42毫米表壳，硅胶，蓝色 | 99元 | 库存34
+SB442-004 | Xiaomi Watch S4 替换表带（42毫米） | 适配 Xiaomi Watch S4 42毫米表壳，硅胶，绿色 | 99元 | 库存7
+SB442-005 | Xiaomi Watch S4 替换表带（42毫米） | 适配 Xiaomi Watch S4 42毫米表壳，编织尼龙，黑色 | 129元 | 库存0
+SB442-006 | Xiaomi Watch S4 替换表带（42毫米） | 适配 Xiaomi Watch S4 42毫米表壳，编织尼龙，白色 | 129元 | 库存7
+SB442-007 | Xiaomi Watch S4 替换表带（42毫米） | 适配 Xiaomi Watch S4 42毫米表壳，编织尼龙，蓝色 | 129元 | 库存0
+SB442-008 | Xiaomi Watch S4 替换表带（42毫米） | 适配 Xiaomi Watch S4 42毫米表壳，编织尼龙，绿色 | 129元 | 库存30
+SB442-009 | Xiaomi Watch S4 替换表带（42毫米） | 适配 Xiaomi Watch S4 42毫米表壳，不锈钢，黑色 | 199元 | 库存34
+SB442-010 | Xiaomi Watch S4 替换表带（42毫米） | 适配 Xiaomi Watch S4 42毫米表壳，不锈钢，白色 | 199元 | 库存28
+SB442-011 | Xiaomi Watch S4 替换表带（42毫米） | 适配 Xiaomi Watch S4 42毫米表壳，不锈钢，蓝色 | 199元 | 库存37
+SB442-012 | Xiaomi Watch S4 替换表带（42毫米） | 适配 Xiaomi Watch S4 42毫米表壳，不锈钢，绿色 | 199元 | 库存17
+SB446-001 | Xiaomi Watch S4 替换表带（46毫米） | 适配 Xiaomi Watch S4 46毫米表壳，硅胶，黑色 | 99元 | 库存5
+SB446-002 | Xiaomi Watch S4 替换表带（46毫米） | 适配 Xiaomi Watch S4 46毫米表壳，硅胶，白色 | 99元 | 库存37
+SB446-003 | Xiaomi Watch S4 替换表带（46毫米） | 适配 Xiaomi Watch S4 46毫米表壳，硅胶，蓝色 | 99元 | 库存4
+SB446-004 | Xiaomi Watch S4 替换表带（46毫米） | 适配 Xiaomi Watch S4 46毫米表壳，硅胶，绿色 | 99元 | 库存0
+SB446-005 | Xiaomi Watch S4 替换表带（46毫米） | 适配 Xiaomi Watch S4 46毫米表壳，编织尼龙，黑色 | 129元 | 库存34
+SB446-006 | Xiaomi Watch S4 替换表带（46毫米） | 适配 Xiaomi Watch S4 46毫米表壳，编织尼龙，白色 | 129元 | 库存29
+SB446-007 | Xiaomi Watch S4 替换表带（46毫米） | 适配 Xiaomi Watch S4 46毫米表壳，编织尼龙，蓝色 | 129元 | 库存4
+SB446-008 | Xiaomi Watch S4 替换表带（46毫米） | 适配 Xiaomi Watch S4 46毫米表壳，编织尼龙，绿色 | 129元 | 库存34
+SB446-009 | Xiaomi Watch S4 替换表带（46毫米） | 适配 Xiaomi Watch S4 46毫米表壳，不锈钢，黑色 | 199元 | 库存0
+SB446-010 | Xiaomi Watch S4 替换表带（46毫米） | 适配 Xiaomi Watch S4 46毫米表壳，不锈钢，白色 | 199元 | 库存15
+SB446-011 | Xiaomi Watch S4 替换表带（46毫米） | 适配 Xiaomi Watch S4 46毫米表壳，不锈钢，蓝色 | 199元 | 库存10
+SB446-012 | Xiaomi Watch S4 替换表带（46毫米） | 适配 Xiaomi Watch S4 46毫米表壳，不锈钢，绿色 | 199元 | 库存29
+SB542-001 | REDMI Watch 5 替换表带（42毫米） | 适配 REDMI Watch 5 42毫米表壳，硅胶，黑色 | 99元 | 库存23
+SB542-002 | REDMI Watch 5 替换表带（42毫米） | 适配 REDMI Watch 5 42毫米表壳，硅胶，白色 | 99元 | 库存0
+SB542-003 | REDMI Watch 5 替换表带（42毫米） | 适配 REDMI Watch 5 42毫米表壳，硅胶，蓝色 | 99元 | 库存37
+SB542-004 | REDMI Watch 5 替换表带（42毫米） | 适配 REDMI Watch 5 42毫米表壳，硅胶，绿色 | 99元 | 库存4
+SB542-005 | REDMI Watch 5 替换表带（42毫米） | 适配 REDMI Watch 5 42毫米表壳，编织尼龙，黑色 | 129元 | 库存28
+SB542-006 | REDMI Watch 5 替换表带（42毫米） | 适配 REDMI Watch 5 42毫米表壳，编织尼龙，白色 | 129元 | 库存3
+SB542-007 | REDMI Watch 5 替换表带（42毫米） | 适配 REDMI Watch 5 42毫米表壳，编织尼龙，蓝色 | 129元 | 库存3
+SB542-008 | REDMI Watch 5 替换表带（42毫米） | 适配 REDMI Watch 5 42毫米表壳，编织尼龙，绿色 | 129元 | 库存4
+SB542-009 | REDMI Watch 5 替换表带（42毫米） | 适配 REDMI Watch 5 42毫米表壳，不锈钢，黑色 | 199元 | 库存5
+SB542-010 | REDMI Watch 5 替换表带（42毫米） | 适配 REDMI Watch 5 42毫米表壳，不锈钢，白色 | 199元 | 库存23
+SB542-011 | REDMI Watch 5 替换表带（42毫米） | 适配 REDMI Watch 5 42毫米表壳，不锈钢，蓝色 | 199元 | 库存4
+SB542-012 | REDMI Watch 5 替换表带（42毫米） | 适配 REDMI Watch 5 42毫米表壳，不锈钢，绿色 | 199元 | 库存31
+SB546-001 | REDMI Watch 5 替换表带（46毫米） | 适配 REDMI Watch 5 46毫米表壳，硅胶，黑色 | 99元 | 库存22
+SB546-002 | REDMI Watch 5 替换表带（46毫米） | 适配 REDMI Watch 5 46毫米表壳，硅胶，白色 | 99元 | 库存4
+SB546-003 | REDMI Watch 5 替换表带（46毫米） | 适配 REDMI Watch 5 46毫米表壳，硅胶，蓝色 | 99元 | 库存19
+SB546-004 | REDMI Watch 5 替换表带（46毫米） | 适配 REDMI Watch 5 46毫米表壳，硅胶，绿色 | 99元 | 库存0
+SB546-005 | REDMI Watch 5 替换表带（46毫米） | 适配 REDMI Watch 5 46毫米表壳，编织尼龙，黑色 | 129元 | 库存16
+SB546-006 | REDMI Watch 5 替换表带（46毫米） | 适配 REDMI Watch 5 46毫米表壳，编织尼龙，白色 | 129元 | 库存31
+SB546-007 | REDMI Watch 5 替换表带（46毫米） | 适配 REDMI Watch 5 46毫米表壳，编织尼龙，蓝色 | 129元 | 库存17
+SB546-008 | REDMI Watch 5 替换表带（46毫米） | 适配 REDMI Watch 5 46毫米表壳，编织尼龙，绿色 | 129元 | 库存20
+SB546-009 | REDMI Watch 5 替换表带（46毫米） | 适配 REDMI Watch 5 46毫米表壳，不锈钢，黑色 | 199元 | 库存21
+SB546-010 | REDMI Watch 5 替换表带（46毫米） | 适配 REDMI Watch 5 46毫米表壳，不锈钢，白色 | 199元 | 库存27
+SB546-011 | REDMI Watch 5 替换表带（46毫米） | 适配 REDMI Watch 5 46毫米表壳，不锈钢，蓝色 | 199元 | 库存0
+SB546-012 | REDMI Watch 5 替换表带（46毫米） | 适配 REDMI Watch 5 46毫米表壳，不锈钢，绿色 | 199元 | 库存2
+
+电视
+HM011-001 | REDMI 电视 A 43英寸 | 4K 液晶，60Hz，底座版 | 1499元 | 库存17
+HM011-002 | REDMI 电视 A 43英寸 | 4K 液晶，60Hz，含壁挂架版 | 1559元 | 库存0
+HM012-001 | REDMI 电视 A 55英寸 | 4K 液晶，60Hz，底座版 | 1999元 | 库存21
+HM012-002 | REDMI 电视 A 55英寸 | 4K 液晶，60Hz，含壁挂架版 | 2059元 | 库存29
+HM013-001 | REDMI 电视 A 65英寸 | 4K 液晶，60Hz，底座版 | 2499元 | 库存13
+HM013-002 | REDMI 电视 A 65英寸 | 4K 液晶，60Hz，含壁挂架版 | 2559元 | 库存3
+HM014-001 | REDMI 电视 A 75英寸 | 4K 液晶，60Hz，底座版 | 3299元 | 库存4
+HM014-002 | REDMI 电视 A 75英寸 | 4K 液晶，60Hz，含壁挂架版 | 3359元 | 库存24
+HM021-001 | Xiaomi 电视 S 55英寸 | 4K Mini LED，144Hz，底座版 | 2499元 | 库存28
+HM021-002 | Xiaomi 电视 S 55英寸 | 4K Mini LED，144Hz，含壁挂架版 | 2559元 | 库存36
+HM022-001 | Xiaomi 电视 S 65英寸 | 4K Mini LED，144Hz，底座版 | 3299元 | 库存16
+HM022-002 | Xiaomi 电视 S 65英寸 | 4K Mini LED，144Hz，含壁挂架版 | 3359元 | 库存10
+HM023-001 | Xiaomi 电视 S 75英寸 | 4K Mini LED，144Hz，底座版 | 4199元 | 库存34
+HM023-002 | Xiaomi 电视 S 75英寸 | 4K Mini LED，144Hz，含壁挂架版 | 4259元 | 库存0
+HM024-001 | Xiaomi 电视 S 85英寸 | 4K Mini LED，144Hz，底座版 | 5499元 | 库存20
+HM024-002 | Xiaomi 电视 S 85英寸 | 4K Mini LED，144Hz，含壁挂架版 | 5559元 | 库存19
+
+显示器
+HM031-001 | REDMI 电竞显示器 24英寸 | IPS 面板，180Hz，固定底座 | 699元 | 库存20
+HM031-002 | REDMI 电竞显示器 24英寸 | IPS 面板，180Hz，升降底座 | 759元 | 库存16
+HM032-001 | REDMI 电竞显示器 27英寸 | IPS 面板，180Hz，固定底座 | 899元 | 库存21
+HM032-002 | REDMI 电竞显示器 27英寸 | IPS 面板，180Hz，升降底座 | 959元 | 库存15
+HM033-001 | REDMI 电竞显示器 32英寸 | IPS 面板，180Hz，固定底座 | 1349元 | 库存0
+HM033-002 | REDMI 电竞显示器 32英寸 | IPS 面板，180Hz，升降底座 | 1409元 | 库存32
+HM041-001 | Xiaomi 办公显示器 27英寸 | 4K IPS，USB-C 视频输入，固定底座 | 999元 | 库存23
+HM041-002 | Xiaomi 办公显示器 27英寸 | 4K IPS，USB-C 视频输入，升降底座 | 1059元 | 库存11
+HM042-001 | Xiaomi 办公显示器 32英寸 | 4K IPS，USB-C 视频输入，固定底座 | 1499元 | 库存20
+HM042-002 | Xiaomi 办公显示器 32英寸 | 4K IPS，USB-C 视频输入，升降底座 | 1559元 | 库存27
+
+智能家居
+HM051-001 | 米家智能摄像机 2K | 室内，双向通话，单机 | 149元 | 库存27
+HM051-002 | 米家智能摄像机 2K | 室内，双向通话，含64GB存储卡 | 209元 | 库存16
+HM052-001 | 米家智能摄像机 3K | 室内，双向通话，单机 | 219元 | 库存0
+HM052-002 | 米家智能摄像机 3K | 室内，双向通话，含64GB存储卡 | 279元 | 库存4
+HM053-001 | 米家智能摄像机 4K | 室内，双向通话，单机 | 349元 | 库存5
+HM053-002 | 米家智能摄像机 4K | 室内，双向通话，含64GB存储卡 | 409元 | 库存7
+HM061-001 | 米家智能门锁 标准锁体 | 指纹和密码解锁，基础款 | 999元 | 库存0
+HM061-002 | 米家智能门锁 标准锁体 | 指纹和密码解锁，含可视猫眼 | 1059元 | 库存22
+HM062-001 | 米家智能门锁 霸王锁体 | 指纹和密码解锁，基础款 | 1199元 | 库存11
+HM062-002 | 米家智能门锁 霸王锁体 | 指纹和密码解锁，含可视猫眼 | 1259元 | 库存8
+
+照明
+HM071-001 | 米家吸顶灯 24W | 色温可调，支持米家联动，圆形 | 239元 | 库存3
+HM071-002 | 米家吸顶灯 24W | 色温可调，支持米家联动，方形 | 299元 | 库存31
+HM072-001 | 米家吸顶灯 36W | 色温可调，支持米家联动，圆形 | 339元 | 库存12
+HM072-002 | 米家吸顶灯 36W | 色温可调，支持米家联动，方形 | 399元 | 库存27
+HM073-001 | 米家吸顶灯 48W | 色温可调，支持米家联动，圆形 | 419元 | 库存2
+HM073-002 | 米家吸顶灯 48W | 色温可调，支持米家联动，方形 | 479元 | 库存33
+HM074-001 | 米家吸顶灯 72W | 色温可调，支持米家联动，圆形 | 569元 | 库存10
+HM074-002 | 米家吸顶灯 72W | 色温可调，支持米家联动，方形 | 629元 | 库存29
+HM081-001 | 米家桌面灯 阅读版 | 无级调光，机械旋钮 | 119元 | 库存0
+HM081-002 | 米家桌面灯 阅读版 | 无级调光，无线遥控 | 179元 | 库存19
+HM082-001 | 米家桌面灯 显示器挂灯版 | 无级调光，机械旋钮 | 239元 | 库存29
+HM082-002 | 米家桌面灯 显示器挂灯版 | 无级调光，无线遥控 | 299元 | 库存31
+
+清洁电器
+HM091-001 | 米家扫拖机器人 4000Pa | 激光导航，支持分区清洁，充电座 | 1299元 | 库存15
+HM091-002 | 米家扫拖机器人 4000Pa | 激光导航，支持分区清洁，自动集尘座 | 1849元 | 库存30
+HM092-001 | 米家扫拖机器人 6000Pa | 激光导航，支持分区清洁，充电座 | 1699元 | 库存0
+HM092-002 | 米家扫拖机器人 6000Pa | 激光导航，支持分区清洁，自动集尘座 | 2249元 | 库存30
+HM093-001 | 米家扫拖机器人 9000Pa | 激光导航，支持分区清洁，充电座 | 2199元 | 库存20
+HM093-002 | 米家扫拖机器人 9000Pa | 激光导航，支持分区清洁，自动集尘座 | 2749元 | 库存20
+HM101-001 | 米家手持吸尘器 续航40分钟 | 无线，可拆洗滤网，地刷套装 | 599元 | 库存27
+HM101-002 | 米家手持吸尘器 续航40分钟 | 无线，可拆洗滤网，地刷加除螨刷套装 | 659元 | 库存3
+HM102-001 | 米家手持吸尘器 续航60分钟 | 无线，可拆洗滤网，地刷套装 | 799元 | 库存0
+HM102-002 | 米家手持吸尘器 续航60分钟 | 无线，可拆洗滤网，地刷加除螨刷套装 | 859元 | 库存0
+HM103-001 | 米家手持吸尘器 续航80分钟 | 无线，可拆洗滤网，地刷套装 | 1049元 | 库存0
+HM103-002 | 米家手持吸尘器 续航80分钟 | 无线，可拆洗滤网，地刷加除螨刷套装 | 1109元 | 库存18
+
+厨房电器
+HM111-001 | 米家电饭煲 2升 | 预约烹饪，可拆洗内盖，基础内胆 | 249元 | 库存10
+HM111-002 | 米家电饭煲 2升 | 预约烹饪，可拆洗内盖，厚釜内胆 | 309元 | 库存0
+HM112-001 | 米家电饭煲 3升 | 预约烹饪，可拆洗内盖，基础内胆 | 329元 | 库存3
+HM112-002 | 米家电饭煲 3升 | 预约烹饪，可拆洗内盖，厚釜内胆 | 389元 | 库存29
+HM113-001 | 米家电饭煲 4升 | 预约烹饪，可拆洗内盖，基础内胆 | 399元 | 库存18
+HM113-002 | 米家电饭煲 4升 | 预约烹饪，可拆洗内盖，厚釜内胆 | 459元 | 库存0
+HM114-001 | 米家电饭煲 5升 | 预约烹饪，可拆洗内盖，基础内胆 | 499元 | 库存20
+HM114-002 | 米家电饭煲 5升 | 预约烹饪，可拆洗内盖，厚釜内胆 | 559元 | 库存11
+HM121-001 | 米家空气炸锅 3.5升 | 热风循环，预约烹饪，旋钮款 | 249元 | 库存0
+HM121-002 | 米家空气炸锅 3.5升 | 热风循环，预约烹饪，可视触控款 | 309元 | 库存5
+HM122-001 | 米家空气炸锅 4.5升 | 热风循环，预约烹饪，旋钮款 | 349元 | 库存17
+HM122-002 | 米家空气炸锅 4.5升 | 热风循环，预约烹饪，可视触控款 | 409元 | 库存15
+HM123-001 | 米家空气炸锅 6.5升 | 热风循环，预约烹饪，旋钮款 | 449元 | 库存31
+HM123-002 | 米家空气炸锅 6.5升 | 热风循环，预约烹饪，可视触控款 | 509元 | 库存9
+HM131-001 | 米家电水壶 1.2升 | 食品接触用不锈钢内胆，煮沸版 | 99元 | 库存0
+HM131-002 | 米家电水壶 1.2升 | 食品接触用不锈钢内胆，恒温版 | 159元 | 库存31
+HM132-001 | 米家电水壶 1.5升 | 食品接触用不锈钢内胆，煮沸版 | 129元 | 库存5
+HM132-002 | 米家电水壶 1.5升 | 食品接触用不锈钢内胆，恒温版 | 189元 | 库存3
+HM133-001 | 米家电水壶 1.7升 | 食品接触用不锈钢内胆，煮沸版 | 159元 | 库存20
+HM133-002 | 米家电水壶 1.7升 | 食品接触用不锈钢内胆，恒温版 | 219元 | 库存10
+
+大家电
+HM141-001 | 米家冰箱 300升 | 风冷无霜，银色 | 1599元 | 库存16
+HM141-002 | 米家冰箱 300升 | 风冷无霜，白色 | 1599元 | 库存17
+HM142-001 | 米家冰箱 400升 | 风冷无霜，银色 | 2199元 | 库存2
+HM142-002 | 米家冰箱 400升 | 风冷无霜，白色 | 2199元 | 库存0
+HM143-001 | 米家冰箱 500升 | 风冷无霜，银色 | 2799元 | 库存30
+HM143-002 | 米家冰箱 500升 | 风冷无霜，白色 | 2799元 | 库存26
+HM144-001 | 米家冰箱 600升 | 风冷无霜，银色 | 3799元 | 库存32
+HM144-002 | 米家冰箱 600升 | 风冷无霜，白色 | 3799元 | 库存22
+HM151-001 | 米家滚筒洗衣机 8公斤 | 变频电机，单洗 | 1299元 | 库存35
+HM151-002 | 米家滚筒洗衣机 8公斤 | 变频电机，洗烘一体 | 2099元 | 库存0
+HM152-001 | 米家滚筒洗衣机 10公斤 | 变频电机，单洗 | 1799元 | 库存2
+HM152-002 | 米家滚筒洗衣机 10公斤 | 变频电机，洗烘一体 | 2599元 | 库存33
+HM153-001 | 米家滚筒洗衣机 12公斤 | 变频电机，单洗 | 2299元 | 库存17
+HM153-002 | 米家滚筒洗衣机 12公斤 | 变频电机，洗烘一体 | 3099元 | 库存37
+HM161-001 | 米家壁挂空调 1匹 | 变频冷暖，一级能效 | 1699元 | 库存21
+HM161-002 | 米家壁挂空调 1匹 | 变频冷暖，一级能效自清洁版 | 1759元 | 库存30
+HM162-001 | 米家壁挂空调 1.5匹 | 变频冷暖，一级能效 | 2149元 | 库存33
+HM162-002 | 米家壁挂空调 1.5匹 | 变频冷暖，一级能效自清洁版 | 2209元 | 库存0
+HM163-001 | 米家壁挂空调 2匹 | 变频冷暖，一级能效 | 2899元 | 库存0
+HM163-002 | 米家壁挂空调 2匹 | 变频冷暖，一级能效自清洁版 | 2959元 | 库存14
+
+环境电器
+HM171-001 | 米家除湿机 12升/天 | 连续排水，湿度控制，基础版 | 799元 | 库存36
+HM171-002 | 米家除湿机 12升/天 | 连续排水，湿度控制，智能联网版 | 859元 | 库存29
+HM172-001 | 米家除湿机 16升/天 | 连续排水，湿度控制，基础版 | 1099元 | 库存33
+HM172-002 | 米家除湿机 16升/天 | 连续排水，湿度控制，智能联网版 | 1159元 | 库存28
+HM173-001 | 米家除湿机 22升/天 | 连续排水，湿度控制，基础版 | 1499元 | 库存25
+HM173-002 | 米家除湿机 22升/天 | 连续排水，湿度控制，智能联网版 | 1559元 | 库存3
+HM181-001 | 米家循环扇 台式 | 多档风速，可拆洗风罩，插电版 | 199元 | 库存33
+HM181-002 | 米家循环扇 台式 | 多档风速，可拆洗风罩，充插两用版 | 259元 | 库存0
+HM182-001 | 米家循环扇 落地式 | 多档风速，可拆洗风罩，插电版 | 319元 | 库存33
+HM182-002 | 米家循环扇 落地式 | 多档风速，可拆洗风罩，充插两用版 | 379元 | 库存0
+
+音箱
+HM191-001 | Xiaomi 蓝牙音箱 10W | 蓝牙连接，内置电池，单只装 | 199元 | 库存35
+HM191-002 | Xiaomi 蓝牙音箱 10W | 蓝牙连接，内置电池，双只立体声套装 | 368元 | 库存17
+HM192-001 | Xiaomi 蓝牙音箱 20W | 蓝牙连接，内置电池，单只装 | 319元 | 库存0
+HM192-002 | Xiaomi 蓝牙音箱 20W | 蓝牙连接，内置电池，双只立体声套装 | 608元 | 库存1
+HM193-001 | Xiaomi 蓝牙音箱 40W | 蓝牙连接，内置电池，单只装 | 499元 | 库存6
+HM193-002 | Xiaomi 蓝牙音箱 40W | 蓝牙连接，内置电池，双只立体声套装 | 968元 | 库存0
+
+个护健康
+HM201-001 | 米家电动牙刷 标准版 | 充电式，刷头可更换，含2支刷头 | 99元 | 库存5
+HM201-002 | 米家电动牙刷 标准版 | 充电式，刷头可更换，含6支刷头 | 159元 | 库存35
+HM202-001 | 米家电动牙刷 压力提醒版 | 充电式，刷头可更换，含2支刷头 | 179元 | 库存6
+HM202-002 | 米家电动牙刷 压力提醒版 | 充电式，刷头可更换，含6支刷头 | 239元 | 库存5
+HM211-001 | 米家高速吹风机 折叠款 | 三档风温，冷热切换，标准风嘴 | 299元 | 库存13
+HM211-002 | 米家高速吹风机 折叠款 | 三档风温，冷热切换，双风嘴套装 | 359元 | 库存31
+HM212-001 | 米家高速吹风机 直柄款 | 三档风温，冷热切换，标准风嘴 | 349元 | 库存10
+HM212-002 | 米家高速吹风机 直柄款 | 三档风温，冷热切换，双风嘴套装 | 409元 | 库存34
+
+充电配件
+CH20-001 | 小米 USB-C 充电器 20W | 支持 USB PD，单口，不含线，银色 | 49元 | 库存31
+CH20-002 | 小米 USB-C 充电器 20W | 支持 USB PD，单口，不含线，深空灰色 | 49元 | 库存24
+CH20-003 | 小米 USB-C 充电器 20W | 支持 USB PD，单口，含1米 USB-C 线，银色 | 74元 | 库存0
+CH20-004 | 小米 USB-C 充电器 20W | 支持 USB PD，单口，含1米 USB-C 线，深空灰色 | 74元 | 库存4
+CH20-005 | 小米 USB-C 充电器 20W | 支持 USB PD，单口，含2米 USB-C 线，银色 | 94元 | 库存10
+CH20-006 | 小米 USB-C 充电器 20W | 支持 USB PD，单口，含2米 USB-C 线，深空灰色 | 94元 | 库存25
+CH20-007 | 小米 USB-C 充电器 20W | 支持 USB PD，双口，不含线，银色 | 89元 | 库存35
+CH20-008 | 小米 USB-C 充电器 20W | 支持 USB PD，双口，不含线，深空灰色 | 89元 | 库存18
+CH20-009 | 小米 USB-C 充电器 20W | 支持 USB PD，双口，含1米 USB-C 线，银色 | 114元 | 库存37
+CH20-010 | 小米 USB-C 充电器 20W | 支持 USB PD，双口，含1米 USB-C 线，深空灰色 | 114元 | 库存18
+CH20-011 | 小米 USB-C 充电器 20W | 支持 USB PD，双口，含2米 USB-C 线，银色 | 134元 | 库存28
+CH20-012 | 小米 USB-C 充电器 20W | 支持 USB PD，双口，含2米 USB-C 线，深空灰色 | 134元 | 库存33
+CH30-001 | 小米 USB-C 充电器 30W | 支持 USB PD，单口，不含线，银色 | 69元 | 库存12
+CH30-002 | 小米 USB-C 充电器 30W | 支持 USB PD，单口，不含线，深空灰色 | 69元 | 库存27
+CH30-003 | 小米 USB-C 充电器 30W | 支持 USB PD，单口，含1米 USB-C 线，银色 | 94元 | 库存27
+CH30-004 | 小米 USB-C 充电器 30W | 支持 USB PD，单口，含1米 USB-C 线，深空灰色 | 94元 | 库存2
+CH30-005 | 小米 USB-C 充电器 30W | 支持 USB PD，单口，含2米 USB-C 线，银色 | 114元 | 库存36
+CH30-006 | 小米 USB-C 充电器 30W | 支持 USB PD，单口，含2米 USB-C 线，深空灰色 | 114元 | 库存29
+CH30-007 | 小米 USB-C 充电器 30W | 支持 USB PD，双口，不含线，银色 | 109元 | 库存25
+CH30-008 | 小米 USB-C 充电器 30W | 支持 USB PD，双口，不含线，深空灰色 | 109元 | 库存20
+CH30-009 | 小米 USB-C 充电器 30W | 支持 USB PD，双口，含1米 USB-C 线，银色 | 134元 | 库存7
+CH30-010 | 小米 USB-C 充电器 30W | 支持 USB PD，双口，含1米 USB-C 线，深空灰色 | 134元 | 库存18
+CH30-011 | 小米 USB-C 充电器 30W | 支持 USB PD，双口，含2米 USB-C 线，银色 | 154元 | 库存9
+CH30-012 | 小米 USB-C 充电器 30W | 支持 USB PD，双口，含2米 USB-C 线，深空灰色 | 154元 | 库存24
+CH45-001 | 小米 USB-C 充电器 45W | 支持 USB PD，单口，不含线，银色 | 99元 | 库存3
+CH45-002 | 小米 USB-C 充电器 45W | 支持 USB PD，单口，不含线，深空灰色 | 99元 | 库存11
+CH45-003 | 小米 USB-C 充电器 45W | 支持 USB PD，单口，含1米 USB-C 线，银色 | 124元 | 库存4
+CH45-004 | 小米 USB-C 充电器 45W | 支持 USB PD，单口，含1米 USB-C 线，深空灰色 | 124元 | 库存24
+CH45-005 | 小米 USB-C 充电器 45W | 支持 USB PD，单口，含2米 USB-C 线，银色 | 144元 | 库存0
+CH45-006 | 小米 USB-C 充电器 45W | 支持 USB PD，单口，含2米 USB-C 线，深空灰色 | 144元 | 库存0
+CH45-007 | 小米 USB-C 充电器 45W | 支持 USB PD，双口，不含线，银色 | 139元 | 库存33
+CH45-008 | 小米 USB-C 充电器 45W | 支持 USB PD，双口，不含线，深空灰色 | 139元 | 库存29
+CH45-009 | 小米 USB-C 充电器 45W | 支持 USB PD，双口，含1米 USB-C 线，银色 | 164元 | 库存0
+CH45-010 | 小米 USB-C 充电器 45W | 支持 USB PD，双口，含1米 USB-C 线，深空灰色 | 164元 | 库存30
+CH45-011 | 小米 USB-C 充电器 45W | 支持 USB PD，双口，含2米 USB-C 线，银色 | 184元 | 库存1
+CH45-012 | 小米 USB-C 充电器 45W | 支持 USB PD，双口，含2米 USB-C 线，深空灰色 | 184元 | 库存31
+CH65-001 | 小米 USB-C 充电器 65W | 支持 USB PD，单口，不含线，银色 | 129元 | 库存0
+CH65-002 | 小米 USB-C 充电器 65W | 支持 USB PD，单口，不含线，深空灰色 | 129元 | 库存0
+CH65-003 | 小米 USB-C 充电器 65W | 支持 USB PD，单口，含1米 USB-C 线，银色 | 154元 | 库存9
+CH65-004 | 小米 USB-C 充电器 65W | 支持 USB PD，单口，含1米 USB-C 线，深空灰色 | 154元 | 库存6
+CH65-005 | 小米 USB-C 充电器 65W | 支持 USB PD，单口，含2米 USB-C 线，银色 | 174元 | 库存19
+CH65-006 | 小米 USB-C 充电器 65W | 支持 USB PD，单口，含2米 USB-C 线，深空灰色 | 174元 | 库存0
+CH65-007 | 小米 USB-C 充电器 65W | 支持 USB PD，双口，不含线，银色 | 169元 | 库存15
+CH65-008 | 小米 USB-C 充电器 65W | 支持 USB PD，双口，不含线，深空灰色 | 169元 | 库存0
+CH65-009 | 小米 USB-C 充电器 65W | 支持 USB PD，双口，含1米 USB-C 线，银色 | 194元 | 库存1
+CH65-010 | 小米 USB-C 充电器 65W | 支持 USB PD，双口，含1米 USB-C 线，深空灰色 | 194元 | 库存2
+CH65-011 | 小米 USB-C 充电器 65W | 支持 USB PD，双口，含2米 USB-C 线，银色 | 214元 | 库存0
+CH65-012 | 小米 USB-C 充电器 65W | 支持 USB PD，双口，含2米 USB-C 线，深空灰色 | 214元 | 库存11
+CH100-001 | 小米 USB-C 充电器 100W | 支持 USB PD，单口，不含线，银色 | 229元 | 库存30
+CH100-002 | 小米 USB-C 充电器 100W | 支持 USB PD，单口，不含线，深空灰色 | 229元 | 库存14
+CH100-003 | 小米 USB-C 充电器 100W | 支持 USB PD，单口，含1米 USB-C 线，银色 | 254元 | 库存21
+CH100-004 | 小米 USB-C 充电器 100W | 支持 USB PD，单口，含1米 USB-C 线，深空灰色 | 254元 | 库存0
+CH100-005 | 小米 USB-C 充电器 100W | 支持 USB PD，单口，含2米 USB-C 线，银色 | 274元 | 库存4
+CH100-006 | 小米 USB-C 充电器 100W | 支持 USB PD，单口，含2米 USB-C 线，深空灰色 | 274元 | 库存30
+CH100-007 | 小米 USB-C 充电器 100W | 支持 USB PD，双口，不含线，银色 | 269元 | 库存2
+CH100-008 | 小米 USB-C 充电器 100W | 支持 USB PD，双口，不含线，深空灰色 | 269元 | 库存33
+CH100-009 | 小米 USB-C 充电器 100W | 支持 USB PD，双口，含1米 USB-C 线，银色 | 294元 | 库存25
+CH100-010 | 小米 USB-C 充电器 100W | 支持 USB PD，双口，含1米 USB-C 线，深空灰色 | 294元 | 库存1
+CH100-011 | 小米 USB-C 充电器 100W | 支持 USB PD，双口，含2米 USB-C 线，银色 | 314元 | 库存33
+CH100-012 | 小米 USB-C 充电器 100W | 支持 USB PD，双口，含2米 USB-C 线，深空灰色 | 314元 | 库存13
+CH140-001 | 小米 USB-C 充电器 140W | 支持 USB PD，单口，不含线，银色 | 379元 | 库存19
+CH140-002 | 小米 USB-C 充电器 140W | 支持 USB PD，单口，不含线，深空灰色 | 379元 | 库存30
+CH140-003 | 小米 USB-C 充电器 140W | 支持 USB PD，单口，含1米 USB-C 线，银色 | 404元 | 库存19
+CH140-004 | 小米 USB-C 充电器 140W | 支持 USB PD，单口，含1米 USB-C 线，深空灰色 | 404元 | 库存12
+CH140-005 | 小米 USB-C 充电器 140W | 支持 USB PD，单口，含2米 USB-C 线，银色 | 424元 | 库存25
+CH140-006 | 小米 USB-C 充电器 140W | 支持 USB PD，单口，含2米 USB-C 线，深空灰色 | 424元 | 库存15
+CH140-007 | 小米 USB-C 充电器 140W | 支持 USB PD，双口，不含线，银色 | 419元 | 库存37
+CH140-008 | 小米 USB-C 充电器 140W | 支持 USB PD，双口，不含线，深空灰色 | 419元 | 库存9
+CH140-009 | 小米 USB-C 充电器 140W | 支持 USB PD，双口，含1米 USB-C 线，银色 | 444元 | 库存37
+CH140-010 | 小米 USB-C 充电器 140W | 支持 USB PD，双口，含1米 USB-C 线，深空灰色 | 444元 | 库存15
+CH140-011 | 小米 USB-C 充电器 140W | 支持 USB PD，双口，含2米 USB-C 线，银色 | 464元 | 库存0
+CH140-012 | 小米 USB-C 充电器 140W | 支持 USB PD，双口，含2米 USB-C 线，深空灰色 | 464元 | 库存30
+CB60-001 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，0.5米，黑色 | 29元 | 库存0
+CB60-002 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，0.5米，白色 | 29元 | 库存12
+CB60-003 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，0.5米，蓝色 | 29元 | 库存21
+CB60-004 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，0.5米，绿色 | 29元 | 库存25
+CB60-005 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，1米，黑色 | 34元 | 库存21
+CB60-006 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，1米，白色 | 34元 | 库存0
+CB60-007 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，1米，蓝色 | 34元 | 库存26
+CB60-008 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，1米，绿色 | 34元 | 库存0
+CB60-009 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，2米，黑色 | 44元 | 库存29
+CB60-010 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，2米，白色 | 44元 | 库存36
+CB60-011 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，2米，蓝色 | 44元 | 库存1
+CB60-012 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，2米，绿色 | 44元 | 库存3
+CB60-013 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，3米，黑色 | 59元 | 库存7
+CB60-014 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，3米，白色 | 59元 | 库存0
+CB60-015 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，3米，蓝色 | 59元 | 库存0
+CB60-016 | USB-C 编织充电线 60W | 双 USB-C 接头，USB 2.0 数据传输，3米，绿色 | 59元 | 库存33
+CB100-001 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，0.5米，黑色 | 49元 | 库存11
+CB100-002 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，0.5米，白色 | 49元 | 库存9
+CB100-003 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，0.5米，蓝色 | 49元 | 库存36
+CB100-004 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，0.5米，绿色 | 49元 | 库存9
+CB100-005 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，1米，黑色 | 54元 | 库存25
+CB100-006 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，1米，白色 | 54元 | 库存18
+CB100-007 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，1米，蓝色 | 54元 | 库存18
+CB100-008 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，1米，绿色 | 54元 | 库存32
+CB100-009 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，2米，黑色 | 64元 | 库存29
+CB100-010 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，2米，白色 | 64元 | 库存0
+CB100-011 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，2米，蓝色 | 64元 | 库存12
+CB100-012 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，2米，绿色 | 64元 | 库存0
+CB100-013 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，3米，黑色 | 79元 | 库存10
+CB100-014 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，3米，白色 | 79元 | 库存13
+CB100-015 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，3米，蓝色 | 79元 | 库存12
+CB100-016 | USB-C 编织充电线 100W | 双 USB-C 接头，USB 2.0 数据传输，3米，绿色 | 79元 | 库存20
+CB240-001 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，0.5米，黑色 | 89元 | 库存25
+CB240-002 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，0.5米，白色 | 89元 | 库存29
+CB240-003 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，0.5米，蓝色 | 89元 | 库存31
+CB240-004 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，0.5米，绿色 | 89元 | 库存3
+CB240-005 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，1米，黑色 | 94元 | 库存20
+CB240-006 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，1米，白色 | 94元 | 库存9
+CB240-007 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，1米，蓝色 | 94元 | 库存8
+CB240-008 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，1米，绿色 | 94元 | 库存0
+CB240-009 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，2米，黑色 | 104元 | 库存14
+CB240-010 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，2米，白色 | 104元 | 库存31
+CB240-011 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，2米，蓝色 | 104元 | 库存22
+CB240-012 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，2米，绿色 | 104元 | 库存0
+CB240-013 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，3米，黑色 | 119元 | 库存11
+CB240-014 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，3米，白色 | 119元 | 库存10
+CB240-015 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，3米，蓝色 | 119元 | 库存34
+CB240-016 | USB-C 编织充电线 240W | 双 USB-C 接头，USB 2.0 数据传输，3米，绿色 | 119元 | 库存25
+
+移动电源
+PB5000-001 | 小米移动电源 5000mAh | USB-C 双向充电，最高输出20W，标准版，银色 | 99元 | 库存25
+PB5000-002 | 小米移动电源 5000mAh | USB-C 双向充电，最高输出20W，标准版，深空灰色 | 99元 | 库存1
+PB5000-003 | 小米移动电源 5000mAh | USB-C 双向充电，最高输出20W，自带线版，银色 | 129元 | 库存8
+PB5000-004 | 小米移动电源 5000mAh | USB-C 双向充电，最高输出20W，自带线版，深空灰色 | 129元 | 库存36
+PB5000-005 | 小米移动电源 5000mAh | USB-C 双向充电，最高输出33W，标准版，银色 | 149元 | 库存14
+PB5000-006 | 小米移动电源 5000mAh | USB-C 双向充电，最高输出33W，标准版，深空灰色 | 149元 | 库存1
+PB5000-007 | 小米移动电源 5000mAh | USB-C 双向充电，最高输出33W，自带线版，银色 | 179元 | 库存12
+PB5000-008 | 小米移动电源 5000mAh | USB-C 双向充电，最高输出33W，自带线版，深空灰色 | 179元 | 库存19
+PB5000-009 | 小米移动电源 5000mAh | USB-C 双向充电，最高输出65W，标准版，银色 | 219元 | 库存24
+PB5000-010 | 小米移动电源 5000mAh | USB-C 双向充电，最高输出65W，标准版，深空灰色 | 219元 | 库存19
+PB5000-011 | 小米移动电源 5000mAh | USB-C 双向充电，最高输出65W，自带线版，银色 | 249元 | 库存36
+PB5000-012 | 小米移动电源 5000mAh | USB-C 双向充电，最高输出65W，自带线版，深空灰色 | 249元 | 库存28
+PB10000-001 | 小米移动电源 10000mAh | USB-C 双向充电，最高输出20W，标准版，银色 | 159元 | 库存30
+PB10000-002 | 小米移动电源 10000mAh | USB-C 双向充电，最高输出20W，标准版，深空灰色 | 159元 | 库存17
+PB10000-003 | 小米移动电源 10000mAh | USB-C 双向充电，最高输出20W，自带线版，银色 | 189元 | 库存37
+PB10000-004 | 小米移动电源 10000mAh | USB-C 双向充电，最高输出20W，自带线版，深空灰色 | 189元 | 库存29
+PB10000-005 | 小米移动电源 10000mAh | USB-C 双向充电，最高输出33W，标准版，银色 | 209元 | 库存16
+PB10000-006 | 小米移动电源 10000mAh | USB-C 双向充电，最高输出33W，标准版，深空灰色 | 209元 | 库存13
+PB10000-007 | 小米移动电源 10000mAh | USB-C 双向充电，最高输出33W，自带线版，银色 | 239元 | 库存0
+PB10000-008 | 小米移动电源 10000mAh | USB-C 双向充电，最高输出33W，自带线版，深空灰色 | 239元 | 库存31
+PB10000-009 | 小米移动电源 10000mAh | USB-C 双向充电，最高输出65W，标准版，银色 | 279元 | 库存20
+PB10000-010 | 小米移动电源 10000mAh | USB-C 双向充电，最高输出65W，标准版，深空灰色 | 279元 | 库存0
+PB10000-011 | 小米移动电源 10000mAh | USB-C 双向充电，最高输出65W，自带线版，银色 | 309元 | 库存17
+PB10000-012 | 小米移动电源 10000mAh | USB-C 双向充电，最高输出65W，自带线版，深空灰色 | 309元 | 库存25
+PB20000-001 | 小米移动电源 20000mAh | USB-C 双向充电，最高输出20W，标准版，银色 | 259元 | 库存30
+PB20000-002 | 小米移动电源 20000mAh | USB-C 双向充电，最高输出20W，标准版，深空灰色 | 259元 | 库存13
+PB20000-003 | 小米移动电源 20000mAh | USB-C 双向充电，最高输出20W，自带线版，银色 | 289元 | 库存37
+PB20000-004 | 小米移动电源 20000mAh | USB-C 双向充电，最高输出20W，自带线版，深空灰色 | 289元 | 库存32
+PB20000-005 | 小米移动电源 20000mAh | USB-C 双向充电，最高输出33W，标准版，银色 | 309元 | 库存26
+PB20000-006 | 小米移动电源 20000mAh | USB-C 双向充电，最高输出33W，标准版，深空灰色 | 309元 | 库存14
+PB20000-007 | 小米移动电源 20000mAh | USB-C 双向充电，最高输出33W，自带线版，银色 | 339元 | 库存2
+PB20000-008 | 小米移动电源 20000mAh | USB-C 双向充电，最高输出33W，自带线版，深空灰色 | 339元 | 库存16
+PB20000-009 | 小米移动电源 20000mAh | USB-C 双向充电，最高输出65W，标准版，银色 | 379元 | 库存2
+PB20000-010 | 小米移动电源 20000mAh | USB-C 双向充电，最高输出65W，标准版，深空灰色 | 379元 | 库存28
+PB20000-011 | 小米移动电源 20000mAh | USB-C 双向充电，最高输出65W，自带线版，银色 | 409元 | 库存32
+PB20000-012 | 小米移动电源 20000mAh | USB-C 双向充电，最高输出65W，自带线版，深空灰色 | 409元 | 库存16
+PB25000-001 | 小米移动电源 25000mAh | USB-C 双向充电，最高输出20W，标准版，银色 | 349元 | 库存15
+PB25000-002 | 小米移动电源 25000mAh | USB-C 双向充电，最高输出20W，标准版，深空灰色 | 349元 | 库存0
+PB25000-003 | 小米移动电源 25000mAh | USB-C 双向充电，最高输出20W，自带线版，银色 | 379元 | 库存0
+PB25000-004 | 小米移动电源 25000mAh | USB-C 双向充电，最高输出20W，自带线版，深空灰色 | 379元 | 库存25
+PB25000-005 | 小米移动电源 25000mAh | USB-C 双向充电，最高输出33W，标准版，银色 | 399元 | 库存15
+PB25000-006 | 小米移动电源 25000mAh | USB-C 双向充电，最高输出33W，标准版，深空灰色 | 399元 | 库存19
+PB25000-007 | 小米移动电源 25000mAh | USB-C 双向充电，最高输出33W，自带线版，银色 | 429元 | 库存21
+PB25000-008 | 小米移动电源 25000mAh | USB-C 双向充电，最高输出33W，自带线版，深空灰色 | 429元 | 库存6
+PB25000-009 | 小米移动电源 25000mAh | USB-C 双向充电，最高输出65W，标准版，银色 | 469元 | 库存0
+PB25000-010 | 小米移动电源 25000mAh | USB-C 双向充电，最高输出65W，标准版，深空灰色 | 469元 | 库存12
+PB25000-011 | 小米移动电源 25000mAh | USB-C 双向充电，最高输出65W，自带线版，银色 | 499元 | 库存24
+PB25000-012 | 小米移动电源 25000mAh | USB-C 双向充电，最高输出65W，自带线版，深空灰色 | 499元 | 库存37

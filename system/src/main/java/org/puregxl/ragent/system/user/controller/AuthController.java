@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequiredArgsConstructor
-@Profile("mysql")
+@Profile("pgsql")
 public class AuthController {
 
     private final AuthService authService;

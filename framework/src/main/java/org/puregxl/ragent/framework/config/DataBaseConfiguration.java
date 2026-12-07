@@ -24,13 +24,13 @@ import java.util.Date;
 @ConditionalOnBean(DataSource.class)
 public class DataBaseConfiguration {
     /**
-     * MyBatis-Plus MySQL 分页插件
+     * MyBatis-Plus PostgreSQL 分页插件
      */
     @Bean
     @ConditionalOnMissingBean(MybatisPlusInterceptor.class)
     public MybatisPlusInterceptor mybatisPlusInterceptor() {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
-        interceptor.addInnerInterceptor(new PaginationInnerInterceptor(DbType.MYSQL));
+        interceptor.addInnerInterceptor(new PaginationInnerInterceptor(DbType.POSTGRE_SQL));
         return interceptor;
     }
 

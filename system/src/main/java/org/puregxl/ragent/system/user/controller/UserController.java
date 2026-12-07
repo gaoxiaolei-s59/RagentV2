@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequiredArgsConstructor
-@Profile("mysql")
+@Profile("pgsql")
 public class UserController {
 
     private final UserService userService;

@@ -36,6 +36,8 @@ CREATE TABLE IF NOT EXISTS knowledge_document (
     file_size BIGINT NOT NULL COMMENT '原文件字节数',
     storage_key VARCHAR(1024) NOT NULL COMMENT '原文件存储标识',
     sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL COMMENT '原文件SHA-256',
+    schedule_enabled TINYINT NOT NULL DEFAULT 0 COMMENT '预留定时解析开关：0禁用，1启用',
+    schedule_cron VARCHAR(128) NULL COMMENT '预留定时解析cron表达式',
     process_status VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'PENDING'
         COMMENT 'PENDING/PROCESSING/READY/FAILED',
     error_message VARCHAR(2048) NULL COMMENT '解析切分失败原因',

@@ -1,6 +1,13 @@
 package org.puregxl.ragent.rag.knowledge.service.impl;
 
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.puregxl.ragent.rag.knowledge.dto.request.KnowledgeDocumentPageRequest;
+import org.puregxl.ragent.rag.knowledge.dto.request.KnowledgeDocumentUpdateRequest;
+import org.puregxl.ragent.rag.knowledge.dto.response.KnowledgeDocumentPageResponse;
+import org.puregxl.ragent.rag.knowledge.entity.KnowledgeChunk;
+import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeChunkMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.puregxl.ragent.framework.errorcode.BaseErrorCode;
@@ -28,22 +35,31 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Date;
 import java.util.HexFormat;
 import java.util.Locale;
 
 /**
- * 上传阶段不持有数据库事务；对象成功保存后，再用短事务校验父级并写入元数据。
+ * 文档上传和基础管理。上传阶段不持有数据库事务，对象成功保存后用短事务写入元数据。
+ * 管理写操作共用父库记录锁，删除时在同一事务内处理文档与切片。
  */
 @Slf4j
 @Service
-@Profile("mysql")
+@Profile("pgsql")
 @RequiredArgsConstructor
 public class KnowledgeDocumentServiceImpl implements KnowledgeDocumentService {
     private final KnowledgeBaseMapper knowledgeBaseMapper;
+
     private final KnowledgeDocumentMapper knowledgeDocumentMapper;
+
     private final DocumentStorage storage;
+
     private final KnowledgeStorageProperties properties;
+
     private final PlatformTransactionManager transactionManager;
+
+    /** 文档删除时在同一事务内更新所属切片。 */
+    private final KnowledgeChunkMapper knowledgeChunkMapper;
 
     @Override
     public KnowledgeDocumentResponse uploadKnowledgeDocument(Long knowledgeBaseId,
@@ -138,10 +154,84 @@ public class KnowledgeDocumentServiceImpl implements KnowledgeDocumentService {
         }
     }
 
-    /**
-     * 校验知识库存在且启用；最终保存时需要在事务中加锁再次确认。
-     */
-    private KnowledgeBase requireBase(Long id, boolean lock) {
+    /** 查询文档前先检查父级存在；管理接口允许查看禁用记录。 */
+    @Override
+    public KnowledgeDocumentResponse detail(Long knowledgeBaseId, Long documentId) {
+        requireManagementBase(knowledgeBaseId, false);
+        return toResponse(requireDocument(knowledgeBaseId, documentId));
+    }
+
+    @Override
+    public KnowledgeDocumentPageResponse page(Long knowledgeBaseId, KnowledgeDocumentPageRequest request) {
+        requireManagementBase(knowledgeBaseId, false);
+        var query = Wrappers.<KnowledgeDocument>lambdaQuery()
+                .eq(KnowledgeDocument::getKnowledgeBaseId, knowledgeBaseId)
+                .like(StringUtils.hasText(request.getName()), KnowledgeDocument::getName,
+                        request.getName() == null ? null : request.getName().trim())
+                .eq(request.getEnabled() != null, KnowledgeDocument::getEnabled, request.getEnabled())
+                .eq(request.getProcessStatus() != null, KnowledgeDocument::getProcessStatus, request.getProcessStatus())
+                .orderByDesc(KnowledgeDocument::getCreateTime, KnowledgeDocument::getId);
+        Page<KnowledgeDocument> page = knowledgeDocumentMapper.selectPage(
+                new Page<>(request.getPageNum(), request.getPageSize()), query);
+        return new KnowledgeDocumentPageResponse(page.getCurrent(), page.getSize(), page.getTotal(),
+                page.getRecords().stream().map(this::toResponse).toList());
+    }
+
+    /** 与知识库修改、删除共用父记录锁，所有管理写操作均在短事务内执行。 */
+    @Override
+    public void update(Long knowledgeBaseId, Long documentId, KnowledgeDocumentUpdateRequest request) {
+        if (request == null || !StringUtils.hasText(request.getName()) || request.getName().length() > 255) {
+            throw new ClientException("文档名称不能为空且不能超过255个字符");
+        }
+        new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
+            requireManagementBase(knowledgeBaseId, true);
+            requireDocument(knowledgeBaseId, documentId);
+            int updated = knowledgeDocumentMapper.update(null, Wrappers.<KnowledgeDocument>lambdaUpdate()
+                    .eq(KnowledgeDocument::getKnowledgeBaseId, knowledgeBaseId)
+                    .eq(KnowledgeDocument::getId, documentId)
+                    .set(KnowledgeDocument::getName, request.getName().trim())
+                    .set(KnowledgeDocument::getUpdateTime, new Date()));
+            requireUpdated(updated);
+        });
+    }
+
+    @Override
+    public void setEnabled(Long knowledgeBaseId, Long documentId, boolean enabled) {
+        new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
+            requireManagementBase(knowledgeBaseId, true);
+            requireDocument(knowledgeBaseId, documentId);
+            int updated = knowledgeDocumentMapper.update(null, Wrappers.<KnowledgeDocument>lambdaUpdate()
+                    .eq(KnowledgeDocument::getKnowledgeBaseId, knowledgeBaseId)
+                    .eq(KnowledgeDocument::getId, documentId)
+                    .set(KnowledgeDocument::getEnabled, enabled)
+                    .set(KnowledgeDocument::getUpdateTime, new Date()));
+            requireUpdated(updated);
+        });
+    }
+
+    @Override
+    public void delete(Long knowledgeBaseId, Long documentId) {
+        new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
+            requireManagementBase(knowledgeBaseId, true);
+            requireDocument(knowledgeBaseId, documentId);
+            Date now = new Date();
+            // 保留原文件，避免对象存储删除成功而数据库事务回滚导致记录指向丢失的文件。
+            knowledgeChunkMapper.update(null, Wrappers.<KnowledgeChunk>lambdaUpdate()
+                    .eq(KnowledgeChunk::getKnowledgeBaseId, knowledgeBaseId)
+                    .eq(KnowledgeChunk::getDocumentId, documentId)
+                    .set(KnowledgeChunk::getDelFlag, 1)
+                    .set(KnowledgeChunk::getUpdateTime, now));
+            int updated = knowledgeDocumentMapper.update(null, Wrappers.<KnowledgeDocument>lambdaUpdate()
+                    .eq(KnowledgeDocument::getKnowledgeBaseId, knowledgeBaseId)
+                    .eq(KnowledgeDocument::getId, documentId)
+                    .set(KnowledgeDocument::getDelFlag, 1)
+                    .set(KnowledgeDocument::getUpdateTime, now));
+            requireUpdated(updated);
+        });
+    }
+
+    /** 管理操作允许禁用的父库，父库不存在或被删除则拒绝。 */
+    private KnowledgeBase requireManagementBase(Long id, boolean lock) {
         if (id == null || id <= 0) {
             throw new ClientException("知识库ID必须大于0");
         }
@@ -149,6 +239,34 @@ public class KnowledgeDocumentServiceImpl implements KnowledgeDocumentService {
         if (base == null || !Integer.valueOf(0).equals(base.getDelFlag())) {
             throw new ClientException("知识库不存在或已删除");
         }
+        return base;
+    }
+
+    /** 必须同时限定父库与文档，避免仅凭文档 ID 操作其他知识库的数据。 */
+    private KnowledgeDocument requireDocument(Long knowledgeBaseId, Long documentId) {
+        if (documentId == null || documentId <= 0) {
+            throw new ClientException("文档ID必须大于0");
+        }
+        KnowledgeDocument document = knowledgeDocumentMapper.selectOne(Wrappers.<KnowledgeDocument>lambdaQuery()
+                .eq(KnowledgeDocument::getKnowledgeBaseId, knowledgeBaseId)
+                .eq(KnowledgeDocument::getId, documentId));
+        if (document == null) {
+            throw new ClientException("文档不存在或已删除，或不属于当前知识库");
+        }
+        return document;
+    }
+
+    private void requireUpdated(int updated) {
+        if (updated != 1) {
+            throw new ServiceException("文档信息更新失败");
+        }
+    }
+
+    /**
+     * 校验知识库存在且启用；最终保存时需要在事务中加锁再次确认。
+     */
+    private KnowledgeBase requireBase(Long id, boolean lock) {
+        KnowledgeBase base = requireManagementBase(id, lock);
         if (!Boolean.TRUE.equals(base.getEnabled())) {
             throw new ClientException("知识库已禁用，不能上传文档");
         }

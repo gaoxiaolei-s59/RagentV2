@@ -13,17 +13,17 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 import javax.sql.DataSource;
 
 /**
- * mysql profile 下的本地数据库配置。
+ * pgsql profile 下的本地数据库配置。
  * <p>MapperScan 注册知识库 Mapper，EnableTransactionManagement 启用 Service 事务代理；
  * SqlSessionFactory、分页插件和字段填充器复用 framework 自动装配。</p>
  */
 @Configuration(proxyBeanMethods = false)
-@Profile("mysql")
+@Profile("pgsql")
 @EnableTransactionManagement
 @MapperScan("org.puregxl.ragent.rag.knowledge.mapper")
 public class KnowledgeDataSourceConfiguration {
     /**
-     * 创建面向本地开发的非池化 MySQL 数据源。
+     * 创建面向本地开发的非池化 PostgreSQL 数据源。
      *
      * @param url JDBC 连接地址
      * @param username 数据库用户名
@@ -35,7 +35,7 @@ public class KnowledgeDataSourceConfiguration {
                                  @Value("${spring.datasource.username}") String username,
                                  @Value("${spring.datasource.password}") String password) {
         DriverManagerDataSource source = new DriverManagerDataSource();
-        source.setDriverClassName("com.mysql.cj.jdbc.Driver");
+        source.setDriverClassName("org.postgresql.Driver");
         source.setUrl(url);
         source.setUsername(username);
         source.setPassword(password);

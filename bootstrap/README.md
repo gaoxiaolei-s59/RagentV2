@@ -21,7 +21,7 @@ BootstrapApplication 启动
 
 rag 业务模块显式引入 `mybatis-plus-spring`、`mybatis-plus-jsqlparser`、`mybatis-spring` 和 `spring-jdbc`，通过 framework 的 `DataBaseConfiguration` 接入 MyBatis-Plus。父 POM 的 `dependencyManagement` 管理依赖版本，`mybatis-plus.version` 和 `mybatis-spring.version` 分别统一控制 MyBatis-Plus 与 MyBatis-Spring 版本，子模块不单独声明版本。
 
-bootstrap 已引入运行时 MySQL JDBC 驱动，版本由父 POM 的 Spring Boot BOM 管理。激活 `mysql` profile 后创建本地 DataSource、事务管理器并扫描知识库 Mapper；默认 profile 仍无需数据库。当前使用面向本地开发的 `DriverManagerDataSource`。
+bootstrap 已引入运行时 PostgreSQL JDBC 驱动，版本由父 POM 的 Spring Boot BOM 管理。激活 `pgsql` profile 后创建本地 DataSource、事务管理器并扫描知识库 Mapper；默认 profile 仍无需数据库。当前使用面向本地开发的 `DriverManagerDataSource`。
 
 ## 构建与启动
 
@@ -80,13 +80,13 @@ mvn -pl bootstrap -am test
 
 ## 知识库管理
 
-按 `Controller → Service → ServiceImpl → Mapper` 分层，Request DTO 接收参数，Response DTO 返回数据，外层统一使用 `Result`。先执行 `rag/src/main/resources/db/mysql/001_create_knowledge_tables.sql` 创建表，再启动：
+按 `Controller → Service → ServiceImpl → Mapper` 分层，Request DTO 接收参数，Response DTO 返回数据，外层统一使用 `Result`。先执行 `rag/src/main/resources/db/pgsql/001_create_knowledge_tables.sql` 创建表，再启动：
 
 ```bash
-java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=mysql
+java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=pgsql
 ```
 
-`bootstrap/src/main/resources/application-mysql.yml` 默认连接 `127.0.0.1:3306/ragent`，本地账号为 `root/root`；可通过 `MYSQL_URL`、`MYSQL_USERNAME`、`MYSQL_PASSWORD` 覆盖。
+`bootstrap/src/main/resources/application-pgsql.yml` 默认连接 `127.0.0.1:5432/ragent_v2`，本地账号为 `ragent_v2/root`；可通过 `PGSQL_URL`、`PGSQL_USERNAME`、`PGSQL_PASSWORD` 覆盖。
 
 | 方法 | 地址 | 作用 |
 | --- | --- | --- |
@@ -112,16 +112,16 @@ java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=m
 
 模型 ID 和维度是配置示例，需要与实际服务匹配。创建最少只需 `name`；切分默认 800 字符、重叠 100 字符。PUT 为完整修改：未传的可选字段清空，未传的切分参数使用默认值；启用状态通过独立接口修改。分页返回 `pageNum`、`pageSize`、`total`、`records`，每页最多 100 条，按创建时间、ID 倒序。
 
-已有成功向量索引时，直接修改向量模型或维度会被拒绝，需后续实现重建流程。禁用只改变知识库自身状态，保留子记录的启用设置；后续检索服务必须校验父级状态。删除目前只处理 MySQL 逻辑标记，文件和向量物理清理由后续存储功能接入。
+已有成功向量索引时，直接修改向量模型或维度会被拒绝，需后续实现重建流程。禁用只改变知识库自身状态，保留子记录的启用设置；后续检索服务必须校验父级状态。删除目前只处理 PostgreSQL 逻辑标记，文件和向量物理清理由后续存储功能接入。
 
-真实 MySQL 集成测试（需先启动 MySQL 并建表）：
+真实 PostgreSQL 集成测试（需先启动 PostgreSQL 并建表）：
 
 ```bash
-mvn -pl bootstrap -am -Dtest=KnowledgeBaseMysqlIntegrationTest \
-  -Dsurefire.failIfNoSpecifiedTests=false -Dknowledge.mysql.test=true test
+mvn -pl bootstrap -am -Dtest=KnowledgeBasePgsqlIntegrationTest \
+  -Dsurefire.failIfNoSpecifiedTests=false -Dknowledge.pgsql.test=true test
 ```
 
-测试事务自动回滚，不保留测试记录。默认构建跳过该测试，继续使用本地模拟模型测试；全量包含 MySQL 验证可执行 `mvn -pl bootstrap -am -Dknowledge.mysql.test=true clean verify`。
+测试事务自动回滚，不保留测试记录。默认构建跳过该测试，继续使用本地模拟模型测试；全量包含 PostgreSQL 验证可执行 `mvn -pl bootstrap -am -Dknowledge.pgsql.test=true clean verify`。
 
 ## 文档上传（RustFS）
 
@@ -132,11 +132,11 @@ POST /knowledge-base/{kb-id}/docs/upload
 Content-Type: multipart/form-data
 ```
 
-先启动已有 Docker 容器并运行 mysql profile 应用：
+先启动已有 Docker 容器并运行 pgsql profile 应用：
 
 ```bash
-docker start rustfs local-mysql
-java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=mysql
+docker start rustfs postgres
+java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=pgsql
 ```
 
 先创建并取得知识库 ID，再上传文件（替换 ID 和本地文件路径）：
@@ -153,7 +153,7 @@ curl -X POST http://localhost:8080/knowledge-base/你的知识库ID/docs/upload 
 
 返回 `Result<KnowledgeDocumentResponse>`，包含字符串文档 ID、知识库 ID、文件信息、SHA-256、对象 key、实际切分参数及时间。上传后文档状态为 `PENDING`，本次不自动解析、切分或向量化。
 
-RustFS 配置位于 `bootstrap/src/main/resources/application-mysql.yml`：
+RustFS 配置位于 `bootstrap/src/main/resources/application-pgsql.yml`：
 
 | 环境变量 | 本地默认值 | 用途 |
 | --- | --- | --- |
@@ -165,9 +165,9 @@ RustFS 配置位于 `bootstrap/src/main/resources/application-mysql.yml`：
 
 通过官方 AWS Java SDK v2 使用 path-style 访问 RustFS。仅在上传时检查桶是否存在，不存在时创建，不开启公开访问；启动应用不访问 RustFS。账号和密钥使用环境变量覆盖，不将真实凭据写入代码。数据库保存桶内对象 key，更换桶时需要同步迁移原文件。
 
-业务处理：校验知识库和文件 → 流式临时文件及 SHA-256 → 上传唯一对象 key → 短事务内重新锁定并检查知识库 → 保存文档记录。数据库写入或提交失败时尝试删除本次对象，补偿失败会保留原始异常并记录待清理 key。临时文件在结束时清理。这里是跨系统的尽力补偿，不是 MySQL 与对象存储的分布式事务。
+业务处理：校验知识库和文件 → 流式临时文件及 SHA-256 → 上传唯一对象 key → 短事务内重新锁定并检查知识库 → 保存文档记录。数据库写入或提交失败时尝试删除本次对象，补偿失败会保留原始异常并记录待清理 key。临时文件在结束时清理。这里是跨系统的尽力补偿，不是 PostgreSQL 与对象存储的分布式事务。
 
-真实 MySQL + RustFS 联调测试会上传、读回并校验对象内容，然后清理仅由测试创建的记录和对象，保留桶及已有业务数据：
+真实 PostgreSQL + RustFS 联调测试会上传、读回并校验对象内容，然后清理仅由测试创建的记录和对象，保留桶及已有业务数据：
 
 ```bash
 mvn -pl bootstrap -am -Dtest=KnowledgeDocumentRustFsIntegrationTest \
@@ -177,7 +177,7 @@ mvn -pl bootstrap -am -Dtest=KnowledgeDocumentRustFsIntegrationTest \
 包含两组真实数据库测试及所有上游模块的完整验证：
 
 ```bash
-mvn -pl bootstrap -am -Dknowledge.mysql.test=true -Dknowledge.storage.test=true clean verify
+mvn -pl bootstrap -am -Dknowledge.pgsql.test=true -Dknowledge.storage.test=true clean verify
 ```
 
-普通构建无需启动 MySQL/RustFS，会跳过这两组显式开启的外部服务测试。
+普通构建无需启动 PostgreSQL/RustFS，会跳过这两组显式开启的外部服务测试。

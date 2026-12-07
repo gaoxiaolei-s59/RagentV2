@@ -15,12 +15,12 @@ import org.springframework.web.bind.annotation.*;
 
 /**
  * 知识库管理 HTTP 入口，负责参数校验和统一响应，业务规则交由 Service 处理。
- * <p>仅在 mysql profile 下注册；所有接口以 /knowledge-base 为根路径。</p>
+ * <p>仅在 pgsql profile 下注册；所有接口以 /knowledge-base 为根路径。</p>
  */
 @RestController
 @RequestMapping("/knowledge-base")
 @RequiredArgsConstructor
-@Profile("mysql")
+@Profile("pgsql")
 public class KnowledgeBaseController {
 
     /** 知识库业务服务。 */

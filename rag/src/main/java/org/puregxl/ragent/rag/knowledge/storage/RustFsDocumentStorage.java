@@ -14,6 +14,7 @@ import java.nio.file.Path;
 @RequiredArgsConstructor
 public class RustFsDocumentStorage implements DocumentStorage {
     private final S3Client client;
+
     private final KnowledgeStorageProperties properties;
 
     @Override
@@ -26,6 +27,11 @@ public class RustFsDocumentStorage implements DocumentStorage {
             throw new ServiceException("RustFS文件上传失败", exception, BaseErrorCode.SERVICE_ERROR);
         }
     }
+
+    public void upload2(String key, Path file, String contentType) {
+
+    }
+
 
     @Override
     public void delete(String storageKey) {

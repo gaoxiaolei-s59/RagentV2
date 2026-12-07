@@ -147,27 +147,27 @@ flowchart LR
 
 源项目 framework 引入 Redis/Redisson、RocketMQ、Sa-Token/MyBatis starters，但实际模块中没有相应 Redis/MQ 实现。本次保留已存在的源码能力，使用必要的核心依赖；不把完整外部系统启动器传递给模型调用方。
 
-数据库相关 MyBatis-Plus、MyBatis-Spring、Spring JDBC 为可选依赖。需要数据库时，消费应用显式引入 `spring-boot-starter-jdbc`、数据库驱动、`mybatis-plus-spring:3.5.14`、`mybatis-plus-jsqlparser:3.5.14` 和 `mybatis-spring:3.0.5`，配置数据源并用 `@MapperScan` 注册自己的 Mapper。分页沿用源项目的 MySQL 方言；其他数据库可自定义 `MybatisPlusInterceptor`。
+数据库相关 MyBatis-Plus、MyBatis-Spring、Spring JDBC 为可选依赖。需要数据库时，消费应用显式引入 `spring-boot-starter-jdbc`、数据库驱动、`mybatis-plus-spring:3.5.14`、`mybatis-plus-jsqlparser:3.5.14` 和 `mybatis-spring:3.0.5`，配置数据源并用 `@MapperScan` 注册自己的 Mapper。分页沿用源项目的 PostgreSQL 方言；其他数据库可自定义 `MybatisPlusInterceptor`。
 
 `MessageQueueProducer`、`TransactionChecker` 目前只定义契约。消费应用使用 MQ 时须显式引入 RocketMQ 客户端及自己的生产者实现；引入本基础库不会自动连接 NameServer。Redis、鉴权拦截器和业务配置不在本次迁移范围内。
 
-基础层迁移本身无需业务表变更。知识库业务使用 `ragent` 库的 `knowledge_base`、`knowledge_document`、`knowledge_chunk` 三张表，初始化脚本见 `rag/src/main/resources/db/mysql`；知识库 CRUD 复用这些表，无额外 DDL 或配置表 DML。保留的填充处理器仅为实体已有的 `createTime`、`updateTime`、`delFlag`、`compressedFlag` 提供默认值；是否参与填充还取决于业务实体映射，不会创建这些字段。
+基础层迁移本身无需业务表变更。知识库业务使用 `ragent_v2` 库的 `knowledge_base`、`knowledge_document`、`knowledge_chunk` 三张表，初始化脚本见 `rag/src/main/resources/db/pgsql`；知识库 CRUD 复用这些表，无额外 DDL 或配置表 DML。保留的填充处理器仅为实体已有的 `createTime`、`updateTime`、`delFlag`、`compressedFlag` 提供默认值；是否参与填充还取决于业务实体映射，不会创建这些字段。
 
 ## 验证范围
 
-当前验证：`mvn -o -pl bootstrap -am -Dknowledge.mysql.test=true -Dknowledge.storage.test=true clean verify` 成功，52 个测试通过（framework 5、infra 10、rag 16、bootstrap 21，包含真实 MySQL 知识库测试 7 个、RustFS/MySQL 上传联调测试 3 个）。默认构建跳过需要显式开启的 MySQL 和 RustFS 集成测试。
+当前验证：`mvn -o -pl bootstrap -am -Dknowledge.pgsql.test=true -Dknowledge.storage.test=true clean verify` 成功，52 个测试通过（framework 5、infra 10、rag 16、bootstrap 21，包含真实 PostgreSQL 知识库测试 7 个、RustFS/PostgreSQL 上传联调测试 3 个）。默认构建跳过需要显式开启的 PostgreSQL 和 RustFS 集成测试。
 
 自动测试覆盖：独立自动发现、配置绑定、无数据源启动、有数据源装配、可选 MyBatis 类缺失、Web 异常处理及用户覆盖、服务覆盖、禁用开关、线程池关闭、同步/SSE 资源隔离、同 provider 自定义覆盖，以及首选模型失败后的切换和熔断。
 
-模型测试不访问真实模型、Redis 或 MQ；显式启用的知识库集成测试会连接本地 MySQL，并在事务结束后回滚测试数据。真实服务的鉴权、网络、模型响应协议及业务联调仍需在消费应用环境中验证。
+模型测试不访问真实模型、Redis 或 MQ；显式启用的知识库集成测试会连接本地 PostgreSQL，并在事务结束后回滚测试数据。真实服务的鉴权、网络、模型响应协议及业务联调仍需在消费应用环境中验证。
 
 ## Spring Boot 应用与跨模块测试
 
-`bootstrap` 提供唯一启动类 `org.puregxl.ragent.bootstrap.BootstrapApplication`，扫描 bootstrap 和 rag 业务包，framework/infra 通过自动装配接入。两个 YAML 均位于 `bootstrap/src/main/resources`，rag 仅提供普通业务 JAR。执行 `mvn -pl bootstrap -am clean package` 后运行 `java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar`；知识库和 RustFS 功能使用 `--spring.profiles.active=mysql`。
+`bootstrap` 提供唯一启动类 `org.puregxl.ragent.bootstrap.BootstrapApplication`，扫描 bootstrap 和 rag 业务包，framework/infra 通过自动装配接入。两个 YAML 均位于 `bootstrap/src/main/resources`，rag 仅提供普通业务 JAR。执行 `mvn -pl bootstrap -am clean package` 后运行 `java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar`；知识库和 RustFS 功能使用 `--spring.profiles.active=pgsql`。
 
 运行 `mvn -pl bootstrap -am test` 验证正式应用的自动装配及本地模型 HTTP 协议链路。启动、配置和接口示例见 [bootstrap/README.md](bootstrap/README.md)。
 
 
 ## 知识库管理
 
-启用 `mysql` profile 后提供知识库创建、修改、逻辑删除、详情、分页及启用/禁用接口。默认连接本地 `ragent` 数据库，数据库环境变量和接口说明见 [bootstrap/README.md](bootstrap/README.md#知识库管理)。文档上传已接入 RustFS 和 MySQL，入口为 `/knowledge-base/{kb-id}/docs/upload`；自动解析、切分和 Chunk 管理尚未接入。
+启用 `pgsql` profile 后提供知识库创建、修改、逻辑删除、详情、分页及启用/禁用接口。默认连接本地 `ragent_v2` 数据库，数据库环境变量和接口说明见 [bootstrap/README.md](bootstrap/README.md#知识库管理)。文档上传已接入 RustFS 和 PostgreSQL，入口为 `/knowledge-base/{kb-id}/docs/upload`；自动解析、切分和 Chunk 管理尚未接入。

@@ -30,14 +30,14 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * 使用现有 MySQL 表，测试数据在事务结束后回滚，不调用模型服务。
+ * 使用现有 PostgreSQL 表，测试数据在事务结束后回滚，不调用模型服务。
  */
 @SpringJUnitConfig(classes = {KnowledgeDataSourceConfiguration.class, DataBaseConfiguration.class,
         KnowledgeBaseServiceImpl.class}, initializers = ConfigDataApplicationContextInitializer.class)
-@ActiveProfiles("mysql")
+@ActiveProfiles("pgsql")
 @Transactional
-@EnabledIfSystemProperty(named = "knowledge.mysql.test", matches = "true")
-class KnowledgeBaseMysqlIntegrationTest {
+@EnabledIfSystemProperty(named = "knowledge.pgsql.test", matches = "true")
+class KnowledgeBasePgsqlIntegrationTest {
     @Autowired
     KnowledgeBaseService service;
     @Autowired

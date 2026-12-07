@@ -1,0 +1,59 @@
+# PostgreSQL + pgvector 数据源
+
+2026-12-01 起当前业务使用 PostgreSQL，Profile 为 `pgsql`。MySQL 脚本保留为历史资料，不再作为当前启动配置。
+本机容器 `postgres` 已使用 pgvector/pgvector:pg16。旧 `ragent` 数据库属于另一个项目，因此本项目独立使用 `ragent_v2` 数据库与 `ragent_v2` 角色，不改动旧库或其用户表。
+
+## 初始化
+
+以下操作在仓库根目录执行。初始化 SQL 不随应用启动自动运行。
+
+```bash
+docker start postgres rustfs
+# 管理员创建独立数据库、开发角色并启用扩展（已存在时不改其密码或归属）。
+docker exec -i postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres -v ON_ERROR_STOP=1' \
+  < rag/src/main/resources/db/pgsql/000_create_database.sql
+# 业务角色创建表、索引、约束及更新时间触发器。
+docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1' \
+  < rag/src/main/resources/db/pgsql/001_create_knowledge_tables.sql
+docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1' \
+  < system/src/main/resources/db/pgsql/001_create_user.sql
+```
+
+`root` 是本地开发数据库角色密码，非登录用户密码；正式环境单独创建业务角色，通过 PGSQL_USERNAME、PGSQL_PASSWORD 提供。
+创建 pgvector 扩展通常需要管理员；现有数据库由管理员先启用即可，业务运行角色无需超级用户。
+重复建表不删除数据，也不会自动修正不兼容的已有同名表。
+
+## 启动与验证
+
+使用 JDK 17：
+
+```bash
+mvn -pl bootstrap -am verify -Dknowledge.pgsql.test=true -Dknowledge.storage.test=true
+java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=pgsql
+```
+
+配置文件：`bootstrap/src/main/resources/application-pgsql.yml`。
+默认地址 `jdbc:postgresql://127.0.0.1:5432/ragent_v2`，数据库账号 `ragent_v2/root`。
+可通过 PGSQL_URL、PGSQL_USERNAME、PGSQL_PASSWORD 覆盖；RustFS 环境变量保持原名。
+普通构建跳过外部数据库测试，不传 Profile 时仍可无数据库启动。旧 `mysql` Profile 已停用。
+
+在目标数据库执行 `001_verify_knowledge_tables.sql`，核验四张表的字段、默认值、索引和 pgvector 运算。
+`PgvectorIntegrationTest` 使用事务内临时三维向量表验证余弦距离与 HNSW 建索引；不创建永久向量业务表。
+向量生成、真实维度、模型与 chunk 对应关系及检索接口由后续功能实现，此次不固定维度。
+
+## 数据库变更审计
+
+- 功能范围：t_user、knowledge_base、knowledge_document、knowledge_chunk；所有现有 Mapper 复用 PostgreSQL 数据源及事务。
+- DDL：四张表、主键、用户名唯一约束、文档与切片父子外键、查询索引、检查约束；启用 vector 扩展；更新时间函数与四个触发器。
+- `enabled`：Java Boolean 对应 PostgreSQL BOOLEAN；逻辑删除 del_flag/deleted 和 schedule_enabled：Java Integer 对应 SMALLINT。
+- 文本字段使用 TEXT，雪花 ID 保持 BIGINT（用户 ID 保持 VARCHAR）。状态枚举依旧以 VARCHAR 保存。
+- 时间：TIMESTAMPTZ(3) 保存时间点，驱动映射 java.util.Date。若以后迁移非空 MySQL DATETIME，必须显式指定原数据时区再转换，不能直接使用服务器默认时区。
+- MyBatis-Plus 分页改为 POSTGRE_SQL，行锁继续使用 FOR UPDATE；布尔筛选参数由 JDBC 按 Boolean 绑定。
+- 字符串比较沿用 PostgreSQL 默认的大小写敏感行为，与旧 MySQL 默认排序规则不同；若需忽略大小写，后续显式定义查询与唯一约束规则。
+- 配置/种子 DML：无新登录用户、字典或流程配置；不把旧 PostgreSQL 另一个项目的 t_user 复制过来。
+- 存量数据：执行前查询源 MySQL 四张业务表均为0行，故此次仅迁移结构，无记录需要复制。原 MySQL 库和 RustFS 对象保留。
+- 验证数据：CRUD 测试事务回滚，RustFS 联调只删除本测试创建的对象/记录；HTTP 登录烟测使用临时账号并清理。
+- 回滚：停止应用并备份目标库，回退代码与驱动以恢复 MySQL；不删除源库。目标表清理使用同目录 `001_rollback_knowledge_tables.sql` 与 system 的 `db/pgsql/001_rollback_user.sql`；仅手动执行，不删除扩展或旧库。
+- 无新增序列；ID 继续由 MyBatis-Plus 分配。原文件位置与 storage_key 不变。
+
+2026-12-01 验证记录：已通过真实 PostgreSQL CRUD、分页、逻辑删除和 RustFS 联调；pgvector 0.8.2 的余弦运算与 HNSW 临时索引测试通过。真实 bootstrap HTTP 已验证无头像用户登录、用户查询、知识库创建/详情/禁用/删除、退出与 token 失效；临时记录已清理。登录的空头像 Session 边界问题已有回归测试。

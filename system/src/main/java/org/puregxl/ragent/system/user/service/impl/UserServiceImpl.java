@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 
 /** 查询拦截器装配的当前用户，不返回密码等数据库字段。 */
 @Service
-@Profile("mysql")
+@Profile("pgsql")
 public class UserServiceImpl implements UserService {
     @Override
     public UserResponse currentUser() {

@@ -9,7 +9,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 @RequiredArgsConstructor
-@Profile("mysql")
+@Profile("pgsql")
 public class UserWebMvcConfiguration implements WebMvcConfigurer {
 
     private final UserContextInterceptor userContextInterceptor;

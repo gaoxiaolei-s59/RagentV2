@@ -22,7 +22,7 @@ import java.util.Objects;
  */
 @Service
 @RequiredArgsConstructor
-@Profile("mysql")
+@Profile("pgsql")
 public class AuthServiceImpl implements AuthService {
 
     private final UserMapper userMapper;
@@ -94,9 +94,13 @@ public class AuthServiceImpl implements AuthService {
         SaSession session = StpUtil.getSession();
         session.set("userId", user.getId());
         session.set("userName", user.getUsername());
-        session.set("avatar", user.getAvatar());
+        // Sa-Token 内存 Session 不接受 null；同时清掉旧头像，避免重新登录后保留历史值。
+        if (user.getAvatar() == null) {
+            session.delete("avatar");
+        } else {
+            session.set("avatar", user.getAvatar());
+        }
         session.set("role", user.getRole());
     }
-
 
 }

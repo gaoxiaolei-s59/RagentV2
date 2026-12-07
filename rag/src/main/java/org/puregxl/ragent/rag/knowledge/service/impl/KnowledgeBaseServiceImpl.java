@@ -30,7 +30,7 @@ import java.util.Objects;
  * 查询由 MyBatis-Plus 自动排除逻辑删除记录。</p>
  */
 @Service
-@Profile("mysql")
+@Profile("pgsql")
 @RequiredArgsConstructor
 public class KnowledgeBaseServiceImpl implements KnowledgeBaseService {
     /**

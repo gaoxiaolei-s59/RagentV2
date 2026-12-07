@@ -37,12 +37,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * 真实 MySQL + RustFS 上传验证；不使用测试外层事务，验证 Service 自身提交及对象读回。
+ * 真实 PostgreSQL + RustFS 上传验证；不使用测试外层事务，验证 Service 自身提交及对象读回。
  */
 @SpringJUnitConfig(classes = {KnowledgeDataSourceConfiguration.class, DataBaseConfiguration.class,
         KnowledgeStorageConfiguration.class, KnowledgeDocumentServiceImpl.class},
         initializers = ConfigDataApplicationContextInitializer.class)
-@ActiveProfiles("mysql")
+@ActiveProfiles("pgsql")
 @EnabledIfSystemProperty(named = "knowledge.storage.test", matches = "true")
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 class KnowledgeDocumentRustFsIntegrationTest {
@@ -132,7 +132,7 @@ class KnowledgeDocumentRustFsIntegrationTest {
     void missingFileAndDisabledBaseDoNotCreateDocuments() throws Exception {
         mvc.perform(multipart("/knowledge-base/{id}/docs/upload", knowledgeBaseId))
                 .andExpect(jsonPath("$.code").value("A000001"));
-        jdbc.update("UPDATE knowledge_base SET enabled=0 WHERE id=?", knowledgeBaseId);
+        jdbc.update("UPDATE knowledge_base SET enabled=false WHERE id=?", knowledgeBaseId);
         mvc.perform(multipart("/knowledge-base/{id}/docs/upload", knowledgeBaseId)
                         .file(new MockMultipartFile("file", "example.txt", "text/plain", new byte[]{1})))
                 .andExpect(jsonPath("$.code").value("A000001"));

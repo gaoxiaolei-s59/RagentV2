@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.puregxl.ragent.rag.knowledge.enums.ChunkVectorStatus;
 
-/** 文档切片；向量库以本记录 ID 关联，MySQL 只保存正文和索引状态。 */
+/** 文档切片；向量库以本记录 ID 关联，PostgreSQL 只保存正文和索引状态。 */
 @Data
 @EqualsAndHashCode(callSuper = true)
 @TableName(value = "knowledge_chunk", autoResultMap = true)

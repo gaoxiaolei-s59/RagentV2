@@ -30,7 +30,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /** 登录、请求头认证、上下文清理及退出的完整 HTTP 流程。 */
 @SpringBootTest(classes = UserLoginTest.App.class, properties = {
-        "spring.profiles.active=mysql", "sa-token.token-name=s-token", "sa-token.is-read-cookie=false"})
+        "spring.profiles.active=pgsql", "sa-token.token-name=s-token", "sa-token.is-read-cookie=false"})
 class UserLoginTest {
     @SpringBootConfiguration
     @EnableAutoConfiguration
@@ -67,6 +67,16 @@ class UserLoginTest {
         assertNull(UserContext.getUserContext());
         mvc.perform(post("/auth/logout").header("s-token", token)).andExpect(jsonPath("$.code").value("0"));
         mvc.perform(get("/api/user").header("s-token", token)).andExpect(jsonPath("$.code").value("A000001"));
+    }
+
+    @Test void permitsUserWithoutAvatar() throws Exception {
+        UserDO user = new UserDO();
+        user.setId("no-avatar-user"); user.setUsername("demo");
+        user.setPassword("demo-password"); user.setRole("user");
+        when(mapper.selectOne(any())).thenReturn(user);
+        mvc.perform(post("/auth/login").contentType("application/json")
+                .content("{\"userName\":\"demo\",\"password\":\"demo-password\"}"))
+                .andExpect(jsonPath("$.code").value("0"));
     }
 
     @Test void rejectsMissingToken() throws Exception {

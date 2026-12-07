@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.io.IOException;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -222,4 +222,26 @@ class FileUploadDemoTest {
             }
         }
     }
+
+    @Test
+    public void testMutiPartFile() throws IOException {
+        Path source = Path.of(
+                "/Users/gaoxaiolei/IdeaProjects/RagentV2/rag/src/test/java/org/puregxl/ragent/testfixture/upload/test1"
+        );
+        Path target = source.resolveSibling("test2");
+
+        Files.createDirectories(target.getParent());
+
+        try (InputStream input = Files.newInputStream(source);
+             OutputStream output = Files.newOutputStream(target)) {
+            byte[] buffer = new byte[8192];
+            int length;
+            while ((length = input.read(buffer)) != -1) {
+                output.write(buffer, 0, length);
+            }
+        }
+    }
+
+
+
 }
