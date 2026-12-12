@@ -1,5 +1,6 @@
 package org.puregxl.ragent.bootstrap;
 
+import cn.dev33.satoken.stp.StpUtil;
 import com.google.gson.*;
 import org.puregxl.ragent.testfixture.TestErrorConfiguration;
 import org.junit.jupiter.api.*;
@@ -7,6 +8,7 @@ import org.puregxl.ragent.framework.web.GlobalExceptionHandler;
 import org.puregxl.ragent.infra.chat.*;
 import org.puregxl.ragent.infra.embedding.EmbeddingService;
 import org.puregxl.ragent.infra.rerank.RerankService;
+import org.puregxl.ragent.rag.rag.task.ChatTaskManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -14,6 +16,7 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.annotation.DirtiesContext;
+import java.net.CookieManager;
 import java.net.URI;
 import java.net.http.*;
 import java.time.Duration;
@@ -36,6 +39,7 @@ class ModulesIntegrationTest {
     @Autowired ApplicationContext context;
     @Autowired LLMService llm;
     @Autowired EmbeddingService embedding;
+    @Autowired ChatTaskManager tasks;
 
     /** 所有供应商地址指向测试服务器；测试专用占位 Key 不对应任何真实账号。 */
     @DynamicPropertySource
@@ -49,6 +53,7 @@ class ModulesIntegrationTest {
         properties.add("ai.providers.bailian.endpoints.rerank", () -> "/rerank");
         properties.add("ai.chat.default-model", () -> "primary");
         candidate(properties, "chat", 0, "primary", "ollama", "primary-model");
+        properties.add("ai.chat.candidates[0].supports-thinking", () -> true);
         candidate(properties, "chat", 1, "backup", "ollama", "backup-model");
         candidate(properties, "embedding", 0, "embedding", "ollama", "embedding-model");
         candidate(properties, "rerank", 0, "rerank", "bailian", "rerank-model");
@@ -120,6 +125,108 @@ class ModulesIntegrationTest {
         assertThat(hit.get("docId").getAsString()).isEqualTo("doc-2");
         assertThat(hit.get("score").getAsFloat()).isEqualTo(0.99f);
         assertThat(MODEL.received().get(0).authorization()).isEqualTo("Bearer local-test-key");
+    }
+
+    @Test void chatStreamsModelDeltasAndKeepsConversationId() throws Exception {
+        String events = streamChat("question=stream&conversationId=conv-1&deepThinking=true");
+        assertThat(events).containsSubsequence("event:meta", "\"conversationId\":\"conv-1\"",
+            "event:thinking", "分析中", "event:content", "你好", "event:content", "，世界", "event:done")
+            .contains("\"traceId\"").doesNotContain("event:error");
+        assertThat(MODEL.received()).hasSize(1);
+        JsonObject body = MODEL.received().get(0).body();
+        assertThat(body.get("enable_thinking").getAsBoolean()).isTrue();
+        assertThat(body.getAsJsonArray("messages").get(0).getAsJsonObject().get("content").getAsString())
+            .isEqualTo("stream");
+    }
+
+    @Test void chatWorksWithoutOptionalParametersAndFallsBack() throws Exception {
+        String events = streamChat("question=fallback");
+        assertThat(events).containsSubsequence("event:meta", "\"conversationId\"", "event:content", "你好", "event:done")
+            .doesNotContain("event:thinking", "event:error");
+        assertThat(MODEL.received()).hasSize(2);
+        assertThat(MODEL.received().get(1).body().has("enable_thinking")).isFalse();
+    }
+
+    @Test void exhaustedStreamEndsWithOneError() throws Exception {
+        assertThat(streamChat("question=all-fail")).containsOnlyOnce("event:error")
+            .doesNotContain("event:done", "模拟上游失败");
+    }
+
+    @Test @Timeout(15)
+    void stopWhileWaitingForFirstPacket() throws Exception {
+        verifyStop("wait-first", null, null);
+    }
+
+    @Test @Timeout(15)
+    void stopAfterFirstContent() throws Exception {
+        String owner = StpUtil.createLoginSession("chat-owner");
+        String other = StpUtil.createLoginSession("other-user");
+        try {
+            verifyStop("wait-next", owner, other);
+        } finally {
+            StpUtil.logoutByTokenValue(owner);
+            StpUtil.logoutByTokenValue(other);
+        }
+    }
+
+    private void verifyStop(String question, String ownerToken, String otherToken) throws Exception {
+        var owner = ownerToken == null ? HttpClient.newBuilder().cookieHandler(new CookieManager()).build() : HTTP;
+        var chat = HttpRequest.newBuilder(uri("/rag/v3/chat?question=" + question))
+            .timeout(Duration.ofSeconds(5)).GET();
+        if (ownerToken != null) {
+            chat.header("s-token", ownerToken);
+        }
+        var response = owner.send(chat.build(), HttpResponse.BodyHandlers.ofLines());
+        try (var lines = response.body()) {
+            var events = lines.iterator();
+            assertThat(events.next()).isEqualTo("event:meta");
+            JsonObject meta = JsonParser.parseString(events.next().substring("data:".length())).getAsJsonObject();
+            assertThat(meta.has("taskId")).isTrue();
+            String id = meta.get("taskId").getAsString();
+            assertThat(id).isNotBlank().isNotEqualTo(meta.get("traceId").getAsString());
+            assertThat(events.next()).isEmpty();
+            MODEL.started().get(3, TimeUnit.SECONDS);
+            if (question.equals("wait-next")) {
+                assertThat(events.next()).isEqualTo("event:content");
+                assertThat(events.next()).contains("第一段");
+                assertThat(events.next()).isEmpty();
+            }
+            var stop = HttpRequest.newBuilder(uri("/rag/v3/chat/stop?taskId=" + id))
+                .timeout(Duration.ofSeconds(3)).POST(HttpRequest.BodyPublishers.noBody());
+            if (otherToken != null) {
+                stop.header("s-token", otherToken);
+            }
+            assertThat(stopCode(HTTP, stop.build())).isEqualTo("A000001");
+            assertThat(tasks.get(id)).isNotNull();
+            if (ownerToken != null) {
+                stop.setHeader("s-token", ownerToken);
+            }
+            var authorizedStop = stop.build();
+            assertThat(stopCode(owner, authorizedStop)).isEqualTo("0");
+            assertThat(events.next()).isEqualTo("event:cancelled");
+            assertThat(events.next()).contains(id, "elapsedMs");
+            assertThat(events.next()).isEmpty();
+            assertThat(events.hasNext()).isFalse();
+            assertThat(tasks.get(id)).isNull();
+            assertThat(stopCode(owner, authorizedStop)).isEqualTo("0");
+            MODEL.disconnected().get(3, TimeUnit.SECONDS);
+            assertThat(MODEL.received()).hasSize(1);
+        }
+    }
+
+    private String stopCode(HttpClient client, HttpRequest request) throws Exception {
+        var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        assertThat(response.statusCode()).isEqualTo(200);
+        return JsonParser.parseString(response.body()).getAsJsonObject().get("code").getAsString();
+    }
+
+    private String streamChat(String query) throws Exception {
+        var request = HttpRequest.newBuilder(uri("/rag/v3/chat?" + query))
+            .header("Accept", "text/event-stream").timeout(Duration.ofSeconds(10)).GET().build();
+        var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.headers().firstValue("Content-Type").orElseThrow()).startsWith("text/event-stream");
+        return response.body();
     }
 
     @Test void streamReadsActualSseAndCompletesCallback() throws Exception {

@@ -18,6 +18,7 @@ ai:
       - id: local-chat
         provider: ollama
         model: ${OLLAMA_CHAT_MODEL:qwen3:8b}
+        supports-thinking: ${OLLAMA_SUPPORTS_THINKING:true}
   embedding:
     default-model: local-embedding
     candidates:
