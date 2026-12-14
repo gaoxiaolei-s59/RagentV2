@@ -25,6 +25,8 @@ docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d
 
 ## 启动与验证
 
+流式问答和会话管理还需要执行 [002_create_conversation.sql](002_create_conversation.sql)。初始化与回滚步骤见[会话存储文档](../../../../../../docs/memory/storage.md)。
+
 使用 JDK 17：
 
 ```bash

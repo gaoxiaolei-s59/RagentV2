@@ -12,6 +12,8 @@
 
 项目依赖方向为 `bootstrap → rag → infra → framework`。framework、infra、rag 均为普通 JAR，只有 bootstrap 打包为可执行 Spring Boot 应用。只需要 Web/公共约定时，其他应用仍可单独引入 framework。
 
+会话记忆从 [memory.md](docs/memory/memory.md) 开始阅读，包含多轮问答示例、窗口裁剪规则、会话接口和 PostgreSQL 初始化步骤。
+
 ## 构建
 
 项目通过 `.mvn/maven.config` 使用本项目的 `.mvn/settings.xml`，依赖仓库统一走 HTTPS Maven Central，避免其他项目的全局内网 HTTP 仓库配置影响此项目。不会修改用户全局 `~/.m2/settings.xml`。IDEA 应启用“使用 .mvn/maven.config 中的设置”，配置变更后执行“重新加载所有 Maven 项目”。
