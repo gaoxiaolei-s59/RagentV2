@@ -1,8 +1,9 @@
 package org.puregxl.ragent.rag.rag.service.impl;
 
-import cn.dev33.satoken.stp.StpUtil;
-import jakarta.servlet.http.HttpServletRequest;
 import org.puregxl.ragent.framework.exception.ClientException;
+import org.puregxl.ragent.rag.conversation.ConversationOwner;
+import org.puregxl.ragent.rag.conversation.ConversationStore;
+import org.puregxl.ragent.rag.conversation.ConversationStore.Key;
 import org.puregxl.ragent.rag.rag.pipeline.RagChatPipeline;
 import org.puregxl.ragent.rag.rag.service.RagChatService;
 import org.puregxl.ragent.rag.rag.task.ChatTask;
@@ -15,7 +16,6 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.util.UUID;
 import java.util.concurrent.FutureTask;
-import java.util.concurrent.RejectedExecutionException;
 
 @Service
 public class RagChatServiceImpl implements RagChatService {
@@ -23,40 +23,43 @@ public class RagChatServiceImpl implements RagChatService {
     private final RagChatPipeline pipeline;
     private final AsyncTaskExecutor executor;
     private final ChatTaskManager tasks;
-    private final HttpServletRequest request;
+    private final ConversationOwner owner;
+    private final ConversationStore store;
 
     public RagChatServiceImpl(RagChatPipeline pipeline, @Qualifier("ragChatExecutor") AsyncTaskExecutor executor,
-                              ChatTaskManager tasks, HttpServletRequest request) {
+                              ChatTaskManager tasks, ConversationOwner owner, ConversationStore store) {
         this.pipeline = pipeline;
         this.executor = executor;
         this.tasks = tasks;
-        this.request = request;
+        this.owner = owner;
+        this.store = store;
     }
 
     @Override
     public void chat(String question, String conversationId, boolean deepThinking, SseEmitter emitter) {
         String id = StringUtils.hasText(conversationId) ? conversationId : UUID.randomUUID().toString();
-        RagChatStream stream = new RagChatStream(emitter);
+        Key key = new Key(owner.current(), id);
+        RagChatStream stream = new RagChatStream(emitter, store, key);
         FutureTask<Void> routing = new FutureTask<>(() -> {
             try {
-                stream.bind(pipeline.execute(question, deepThinking, stream));
+                stream.bind(pipeline.execute(key, stream.sequence(), question, deepThinking, stream));
             } catch (RuntimeException ex) {
                 stream.onError(ex);
             }
         }, null);
 
         // 先注册再向客户端公布 taskId，排队期间也能直接取消 FutureTask。
-        ChatTask task = tasks.register(currentOwner(), routing, stream::onCancelled);
+        ChatTask task = tasks.register(key.ownerId(), routing, stream::onCancelled);
         emitter.onTimeout(() -> {
-            task.cancel();
+            stream.onTimeout();
             emitter.complete();
         });
         emitter.onError(error -> task.cancel());
         emitter.onCompletion(task::cancel);
-        stream.open(task, id);
         try {
+            stream.open(task, question);
             executor.execute(routing);
-        } catch (RejectedExecutionException ex) {
+        } catch (RuntimeException ex) {
             stream.onError(ex);
         }
     }
@@ -66,12 +69,6 @@ public class RagChatServiceImpl implements RagChatService {
         if (!StringUtils.hasText(taskId)) {
             throw new ClientException("任务 ID 不能为空");
         }
-        tasks.cancel(taskId, currentOwner());
-    }
-
-    // 必须在请求线程中获取身份。免登录环境按浏览器会话隔离任务。
-    private String currentOwner() {
-        Object loginId = StpUtil.getLoginIdDefaultNull();
-        return loginId == null ? "session:" + request.getSession().getId() : "user:" + loginId;
+        tasks.cancel(taskId, owner.current());
     }
 }

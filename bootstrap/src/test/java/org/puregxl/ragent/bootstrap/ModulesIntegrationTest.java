@@ -152,6 +152,63 @@ class ModulesIntegrationTest {
             .doesNotContain("event:done", "模拟上游失败");
     }
 
+    @Test void remembersOnlyCompletedTurnsWithinConversation() throws Exception {
+        var client = HttpClient.newBuilder().cookieHandler(new CookieManager()).build();
+        String first = chatWith(client, "question=first&deepThinking=true");
+        String meta = first.lines().filter(line -> line.startsWith("data:")).findFirst().orElseThrow();
+        String id = JsonParser.parseString(meta.substring(5)).getAsJsonObject().get("conversationId").getAsString();
+        assertThat(chatWith(client, "question=all-fail&conversationId=" + id)).contains("event:error");
+        assertThat(chatWith(client, "question=followup&conversationId=" + id)).contains("event:done");
+        var requests = MODEL.received();
+        JsonArray messages = requests.get(requests.size() - 1).body().getAsJsonArray("messages");
+        assertThat(messages).isEqualTo(JsonParser.parseString("""
+            [{"role":"user","content":"first"},{"role":"assistant","content":"你好，世界"},{"role":"user","content":"followup"}]"""));
+        var history = conversationRequest(client, "GET", "/" + id + "/messages", null).getAsJsonObject("data");
+        assertThat(history.get("total").getAsInt()).isEqualTo(3);
+        assertThat(history.getAsJsonArray("records").get(1).getAsJsonObject().get("status").getAsString())
+            .isEqualTo("FAILED");
+        assertThat(history.toString()).doesNotContain("分析中");
+        assertThat(chatWith(client, "question=new")).contains("event:done");
+        assertThat(MODEL.received().get(requests.size()).body().getAsJsonArray("messages").size()).isOne();
+    }
+
+    @Test void managesConversationsAndChecksOwner() throws Exception {
+        var client = HttpClient.newBuilder().cookieHandler(new CookieManager()).build();
+        String id = conversationRequest(client, "POST", "", "{\"title\":\"第一轮\"}").get("data").getAsString();
+        assertThat(conversationRequest(client, "PUT", "/" + id, "{\"title\":\"已改名\"}").get("code").getAsString())
+            .isEqualTo("0");
+        var page = conversationRequest(client, "GET", "?pageNum=1&pageSize=1", null).getAsJsonObject("data");
+        assertThat(page.get("total").getAsInt()).isOne();
+        assertThat(page.toString()).contains("已改名", id);
+        assertThat(conversationRequest(HTTP, "GET", "/" + id + "/messages", null).get("code").getAsString())
+            .isNotEqualTo("0");
+        assertThat(conversationRequest(HTTP, "DELETE", "/" + id, null).get("code").getAsString()).isNotEqualTo("0");
+        assertThat(chatWith(HTTP, "question=forbidden&conversationId=" + id)).contains("event:error");
+        assertThat(MODEL.received()).isEmpty();
+        assertThat(conversationRequest(client, "DELETE", "/" + id, null).get("code").getAsString()).isEqualTo("0");
+        assertThat(conversationRequest(client, "GET", "", null).getAsJsonObject("data").get("total").getAsInt()).isZero();
+    }
+
+    @Test void emptySessionHasDefaultTitleAndValidatesPaging() throws Exception {
+        var client = HttpClient.newBuilder().cookieHandler(new CookieManager()).build();
+        JsonObject created = conversationRequest(client, "POST", "", null);
+        assertThat(created.get("success").getAsBoolean()).isTrue();
+        assertThat(conversationRequest(client, "GET", "", null).get("data").toString()).contains("新会话");
+        assertThat(conversationRequest(client, "GET", "?pageSize=101", null).get("code").getAsString())
+            .isEqualTo("A000001");
+        assertThat(conversationRequest(client, "POST", "", "{\"title\":\" \"}").get("code").getAsString())
+            .isEqualTo("A000001");
+    }
+
+    private JsonObject conversationRequest(HttpClient client, String method, String path, String json) throws Exception {
+        var body = json == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(json);
+        var request = HttpRequest.newBuilder(uri("/rag/v3/conversations" + path)).timeout(Duration.ofSeconds(5))
+            .header("Content-Type", "application/json").method(method, body).build();
+        var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        assertThat(response.statusCode()).isEqualTo(200);
+        return JsonParser.parseString(response.body()).getAsJsonObject();
+    }
+
     @Test @Timeout(15)
     void stopWhileWaitingForFirstPacket() throws Exception {
         verifyStop("wait-first", null, null);
@@ -211,6 +268,17 @@ class ModulesIntegrationTest {
             assertThat(stopCode(owner, authorizedStop)).isEqualTo("0");
             MODEL.disconnected().get(3, TimeUnit.SECONDS);
             assertThat(MODEL.received()).hasSize(1);
+            String conversationId = meta.get("conversationId").getAsString();
+            var history = HttpRequest.newBuilder(uri("/rag/v3/conversations/" + conversationId + "/messages"))
+                .timeout(Duration.ofSeconds(3));
+            if (ownerToken != null) {
+                history.header("s-token", ownerToken);
+            }
+            String saved = owner.send(history.GET().build(), HttpResponse.BodyHandlers.ofString()).body();
+            assertThat(saved).contains("\"status\":\"CANCELLED\"", id);
+            if (question.equals("wait-next")) {
+                assertThat(saved).contains("第一段");
+            }
         }
     }
 
@@ -221,9 +289,13 @@ class ModulesIntegrationTest {
     }
 
     private String streamChat(String query) throws Exception {
+        return chatWith(HTTP, query);
+    }
+
+    private String chatWith(HttpClient client, String query) throws Exception {
         var request = HttpRequest.newBuilder(uri("/rag/v3/chat?" + query))
             .header("Accept", "text/event-stream").timeout(Duration.ofSeconds(10)).GET().build();
-        var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+        var response = client.send(request, HttpResponse.BodyHandlers.ofString());
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(response.headers().firstValue("Content-Type").orElseThrow()).startsWith("text/event-stream");
         return response.body();

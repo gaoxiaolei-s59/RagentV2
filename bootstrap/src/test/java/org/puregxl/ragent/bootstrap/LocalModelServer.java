@@ -79,7 +79,8 @@ final class LocalModelServer implements AutoCloseable {
     }
 
     private void chat(HttpExchange exchange, JsonObject body) throws IOException {
-        String prompt = body.getAsJsonArray("messages").get(0).getAsJsonObject().get("content").getAsString();
+        JsonArray messages = body.getAsJsonArray("messages");
+        String prompt = messages.get(messages.size() - 1).getAsJsonObject().get("content").getAsString();
         boolean primary = body.get("model").getAsString().equals("primary-model");
         if (prompt.equals("all-fail") || (prompt.equals("fallback") && primary)) {
             send(exchange, 500, "application/json", "{\"error\":\"模拟上游失败\"}");
