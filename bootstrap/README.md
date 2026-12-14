@@ -36,8 +36,10 @@ java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar
 
 模型配置在 `bootstrap/src/main/resources/application.yml`：
 
+- 聊天优先使用硅基流动 `deepseek-ai/DeepSeek-V4-Flash`，失败后依次尝试 `Qwen/Qwen3.8-27B` 和本地 Ollama。
+- 在启动环境设置 `SILICONFLOW_API_KEY`。默认请求 `https://api.siliconflow.cn/v1/chat/completions`，可通过 `SILICONFLOW_BASE_URL` 覆盖基础地址。
 - `OLLAMA_BASE_URL`：默认 `http://localhost:11434`。
-- `OLLAMA_CHAT_MODEL`：默认 `qwen3:8b`，需要自己在模型服务准备。
+- `OLLAMA_CHAT_MODEL`：本地兜底模型默认 `qwen3:8b`，需要自己在模型服务准备。
 - `OLLAMA_EMBEDDING_MODEL`：默认 `nomic-embed-text`，需要自己在模型服务准备。
 - 默认重排使用 `noop`，保持原始顺序并按 topN 截取。
 
