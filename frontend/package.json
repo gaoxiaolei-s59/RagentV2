@@ -1,0 +1,26 @@
+{
+  "name": "ragent-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dompurify": "3.4.9",
+    "eventsource-parser": "^3.1.1",
+    "lucide-react": "^0.468.0",
+    "marked": "15.0.12",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "esbuild": "0.27.7",
+    "rollup": "4.60.4",
+    "vite": "^7.3.3"
+  }
+}
