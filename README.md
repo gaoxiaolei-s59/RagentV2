@@ -165,7 +165,7 @@ flowchart LR
 
 ## Spring Boot 应用与跨模块测试
 
-`bootstrap` 提供唯一启动类 `org.puregxl.ragent.bootstrap.BootstrapApplication`，扫描 bootstrap 和 rag 业务包，framework/infra 通过自动装配接入。两个 YAML 均位于 `bootstrap/src/main/resources`，rag 仅提供普通业务 JAR。执行 `mvn -pl bootstrap -am clean package` 后运行 `java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar`；知识库和 RustFS 功能使用 `--spring.profiles.active=pgsql`。
+`bootstrap` 提供唯一启动类 `org.puregxl.ragent.bootstrap.BootstrapApplication`，扫描 bootstrap、rag 和 system 业务包，framework/infra 通过自动装配接入。两个 YAML 均位于 `bootstrap/src/main/resources`，rag 仅提供普通业务 JAR。执行 `mvn -pl bootstrap -am clean package` 后运行 `java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar`。默认启用 `pgsql`，登录与对话需要 [PostgreSQL 初始化](rag/src/main/resources/db/pgsql/README.md)及[会话表](docs/memory/storage.md)。React 入口见[前端启动说明](frontend/README.md)。
 
 运行 `mvn -pl bootstrap -am test` 验证正式应用的自动装配及本地模型 HTTP 协议链路。启动、配置和接口示例见 [bootstrap/README.md](bootstrap/README.md)。
 

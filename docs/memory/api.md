@@ -2,16 +2,17 @@
 
 [返回记忆总览](memory.md) · [短期记忆](short-term.md) · [存储](storage.md)
 
-所有接口使用同一身份。启用 `pgsql` 时在每次请求中传登录凭证 `s-token`。默认免登录模式由服务端根据 `JSESSIONID` 区分会话所有者，客户端需要保留 Cookie。请求参数中无需填写用户 ID。
+## 登录
+
+先使用已有账号调用 [登录接口](../../system/README.md)，再把返回的 `data.token` 放入 `s-token` 请求头。会话管理、SSE 问答、停止生成和退出登录都使用该凭证。用户身份由后端解析，客户端无需传用户 ID。未登录或凭证失效会在建立 SSE 前返回 HTTP 401 和 JSON 错误信息。
 
 ## 两轮问答示例
 
-启动应用和配置的模型服务后，在 Bash 或 Zsh 中运行。示例用 `jq` 读取会话 ID，并在两次问答和历史查询间共用 Cookie。登录环境可在 `client` 数组中追加 `-H "s-token: $TOKEN"`。
+启动应用和模型服务后，在 Bash 或 Zsh 中运行以下命令。请将登录接口返回的凭证赋给当前终端的 `TOKEN` 变量，示例依赖 `jq`。
 
 ```bash
-base=http://localhost:8080/rag/v3
-jar=$(mktemp)
-client=(curl -sS -b "$jar" -c "$jar")
+base=http://127.0.0.1:18080/rag/v3
+client=(curl -sS -H "s-token: ${TOKEN:?请先登录}")
 id=$("${client[@]}" -X POST "$base/conversations" -H 'Content-Type: application/json' \
   -d '{"title":"手环选购"}' | jq -er '.data')
 
@@ -20,7 +21,6 @@ id=$("${client[@]}" -X POST "$base/conversations" -H 'Content-Type: application/
 "${client[@]}" -N -G "$base/chat" --data-urlencode "conversationId=$id" \
   --data-urlencode 'question=刚才提到的NFC版多少钱？'
 "${client[@]}" "$base/conversations/$id/messages?pageNum=1&pageSize=10"
-rm -f "$jar"
 ```
 
 也可直接从 `GET /rag/v3/chat` 开始。省略 `conversationId` 会创建新会话，前端保存首个 `meta` 的 `conversationId` 供下次提问使用。

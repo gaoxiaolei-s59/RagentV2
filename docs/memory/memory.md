@@ -46,9 +46,9 @@ sequenceDiagram
 
 | 层 | 入口 | 职责 |
 | --- | --- | --- |
-| 身份和接口 | [ConversationOwner](../../rag/src/main/java/org/puregxl/ragent/rag/conversation/ConversationOwner.java)、[ConversationController](../../rag/src/main/java/org/puregxl/ragent/rag/conversation/ConversationController.java) | 识别当前用户，管理会话、查询历史 |
+| 身份和接口 | [UserContext](../../framework/src/main/java/org/puregxl/ragent/framework/context/UserContext.java)、[ConversationController](../../rag/src/main/java/org/puregxl/ragent/rag/conversation/ConversationController.java) | 识别当前用户，管理会话、查询历史 |
 | 任务与流式输出 | [RagChatServiceImpl](../../rag/src/main/java/org/puregxl/ragent/rag/rag/service/impl/RagChatServiceImpl.java)、[RagChatStream](../../rag/src/main/java/org/puregxl/ragent/rag/rag/service/impl/RagChatStream.java) | 注册任务、累计正文、记录完成或取消状态 |
-| 模型输入 | [RagChatPipeline](../../rag/src/main/java/org/puregxl/ragent/rag/rag/pipeline/RagChatPipeline.java)、[MemoryService](../../rag/src/main/java/org/puregxl/ragent/rag/conversation/memory/MemoryService.java) | 读取上下文，将当前问题追加一次 |
+| 模型输入 | [RagChatPipeline](../../rag/src/main/java/org/puregxl/ragent/rag/rag/pipeline/RagChatPipeline.java)、[MemoryService](../../rag/src/main/java/org/puregxl/ragent/rag/rag/core/memory/MemoryService.java) | 读取上下文，将当前问题追加一次 |
 | 数据访问 | [ConversationStore](../../rag/src/main/java/org/puregxl/ragent/rag/conversation/ConversationStore.java) | 统一管理会话、轮次、分页和历史查询 |
 
 ## 三层记忆的范围

@@ -4,7 +4,7 @@
 
 ## 读取规则
 
-[ShortTermMemoryService](../../rag/src/main/java/org/puregxl/ragent/rag/conversation/memory/ShortTermMemoryService.java) 实现 `MemoryService.load(key, currentSequence)`。请求线程先解析用户身份，异步线程只使用已确定的归属和会话 ID。
+[ShortTermMemoryService](../../rag/src/main/java/org/puregxl/ragent/rag/rag/core/memory/ShortTermMemoryService.java) 实现 `MemoryService.load(key, currentSequence)`。请求线程先解析用户身份，异步线程只使用已确定的归属和会话 ID。
 
 1. 仅查当前用户、当前会话内 `sequence < currentSequence` 且 `status = COMPLETED`、正文非空的轮次。首轮直接返回空列表。
 2. 从最近的完整轮次向前取，最多读取 `max-rounds` 轮。每轮是一条用户消息加一条助手正文。
@@ -27,7 +27,7 @@ rag:
 
 两个限制同时生效。任意一项设为 0 可关闭历史注入，历史仍正常保存。负值会导致应用启动失败。预算按历史正文估算，模型协议、当前问题、其他上下文与生成输出需要另留空间。
 
-将 `logging.level.org.puregxl.ragent.rag.conversation.memory` 设为 `DEBUG` 可查看读取序号、入选轮次、估算 Token 和耗时。排查某次回答时，可从 [历史接口](api.md#查询历史) 获取 `traceId`，在问答结束日志中查询同一轮。
+将 `logging.level.org.puregxl.ragent.rag.rag.core.memory` 设为 `DEBUG` 可查看读取序号、入选轮次、估算 Token 和耗时。排查某次回答时，可从 [历史接口](api.md#查询历史) 获取 `traceId`，在问答结束日志中查询同一轮。
 
 ## 写入与并发
 
@@ -45,10 +45,12 @@ rag:
 
 ## 回归验证
 
-使用 JDK 17，在仓库根目录运行
+使用 JDK 17 和[独立 PostgreSQL 测试库](storage.md#初始化-postgresql)。将 `PGSQL_URL`、`PGSQL_USERNAME`、`PGSQL_PASSWORD` 指向已初始化的测试库。HTTP 测试通过真实登录接口访问，并写入随机测试账号和会话，只能使用可丢弃的测试库。
 
 ```bash
-mvn -pl bootstrap -am -Dtest=ShortTermMemoryTest,RagChatStreamTest,ModulesIntegrationTest -Dsurefire.failIfNoSpecifiedTests=false test
+RAG_TEST_PGSQL_URL="$PGSQL_URL" mvn -pl bootstrap -am -Dmemory.pgsql.test=true \
+  -Dtest='ShortTermMemoryTest,RagChatStreamTest,ConversationPgsqlIntegrationTest,ModulesIntegrationTest*' \
+  -Dsurefire.failIfNoSpecifiedTests=false test
 ```
 
-测试使用本地模拟模型，直接检查第二轮模型请求的消息顺序，并覆盖窗口截断、失败与取消过滤、并发回写和跨用户访问。
+短期记忆和流式回调测试用 `-Dmemory.pgsql.test=true` 启用，测试事务结束后回滚。设置 `RAG_TEST_PGSQL_URL` 后还会执行跨线程 HTTP 测试，验证登录、退出、跨账号隔离、历史恢复与停止生成。模型端使用本地模拟服务。

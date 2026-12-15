@@ -4,24 +4,24 @@
 
 ## 自动装配
 
-`BootstrapApplication` 使用 `@SpringBootApplication(scanBasePackageClasses = {BootstrapApplication.class, RagController.class})`，扫描 bootstrap 装配包和 rag 业务包。framework/infra 通过自动装配接入。
+`BootstrapApplication` 扫描 bootstrap、rag 与 system 业务包。framework 和 infra 通过自动装配接入。
 
 ```text
 BootstrapApplication 启动
-→ 扫描 bootstrap 与 rag 业务组件
+→ 扫描 bootstrap、rag 和 system 业务组件
 → Spring Boot 读取依赖 JAR 中的 AutoConfiguration.imports
 → framework：WebConfiguration / DataBaseConfiguration 按条件装配
 → infra：InfraConfiguration 绑定 ai 配置并装配资源、客户端、路由服务
 → RagController 通过构造器注入 LLMService / EmbeddingService / RerankService / TokenCounterService
 ```
 
-应用仅显式扫描 bootstrap 和 rag，不手动扫描或导入 framework/infra。默认 profile 无数据源时跳过数据库装配；启动阶段不会调用模型服务或 RustFS。
+默认启用 `pgsql`。除 `/auth/login` 外，访问业务接口都需要 `s-token` 请求头。启动阶段不会调用模型服务或 RustFS。
 
 ## 数据库依赖
 
 rag 业务模块显式引入 `mybatis-plus-spring`、`mybatis-plus-jsqlparser`、`mybatis-spring` 和 `spring-jdbc`，通过 framework 的 `DataBaseConfiguration` 接入 MyBatis-Plus。父 POM 的 `dependencyManagement` 管理依赖版本，`mybatis-plus.version` 和 `mybatis-spring.version` 分别统一控制 MyBatis-Plus 与 MyBatis-Spring 版本，子模块不单独声明版本。
 
-bootstrap 已引入运行时 PostgreSQL JDBC 驱动，版本由父 POM 的 Spring Boot BOM 管理。激活 `pgsql` profile 后创建本地 DataSource、事务管理器并扫描知识库 Mapper；默认 profile 仍无需数据库。当前使用面向本地开发的 `DriverManagerDataSource`。
+bootstrap 已引入运行时 PostgreSQL JDBC 驱动，版本由父 POM 的 Spring Boot BOM 管理。`pgsql` 创建 DataSource 和事务管理器，供用户、会话和知识库 Mapper 共用。当前使用面向本地开发的 `DriverManagerDataSource`。
 
 ## 构建与启动
 
@@ -32,7 +32,7 @@ mvn -pl bootstrap -am clean package
 java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar
 ```
 
-也可以直接在 IDEA 运行 `org.puregxl.ragent.bootstrap.BootstrapApplication`。默认端口 8080，可通过 `SERVER_PORT` 修改。
+也可以直接在 IDEA 运行 `org.puregxl.ragent.bootstrap.BootstrapApplication`。默认端口 18080，可通过 `SERVER_PORT` 修改。
 
 模型配置在 `bootstrap/src/main/resources/application.yml`：
 
@@ -54,10 +54,10 @@ java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar
 | `/api/rag/tokens` | `{"text":"你好"}` | 本地估算 Token，无需模型服务 |
 | `/api/rag/rerank` | `{"query":"问题","topN":1,"candidates":[{"id":"1","docId":"doc-1","text":"片段"}]}` | 重排候选片段 |
 
-启动后可先验证不依赖外部服务的接口：
+先完成[用户及知识库初始化](../rag/src/main/resources/db/pgsql/README.md)和[会话初始化](../docs/memory/storage.md)，用已有账号[登录](../system/README.md)。将返回的 `data.token` 保存为终端变量 `TOKEN`，可先验证不调用模型的接口。
 
 ```bash
-curl -X POST http://localhost:8080/api/rag/tokens \
+curl -X POST http://127.0.0.1:18080/api/rag/tokens -H "s-token: $TOKEN" \
   -H 'Content-Type: application/json' \
   -d '{"text":"你好"}'
 ```
@@ -72,13 +72,13 @@ mvn -pl bootstrap -am test
 
 已有缓存时可添加 `-o`；`-am` 一起构建并测试上游模块，避免使用本机旧 SNAPSHOT。
 
-11 个模型集成测试位于 bootstrap，使用正式 `BootstrapApplication` 和 rag 的正式 Controller。模型端通过绑定 127.0.0.1 随机端口的 `LocalModelServer` 模拟，无需真实模型密钥。
+模型集成测试位于 bootstrap，使用正式 `BootstrapApplication` 和 rag 的正式 Controller。模型端通过绑定 127.0.0.1 随机端口的 `LocalModelServer` 模拟，无需真实模型密钥。
 
 覆盖：消费者自动装配、同步聊天、HTTP 500 后切换、单条/批量向量化、百炼重排及 docId 保留、SSE 回调、Token 估算、参数校验、业务异常、全部候选失败。
 
 用于业务异常测试的 `/api/rag/business-error` 仅由测试配置导入，不包含在正式 JAR 中。应用集成测试、模拟模型服务及测试配置位于 `bootstrap/src/test`；上传业务单测及上传 demo 位于 `rag/src/test`。
 
-全项目验证使用 `mvn clean verify`。实际供应商连通性及鉴权仍需在配置真实服务后联调。
+全项目验证使用 `mvn clean verify`。会话与登录回归需要独立 PostgreSQL 测试库，见[测试命令](../docs/memory/short-term.md#回归验证)。实际供应商连通性及鉴权仍需在配置真实服务后联调。
 
 ## 知识库管理
 
@@ -144,7 +144,7 @@ java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=p
 先创建并取得知识库 ID，再上传文件（替换 ID 和本地文件路径）：
 
 ```bash
-curl -X POST http://localhost:8080/knowledge-base/你的知识库ID/docs/upload \
+curl -X POST http://127.0.0.1:18080/knowledge-base/你的知识库ID/docs/upload -H "s-token: $TOKEN" \
   -F 'file=@/absolute/path/example.txt' \
   -F 'name=示例文档' \
   -F 'chunkSize=800' \
