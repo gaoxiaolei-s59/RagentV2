@@ -6,7 +6,7 @@ import org.puregxl.ragent.system.user.controller.AuthController;
 import org.puregxl.ragent.system.user.controller.UserController;
 import org.puregxl.ragent.system.user.config.UserContextInterceptor;
 import org.puregxl.ragent.system.user.config.UserWebMvcConfiguration;
-import org.puregxl.ragent.system.user.context.UserContext;
+import org.puregxl.ragent.framework.context.UserContext;
 import org.puregxl.ragent.system.user.entity.UserDO;
 import org.puregxl.ragent.system.user.mapper.UserMapper;
 import org.puregxl.ragent.system.user.service.impl.AuthServiceImpl;

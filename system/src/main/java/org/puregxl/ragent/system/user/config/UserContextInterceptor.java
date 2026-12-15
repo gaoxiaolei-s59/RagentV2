@@ -8,8 +8,8 @@ import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.jspecify.annotations.Nullable;
-import org.puregxl.ragent.system.user.context.UserContext;
-import org.puregxl.ragent.system.user.context.UserInfoDTO;
+import org.puregxl.ragent.framework.context.UserContext;
+import org.puregxl.ragent.framework.context.UserInfoDTO;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.AsyncHandlerInterceptor;
 
@@ -24,7 +24,7 @@ public class UserContextInterceptor implements AsyncHandlerInterceptor {
             // SSE 超时或异常关闭后，容器可能用异步/错误分发重新进入 MVC；此时 Sa-Token 请求上下文可能已释放。
             return true;
         }
-        // Sa-Token 会按配置从请求头、Cookie 等位置读取 token；未登录时抛出 NotLoginException，由全局异常处理返回统一结果。
+        // 从请求头读取 s-token，凭证无效时由全局异常处理器返回 HTTP 401。
         StpUtil.checkLogin();
 
         SaSession session = StpUtil.getSession();

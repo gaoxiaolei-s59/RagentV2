@@ -1,8 +1,8 @@
 package org.puregxl.ragent.system.user.service.impl;
 
 import org.puregxl.ragent.framework.exception.ClientException;
-import org.puregxl.ragent.system.user.context.UserContext;
-import org.puregxl.ragent.system.user.context.UserInfoDTO;
+import org.puregxl.ragent.framework.context.UserContext;
+import org.puregxl.ragent.framework.context.UserInfoDTO;
 import org.puregxl.ragent.system.user.dto.response.UserResponse;
 import org.puregxl.ragent.system.user.service.UserService;
 import org.springframework.context.annotation.Profile;
