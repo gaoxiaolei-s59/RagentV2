@@ -1,112 +1,197 @@
 package org.puregxl.ragent.rag.conversation;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.baomidou.mybatisplus.extension.plugins.pagination.PageDTO;
+import org.puregxl.ragent.rag.conversation.dto.request.ConversationPageRequest;
+import org.puregxl.ragent.rag.conversation.dto.response.ChatTurnResponse;
+import org.puregxl.ragent.rag.conversation.dto.response.ConversationPageResponse;
+import org.puregxl.ragent.rag.conversation.dto.response.ConversationResponse;
+import org.puregxl.ragent.rag.conversation.entity.ChatTurn;
+import org.puregxl.ragent.rag.conversation.entity.Conversation;
+import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
+import org.puregxl.ragent.rag.conversation.mapper.ChatTurnMapper;
+import org.puregxl.ragent.rag.conversation.mapper.ConversationMapper;
+import org.puregxl.ragent.rag.conversation.model.ConversationKey;
 import org.springframework.context.annotation.Profile;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
-import javax.sql.DataSource;
+import java.time.Instant;
 import java.util.List;
 
-/** 会话表分配轮次序号。事务只覆盖建会话和写入本轮，不跨越模型调用。 */
+/**
+ * 会话和轮次共用短事务，模型调用始终在事务外执行。
+ */
 @Repository
 @Profile("pgsql")
 public class PostgresConversationStore implements ConversationStore {
 
-    private static final RowMapper<Turn> TURN = (rs, row) -> new Turn(
-            rs.getLong("seq"), rs.getString("task_id"), rs.getString("trace_id"),
-            rs.getString("question"), rs.getString("answer"), Status.valueOf(rs.getString("status")),
-            rs.getTimestamp("created_at").toInstant());
+    private final ConversationMapper conversations;
+    private final ChatTurnMapper turns;
+    private final TransactionTemplate insertTransaction;
 
-    private final JdbcTemplate jdbc;
-
-    public PostgresConversationStore(DataSource source) {
-        this.jdbc = new JdbcTemplate(source);
+    public PostgresConversationStore(ConversationMapper conversations, ChatTurnMapper turns,
+                                     PlatformTransactionManager transactionManager) {
+        this.conversations = conversations;
+        this.turns = turns;
+        // 并发首问遇到唯一键冲突时，只回滚插入操作，保留外层分配轮次的事务。
+        this.insertTransaction = new TransactionTemplate(transactionManager);
+        this.insertTransaction.setPropagationBehavior(TransactionDefinition.PROPAGATION_NESTED);
     }
 
     @Override
-    public void create(Key key, String title) {
-        jdbc.update("INSERT INTO rag_conversation(id, owner_id, title) VALUES (?, ?, ?)",
-                key.conversationId(), key.ownerId(), title);
+    public void create(ConversationKey key, String title) {
+        if (!tryCreate(key, title, 0)) {
+            throw ConversationStore.unavailable();
+        }
+    }
+
+    private boolean tryCreate(ConversationKey key, String title, long lastSeq) {
+        Conversation conversation = new Conversation();
+        conversation.setId(key.getConversationId());
+        conversation.setOwnerId(key.getOwnerId());
+        conversation.setTitle(title);
+        conversation.setLastSeq(lastSeq);
+        try {
+            insertTransaction.executeWithoutResult(tx -> conversations.insert(conversation));
+            return true;
+        } catch (DuplicateKeyException conflict) {
+            return false;
+        }
     }
 
     @Override
-    public Page<Session> list(String ownerId, Paging paging) {
-        Long total = jdbc.queryForObject("SELECT count(*) FROM rag_conversation WHERE owner_id=?", Long.class, ownerId);
-        List<Session> records = jdbc.query("""
-                SELECT id, title, updated_at FROM rag_conversation WHERE owner_id=?
-                ORDER BY updated_at DESC, id LIMIT ? OFFSET ?
-                """, (rs, row) -> new Session(rs.getString("id"), rs.getString("title"),
-                rs.getTimestamp("updated_at").toInstant()), ownerId, paging.pageSize(), paging.offset());
-        return new Page<>(paging.pageNum(), paging.pageSize(), total, records);
+    public ConversationPageResponse<ConversationResponse> list(String ownerId, ConversationPageRequest paging) {
+        var query = Wrappers.<Conversation>lambdaQuery()
+                .eq(Conversation::getOwnerId, ownerId)
+                .orderByDesc(Conversation::getUpdatedAt)
+                .orderByAsc(Conversation::getId);
+        var page = conversations.selectPage(new PageDTO<>(paging.getPageNum(), paging.getPageSize()), query);
+        var records = page.getRecords().stream()
+                .map(row -> new ConversationResponse(row.getId(), row.getTitle(), row.getUpdatedAt())).toList();
+        return new ConversationPageResponse<>(paging.getPageNum(), paging.getPageSize(), page.getTotal(), records);
     }
 
     @Override
-    public void rename(Key key, String title) {
-        int changed = jdbc.update("""
-                UPDATE rag_conversation SET title=?, updated_at=clock_timestamp() WHERE id=? AND owner_id=?
-                """, title, key.conversationId(), key.ownerId());
-        if (changed == 0) {
+    public void rename(ConversationKey key, String title) {
+        if (conversations.update(touch(key).set(Conversation::getTitle, title)) == 0) {
             throw ConversationStore.unavailable();
         }
     }
 
     @Override
-    public void delete(Key key) {
-        if (jdbc.update("DELETE FROM rag_conversation WHERE id=? AND owner_id=?", key.conversationId(), key.ownerId()) == 0) {
+    public void delete(ConversationKey key) {
+        if (conversations.delete(owned(key)) == 0) {
             throw ConversationStore.unavailable();
         }
     }
 
+    // 归属检查和轮次读取共享快照，防止两次查询之间会话被删除并由其他用户复用 ID。
     @Override
-    public Page<Turn> history(Key key, Paging paging) {
-        List<Long> counts = jdbc.queryForList("""
-                SELECT count(t.seq) FROM rag_conversation c LEFT JOIN rag_chat_turn t ON c.id=t.conversation_id
-                WHERE c.id=? AND c.owner_id=? GROUP BY c.id
-                """, Long.class, key.conversationId(), key.ownerId());
-        if (counts.isEmpty()) {
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public ConversationPageResponse<ChatTurnResponse> history(ConversationKey key, ConversationPageRequest paging) {
+        if (!conversations.exists(owned(key))) {
             throw ConversationStore.unavailable();
         }
-        List<Turn> records = jdbc.query("""
-                SELECT t.* FROM rag_chat_turn t JOIN rag_conversation c ON c.id=t.conversation_id
-                WHERE c.id=? AND c.owner_id=? ORDER BY t.seq DESC LIMIT ? OFFSET ?
-                """, TURN, key.conversationId(), key.ownerId(), paging.pageSize(), paging.offset());
-        return new Page<>(paging.pageNum(), paging.pageSize(), counts.get(0), records);
+        var page = turns.selectPage(new PageDTO<>(paging.getPageNum(), paging.getPageSize()), newestFirst(key));
+        return new ConversationPageResponse<>(paging.getPageNum(), paging.getPageSize(), page.getTotal(),
+                page.getRecords().stream().map(PostgresConversationStore::toTurn).toList());
     }
 
     @Override
     @Transactional
-    public long begin(Key key, String taskId, String traceId, String question) {
-        List<Long> sequences = jdbc.queryForList("""
-                INSERT INTO rag_conversation(id, owner_id, title, last_seq) VALUES (?, ?, ?, 1)
-                ON CONFLICT (id) DO UPDATE SET last_seq=rag_conversation.last_seq+1, updated_at=clock_timestamp()
-                WHERE rag_conversation.owner_id=EXCLUDED.owner_id RETURNING last_seq
-                """, Long.class, key.conversationId(), key.ownerId(), ConversationStore.initialTitle(question));
-        if (sequences.isEmpty()) {
-            throw ConversationStore.unavailable();
-        }
-        long sequence = sequences.get(0);
-        jdbc.update("""
-                INSERT INTO rag_chat_turn(conversation_id, seq, task_id, trace_id, question) VALUES (?, ?, ?, ?, ?)
-                """, key.conversationId(), sequence, taskId, traceId, question);
+    public long begin(ConversationKey key, String taskId, String traceId, String question) {
+        long sequence = nextSequence(key, question);
+        ChatTurn turn = new ChatTurn();
+        turn.setConversationId(key.getConversationId());
+        turn.setSeq(sequence);
+        turn.setTaskId(taskId);
+        turn.setTraceId(traceId);
+        turn.setQuestion(question);
+        turns.insert(turn);
         return sequence;
     }
 
-    @Override
-    public void finish(Key key, String taskId, String answer, Status status) {
-        jdbc.update("""
-                UPDATE rag_chat_turn t SET answer=?, status=? FROM rag_conversation c
-                WHERE t.conversation_id=c.id AND c.id=? AND c.owner_id=? AND t.task_id=? AND t.status='GENERATING'
-                """, answer, status.name(), key.conversationId(), key.ownerId(), taskId);
+    private long nextSequence(ConversationKey key, String question) {
+        // 更新成功后，行锁保留到本轮插入完成，读取的序号不会被并发请求改写。
+        if (!increment(key)) {
+            if (tryCreate(key, ConversationStore.initialTitle(question), 1)) {
+                return 1;
+            }
+            // 另一请求先建了会话，仍须带 ownerId 重试，防止跨用户写入。
+            if (!increment(key)) {
+                throw ConversationStore.unavailable();
+            }
+        }
+        return conversations.selectOne(owned(key).select(Conversation::getLastSeq)).getLastSeq();
+    }
+
+    private boolean increment(ConversationKey key) {
+        return conversations.update(touch(key).setIncrBy(Conversation::getLastSeq, 1)) == 1;
     }
 
     @Override
-    public List<Turn> recent(Key key, long before, int limit) {
-        return jdbc.query("""
-                SELECT t.* FROM rag_chat_turn t JOIN rag_conversation c ON c.id=t.conversation_id
-                WHERE c.id=? AND c.owner_id=? AND t.seq<? AND t.status='COMPLETED' AND t.answer<>''
-                ORDER BY t.seq DESC LIMIT ?
-                """, TURN, key.conversationId(), key.ownerId(), before, limit);
+    @Transactional(isolation = Isolation.REPEATABLE_READ)
+    public void finish(ConversationKey key, String taskId, String answer, ChatTurnStatus status) {
+        if (conversations.exists(owned(key))) {
+            turns.update(Wrappers.<ChatTurn>lambdaUpdate()
+                    .eq(ChatTurn::getConversationId, key.getConversationId())
+                    .eq(ChatTurn::getTaskId, taskId)
+                    .eq(ChatTurn::getStatus, ChatTurnStatus.GENERATING)
+                    .set(ChatTurn::getAnswer, answer)
+                    .set(ChatTurn::getStatus, status));
+        }
+    }
+
+    @Override
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public List<ChatTurnResponse> recent(ConversationKey key, long before, int limit) {
+        if (limit <= 0 || !conversations.exists(owned(key))) {
+            return List.of();
+        }
+        var window = new PageDTO<ChatTurn>(1, limit, false);
+        var query = newestFirst(key)
+                .lt(ChatTurn::getSeq, before)
+                .eq(ChatTurn::getStatus, ChatTurnStatus.COMPLETED)
+                .ne(ChatTurn::getAnswer, "");
+        return turns.selectList(window, query).stream().map(PostgresConversationStore::toTurn).toList();
+    }
+
+    private static LambdaQueryWrapper<Conversation> owned(ConversationKey key) {
+        return Wrappers.<Conversation>lambdaQuery()
+                .eq(Conversation::getId, key.getConversationId())
+                .eq(Conversation::getOwnerId, key.getOwnerId());
+    }
+
+    private static LambdaUpdateWrapper<Conversation> touch(ConversationKey key) {
+        return Wrappers.<Conversation>lambdaUpdate()
+                .eq(Conversation::getId, key.getConversationId())
+                .eq(Conversation::getOwnerId, key.getOwnerId())
+                .set(Conversation::getUpdatedAt, Instant.now());
+    }
+
+    private static LambdaQueryWrapper<ChatTurn> newestFirst(ConversationKey key) {
+        return Wrappers.<ChatTurn>lambdaQuery()
+                .eq(ChatTurn::getConversationId, key.getConversationId())
+                .orderByDesc(ChatTurn::getSeq);
+    }
+
+    private static ChatTurnResponse toTurn(ChatTurn row) {
+        return ChatTurnResponse.builder()
+                .sequence(row.getSeq())
+                .taskId(row.getTaskId())
+                .traceId(row.getTraceId())
+                .question(row.getQuestion())
+                .answer(row.getAnswer())
+                .status(row.getStatus())
+                .createdAt(row.getCreatedAt())
+                .build();
     }
 }

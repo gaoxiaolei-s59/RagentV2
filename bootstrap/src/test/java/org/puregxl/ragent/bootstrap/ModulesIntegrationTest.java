@@ -16,7 +16,14 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.annotation.DirtiesContext;
-import java.net.CookieManager;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.puregxl.ragent.rag.conversation.ConversationStore;
+import org.puregxl.ragent.rag.conversation.PostgresConversationStore;
+import org.puregxl.ragent.rag.conversation.mapper.ConversationMapper;
+import org.puregxl.ragent.system.user.entity.UserDO;
+import org.puregxl.ragent.system.user.mapper.UserMapper;
+
+import java.util.UUID;
 import java.net.URI;
 import java.net.http.*;
 import java.time.Duration;
@@ -40,10 +47,19 @@ class ModulesIntegrationTest {
     @Autowired LLMService llm;
     @Autowired EmbeddingService embedding;
     @Autowired ChatTaskManager tasks;
+    @Autowired UserMapper users;
+    @Autowired ConversationStore store;
+    @Autowired ConversationMapper conversations;
+    private String token;
 
     /** 所有供应商地址指向测试服务器；测试专用占位 Key 不对应任何真实账号。 */
     @DynamicPropertySource
     static void configure(DynamicPropertyRegistry properties) {
+        // HTTP 测试跨线程提交事务。写入测试账号和聊天数据时只使用显式提供的独立库。
+        String testUrl = System.getenv("RAG_TEST_PGSQL_URL");
+        if (testUrl != null && !testUrl.isBlank()) {
+            properties.add("spring.datasource.url", () -> testUrl);
+        }
         for (String provider : List.of("ollama", "bailian")) {
             properties.add("ai.providers." + provider + ".url", MODEL::baseUrl);
             properties.add("ai.providers." + provider + ".api-key", () -> "local-test-key");
@@ -68,6 +84,16 @@ class ModulesIntegrationTest {
     }
 
     @BeforeEach void clearRequests() { MODEL.clear(); }
+
+    // 基础模型协议测试不读写业务数据，只需要一个通过拦截器的 Sa-Token 会话。
+    private String authToken() {
+        if (token == null) token = StpUtil.createLoginSession("protocol-" + UUID.randomUUID());
+        return token;
+    }
+
+    @AfterEach void clearLogin() {
+        if (token != null) StpUtil.logoutByTokenValue(token);
+    }
     @AfterAll static void stopModelServer() { MODEL.close(); }
 
     @Test void discoversBothModulesWithoutScanningTheirPackages() {
@@ -75,7 +101,8 @@ class ModulesIntegrationTest {
         assertThat(context.getBeansOfType(EmbeddingService.class)).hasSize(1);
         assertThat(context.getBeansOfType(RerankService.class)).hasSize(1);
         assertThat(context.getBeansOfType(GlobalExceptionHandler.class)).hasSize(1);
-        assertThat(context.containsBean("sqlSessionFactory")).isFalse();
+        assertThat(context.containsBean("sqlSessionFactory")).isTrue();
+        assertThat(store).isInstanceOf(PostgresConversationStore.class);
     }
 
     @Test void chatUsesRealHttpClientAndUnifiedResult() throws Exception {
@@ -127,178 +154,246 @@ class ModulesIntegrationTest {
         assertThat(MODEL.received().get(0).authorization()).isEqualTo("Bearer local-test-key");
     }
 
-    @Test void chatStreamsModelDeltasAndKeepsConversationId() throws Exception {
-        String events = streamChat("question=stream&conversationId=conv-1&deepThinking=true");
-        assertThat(events).containsSubsequence("event:meta", "\"conversationId\":\"conv-1\"",
-            "event:thinking", "分析中", "event:content", "你好", "event:content", "，世界", "event:done")
-            .contains("\"traceId\"").doesNotContain("event:error");
-        assertThat(MODEL.received()).hasSize(1);
-        JsonObject body = MODEL.received().get(0).body();
-        assertThat(body.get("enable_thinking").getAsBoolean()).isTrue();
-        assertThat(body.getAsJsonArray("messages").get(0).getAsJsonObject().get("content").getAsString())
-            .isEqualTo("stream");
-    }
-
-    @Test void chatWorksWithoutOptionalParametersAndFallsBack() throws Exception {
-        String events = streamChat("question=fallback");
-        assertThat(events).containsSubsequence("event:meta", "\"conversationId\"", "event:content", "你好", "event:done")
-            .doesNotContain("event:thinking", "event:error");
-        assertThat(MODEL.received()).hasSize(2);
-        assertThat(MODEL.received().get(1).body().has("enable_thinking")).isFalse();
-    }
-
-    @Test void exhaustedStreamEndsWithOneError() throws Exception {
-        assertThat(streamChat("question=all-fail")).containsOnlyOnce("event:error")
-            .doesNotContain("event:done", "模拟上游失败");
-    }
-
-    @Test void remembersOnlyCompletedTurnsWithinConversation() throws Exception {
-        var client = HttpClient.newBuilder().cookieHandler(new CookieManager()).build();
-        String first = chatWith(client, "question=first&deepThinking=true");
-        String meta = first.lines().filter(line -> line.startsWith("data:")).findFirst().orElseThrow();
-        String id = JsonParser.parseString(meta.substring(5)).getAsJsonObject().get("conversationId").getAsString();
-        assertThat(chatWith(client, "question=all-fail&conversationId=" + id)).contains("event:error");
-        assertThat(chatWith(client, "question=followup&conversationId=" + id)).contains("event:done");
-        var requests = MODEL.received();
-        JsonArray messages = requests.get(requests.size() - 1).body().getAsJsonArray("messages");
-        assertThat(messages).isEqualTo(JsonParser.parseString("""
-            [{"role":"user","content":"first"},{"role":"assistant","content":"你好，世界"},{"role":"user","content":"followup"}]"""));
-        var history = conversationRequest(client, "GET", "/" + id + "/messages", null).getAsJsonObject("data");
-        assertThat(history.get("total").getAsInt()).isEqualTo(3);
-        assertThat(history.getAsJsonArray("records").get(1).getAsJsonObject().get("status").getAsString())
-            .isEqualTo("FAILED");
-        assertThat(history.toString()).doesNotContain("分析中");
-        assertThat(chatWith(client, "question=new")).contains("event:done");
-        assertThat(MODEL.received().get(requests.size()).body().getAsJsonArray("messages").size()).isOne();
-    }
-
-    @Test void managesConversationsAndChecksOwner() throws Exception {
-        var client = HttpClient.newBuilder().cookieHandler(new CookieManager()).build();
-        String id = conversationRequest(client, "POST", "", "{\"title\":\"第一轮\"}").get("data").getAsString();
-        assertThat(conversationRequest(client, "PUT", "/" + id, "{\"title\":\"已改名\"}").get("code").getAsString())
-            .isEqualTo("0");
-        var page = conversationRequest(client, "GET", "?pageNum=1&pageSize=1", null).getAsJsonObject("data");
-        assertThat(page.get("total").getAsInt()).isOne();
-        assertThat(page.toString()).contains("已改名", id);
-        assertThat(conversationRequest(HTTP, "GET", "/" + id + "/messages", null).get("code").getAsString())
-            .isNotEqualTo("0");
-        assertThat(conversationRequest(HTTP, "DELETE", "/" + id, null).get("code").getAsString()).isNotEqualTo("0");
-        assertThat(chatWith(HTTP, "question=forbidden&conversationId=" + id)).contains("event:error");
+    @Test void missingLoginRejectsChatBeforeOpeningTheStream() throws Exception {
+        var request = HttpRequest.newBuilder(uri("/rag/v3/chat?question=test"))
+                .header("Accept", "text/event-stream").GET().build();
+        var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+        assertThat(response.statusCode()).isEqualTo(401);
+        assertThat(response.headers().firstValue("Content-Type").orElseThrow()).startsWith("application/json");
+        assertThat(response.body()).contains("未登录或登录已过期").doesNotContain("event:meta");
         assertThat(MODEL.received()).isEmpty();
-        assertThat(conversationRequest(client, "DELETE", "/" + id, null).get("code").getAsString()).isEqualTo("0");
-        assertThat(conversationRequest(client, "GET", "", null).getAsJsonObject("data").get("total").getAsInt()).isZero();
     }
 
-    @Test void emptySessionHasDefaultTitleAndValidatesPaging() throws Exception {
-        var client = HttpClient.newBuilder().cookieHandler(new CookieManager()).build();
-        JsonObject created = conversationRequest(client, "POST", "", null);
-        assertThat(created.get("success").getAsBoolean()).isTrue();
-        assertThat(conversationRequest(client, "GET", "", null).get("data").toString()).contains("新会话");
-        assertThat(conversationRequest(client, "GET", "?pageSize=101", null).get("code").getAsString())
-            .isEqualTo("A000001");
-        assertThat(conversationRequest(client, "POST", "", "{\"title\":\" \"}").get("code").getAsString())
-            .isEqualTo("A000001");
-    }
+    /** 用两个真实数据库账号验证登录、会话隔离、短期记忆和停止任务。 */
+    @Nested
+    @EnabledIfEnvironmentVariable(named = "RAG_TEST_PGSQL_URL", matches = "jdbc:postgresql:.*")
+    class LoggedInChat {
+        private String other;
+        private UserDO account;
 
-    private JsonObject conversationRequest(HttpClient client, String method, String path, String json) throws Exception {
-        var body = json == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(json);
-        var request = HttpRequest.newBuilder(uri("/rag/v3/conversations" + path)).timeout(Duration.ofSeconds(5))
-            .header("Content-Type", "application/json").method(method, body).build();
-        var response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        assertThat(response.statusCode()).isEqualTo(200);
-        return JsonParser.parseString(response.body()).getAsJsonObject();
-    }
-
-    @Test @Timeout(15)
-    void stopWhileWaitingForFirstPacket() throws Exception {
-        verifyStop("wait-first", null, null);
-    }
-
-    @Test @Timeout(15)
-    void stopAfterFirstContent() throws Exception {
-        String owner = StpUtil.createLoginSession("chat-owner");
-        String other = StpUtil.createLoginSession("other-user");
-        try {
-            verifyStop("wait-next", owner, other);
-        } finally {
-            StpUtil.logoutByTokenValue(owner);
-            StpUtil.logoutByTokenValue(other);
+        @BeforeEach void loginAccounts() throws Exception {
+            account = newAccount();
+            token = login(account);
+            other = login(newAccount());
         }
-    }
 
-    private void verifyStop(String question, String ownerToken, String otherToken) throws Exception {
-        var owner = ownerToken == null ? HttpClient.newBuilder().cookieHandler(new CookieManager()).build() : HTTP;
-        var chat = HttpRequest.newBuilder(uri("/rag/v3/chat?question=" + question))
-            .timeout(Duration.ofSeconds(5)).GET();
-        if (ownerToken != null) {
-            chat.header("s-token", ownerToken);
+        @AfterEach void clearOtherLogin() {
+            if (other != null) StpUtil.logoutByTokenValue(other);
         }
-        var response = owner.send(chat.build(), HttpResponse.BodyHandlers.ofLines());
-        try (var lines = response.body()) {
-            var events = lines.iterator();
-            assertThat(events.next()).isEqualTo("event:meta");
-            JsonObject meta = JsonParser.parseString(events.next().substring("data:".length())).getAsJsonObject();
-            assertThat(meta.has("taskId")).isTrue();
-            String id = meta.get("taskId").getAsString();
-            assertThat(id).isNotBlank().isNotEqualTo(meta.get("traceId").getAsString());
-            assertThat(events.next()).isEmpty();
-            MODEL.started().get(3, TimeUnit.SECONDS);
-            if (question.equals("wait-next")) {
-                assertThat(events.next()).isEqualTo("event:content");
-                assertThat(events.next()).contains("第一段");
-                assertThat(events.next()).isEmpty();
-            }
-            var stop = HttpRequest.newBuilder(uri("/rag/v3/chat/stop?taskId=" + id))
-                .timeout(Duration.ofSeconds(3)).POST(HttpRequest.BodyPublishers.noBody());
-            if (otherToken != null) {
-                stop.header("s-token", otherToken);
-            }
-            assertThat(stopCode(HTTP, stop.build())).isEqualTo("A000001");
-            assertThat(tasks.get(id)).isNotNull();
-            if (ownerToken != null) {
-                stop.setHeader("s-token", ownerToken);
-            }
-            var authorizedStop = stop.build();
-            assertThat(stopCode(owner, authorizedStop)).isEqualTo("0");
-            assertThat(events.next()).isEqualTo("event:cancelled");
-            assertThat(events.next()).contains(id, "elapsedMs");
-            assertThat(events.next()).isEmpty();
-            assertThat(events.hasNext()).isFalse();
-            assertThat(tasks.get(id)).isNull();
-            assertThat(stopCode(owner, authorizedStop)).isEqualTo("0");
-            MODEL.disconnected().get(3, TimeUnit.SECONDS);
+
+        private UserDO newAccount() {
+            UserDO user = UserDO.builder().username("chat-" + UUID.randomUUID())
+                    .password(UUID.randomUUID().toString()).role("user").build();
+            users.insert(user);
+            return user;
+        }
+
+        private String login(UserDO user) throws Exception {
+            var body = new JsonObject();
+            body.addProperty("userName", user.getUsername());
+            body.addProperty("password", user.getPassword());
+            var request = HttpRequest.newBuilder(uri("/auth/login"))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(body.toString())).build();
+            var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+            var result = JsonParser.parseString(response.body()).getAsJsonObject();
+            assertThat(result.get("code").getAsString()).isEqualTo("0");
+            return result.getAsJsonObject("data").get("token").getAsString();
+        }
+
+        @Test void reloginRestoresOnlyTheOwnersHistory() throws Exception {
+            String id = conversationRequest(token, "POST", "", null).get("data").getAsString();
+            assertThat(streamChat("question=remember&conversationId=" + id)).contains("event:done");
+            // 会话与异步问答都使用登录时的原始用户 ID，重新登录无需转换归属标识。
+            assertThat(conversations.selectById(id).getOwnerId()).isEqualTo(account.getId());
+            var logout = HttpRequest.newBuilder(uri("/auth/logout")).header("s-token", token)
+                    .POST(HttpRequest.BodyPublishers.noBody()).build();
+            assertThat(responseCode(logout)).isEqualTo("0");
+            var profile = HttpRequest.newBuilder(uri("/api/user")).header("s-token", token).GET();
+            assertThat(HTTP.send(profile.build(), HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(401);
+            token = login(account);
+            var info = HTTP.send(profile.setHeader("s-token", token).build(), HttpResponse.BodyHandlers.ofString());
+            assertThat(info.body()).contains(account.getUsername());
+            assertThat(conversationRequest(token, "GET", "/" + id + "/messages", null).toString()).contains("remember");
+            assertThat(conversationRequest(other, "GET", "", null).getAsJsonObject("data").get("total").getAsInt()).isZero();
+        }
+
+        @Test void chatStreamsModelDeltasAndKeepsConversationId() throws Exception {
+            String id = UUID.randomUUID().toString();
+            String events = streamChat("question=stream&conversationId=" + id + "&deepThinking=true");
+            assertThat(events).containsSubsequence("event:meta", "\"conversationId\":\"" + id + "\"",
+                "event:thinking", "分析中", "event:content", "你好", "event:content", "，世界", "event:done")
+                .contains("\"traceId\"").doesNotContain("event:error");
             assertThat(MODEL.received()).hasSize(1);
-            String conversationId = meta.get("conversationId").getAsString();
-            var history = HttpRequest.newBuilder(uri("/rag/v3/conversations/" + conversationId + "/messages"))
-                .timeout(Duration.ofSeconds(3));
-            if (ownerToken != null) {
-                history.header("s-token", ownerToken);
-            }
-            String saved = owner.send(history.GET().build(), HttpResponse.BodyHandlers.ofString()).body();
-            assertThat(saved).contains("\"status\":\"CANCELLED\"", id);
-            if (question.equals("wait-next")) {
-                assertThat(saved).contains("第一段");
+            JsonObject body = MODEL.received().get(0).body();
+            assertThat(body.get("enable_thinking").getAsBoolean()).isTrue();
+            assertThat(body.getAsJsonArray("messages").get(0).getAsJsonObject().get("content").getAsString())
+                .isEqualTo("stream");
+        }
+
+        @Test void chatWorksWithoutOptionalParametersAndFallsBack() throws Exception {
+            String events = streamChat("question=fallback");
+            assertThat(events).containsSubsequence("event:meta", "\"conversationId\"", "event:content", "你好", "event:done")
+                .doesNotContain("event:thinking", "event:error");
+            assertThat(MODEL.received()).hasSize(2);
+            assertThat(MODEL.received().get(1).body().has("enable_thinking")).isFalse();
+        }
+
+        @Test void exhaustedStreamEndsWithOneError() throws Exception {
+            assertThat(streamChat("question=all-fail")).containsOnlyOnce("event:error")
+                .doesNotContain("event:done", "模拟上游失败");
+        }
+
+        @Test void remembersOnlyCompletedTurnsWithinConversation() throws Exception {
+            String first = streamChat("question=first&deepThinking=true");
+            String meta = first.lines().filter(line -> line.startsWith("data:")).findFirst().orElseThrow();
+            String id = JsonParser.parseString(meta.substring(5)).getAsJsonObject().get("conversationId").getAsString();
+            assertThat(streamChat("question=all-fail&conversationId=" + id)).contains("event:error");
+            assertThat(streamChat("question=followup&conversationId=" + id)).contains("event:done");
+            var requests = MODEL.received();
+            JsonArray messages = requests.get(requests.size() - 1).body().getAsJsonArray("messages");
+            assertThat(messages).isEqualTo(JsonParser.parseString("""
+                [{"role":"user","content":"first"},{"role":"assistant","content":"你好，世界"},{"role":"user","content":"followup"}]"""));
+            var history = conversationRequest(token, "GET", "/" + id + "/messages", null).getAsJsonObject("data");
+            assertThat(history.get("total").getAsInt()).isEqualTo(3);
+            assertThat(history.getAsJsonArray("records").get(1).getAsJsonObject().get("status").getAsString())
+                .isEqualTo("FAILED");
+            assertThat(history.toString()).doesNotContain("分析中");
+            assertThat(streamChat("question=new")).contains("event:done");
+            assertThat(MODEL.received().get(requests.size()).body().getAsJsonArray("messages").size()).isOne();
+        }
+
+        @Test void managesConversationsAndChecksOwner() throws Exception {
+            String id = conversationRequest(token, "POST", "", "{\"title\":\"第一轮\"}").get("data").getAsString();
+            assertThat(conversationRequest(token, "PUT", "/" + id, "{\"title\":\"已改名\"}").get("code").getAsString())
+                .isEqualTo("0");
+            var page = conversationRequest(token, "GET", "?pageNum=1&pageSize=1", null).getAsJsonObject("data");
+            assertThat(page.get("total").getAsInt()).isOne();
+            assertThat(page.toString()).contains("已改名", id);
+            assertThat(conversationRequest(other, "GET", "/" + id + "/messages", null).get("code").getAsString())
+                .isNotEqualTo("0");
+            assertThat(conversationRequest(other, "DELETE", "/" + id, null).get("code").getAsString()).isNotEqualTo("0");
+            assertThat(chatWith(other, "question=forbidden&conversationId=" + id)).contains("event:error");
+            assertThat(MODEL.received()).isEmpty();
+            assertThat(conversationRequest(token, "DELETE", "/" + id, null).get("code").getAsString()).isEqualTo("0");
+            assertThat(conversationRequest(token, "GET", "", null).getAsJsonObject("data").get("total").getAsInt()).isZero();
+        }
+
+        @Test void conversationAndHistoryExposeOnlyPublicPageFields() throws Exception {
+            String id = conversationRequest(token, "POST", "", "{\"title\":\"  标题  \"}").get("data").getAsString();
+            var page = conversationRequest(token, "GET", "", null).getAsJsonObject("data");
+            assertThat(page.keySet()).containsExactlyInAnyOrder("pageNum", "pageSize", "total", "records");
+            assertThat(page.get("pageNum").getAsInt()).isOne();
+            assertThat(page.get("pageSize").getAsInt()).isEqualTo(10);
+            var session = page.getAsJsonArray("records").get(0).getAsJsonObject();
+            assertThat(session.keySet()).containsExactlyInAnyOrder("conversationId", "title", "updatedAt");
+            assertThat(session.get("title").getAsString()).isEqualTo("标题");
+
+            assertThat(streamChat("question=first&conversationId=" + id)).contains("event:done");
+            String messages = "/" + id + "/messages";
+            var history = conversationRequest(token, "GET", messages + "?pageSize=1", null).getAsJsonObject("data");
+            assertThat(history.get("pageSize").getAsInt()).isOne();
+            var turn = history.getAsJsonArray("records").get(0).getAsJsonObject();
+            assertThat(turn.keySet()).containsExactlyInAnyOrder("sequence", "taskId", "traceId", "question",
+                    "answer", "status", "createdAt");
+            assertThat(conversationRequest(token, "GET", messages + "?pageNum=0", null).get("code").getAsString())
+                    .isEqualTo("A000001");
+        }
+
+        @Test void emptySessionHasDefaultTitleAndValidatesPaging() throws Exception {
+            JsonObject created = conversationRequest(token, "POST", "", null);
+            assertThat(created.get("success").getAsBoolean()).isTrue();
+            assertThat(conversationRequest(token, "GET", "", null).get("data").toString()).contains("新会话");
+            assertThat(conversationRequest(token, "GET", "?pageSize=101", null).get("code").getAsString())
+                .isEqualTo("A000001");
+            assertThat(conversationRequest(token, "POST", "", "{\"title\":\" \"}").get("code").getAsString())
+                .isEqualTo("A000001");
+        }
+
+        private JsonObject conversationRequest(String sessionToken, String method, String path, String json) throws Exception {
+            var body = json == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(json);
+            var request = HttpRequest.newBuilder(uri("/rag/v3/conversations" + path)).timeout(Duration.ofSeconds(5))
+                .header("s-token", sessionToken).header("Content-Type", "application/json").method(method, body).build();
+            var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+            assertThat(response.statusCode()).isEqualTo(200);
+            return JsonParser.parseString(response.body()).getAsJsonObject();
+        }
+
+        @Test @Timeout(15)
+        void stopWhileWaitingForFirstPacket() throws Exception {
+            verifyStop("wait-first");
+        }
+
+        @Test @Timeout(15)
+        void stopAfterFirstContent() throws Exception {
+            verifyStop("wait-next");
+        }
+
+        private void verifyStop(String question) throws Exception {
+            var chat = HttpRequest.newBuilder(uri("/rag/v3/chat?question=" + question))
+                .timeout(Duration.ofSeconds(5)).GET();
+            chat.header("s-token", token);
+            var response = HTTP.send(chat.build(), HttpResponse.BodyHandlers.ofLines());
+            try (var lines = response.body()) {
+                var events = lines.iterator();
+                assertThat(events.next()).isEqualTo("event:meta");
+                JsonObject meta = JsonParser.parseString(events.next().substring("data:".length())).getAsJsonObject();
+                assertThat(meta.has("taskId")).isTrue();
+                String id = meta.get("taskId").getAsString();
+                assertThat(id).isNotBlank().isNotEqualTo(meta.get("traceId").getAsString());
+                assertThat(events.next()).isEmpty();
+                MODEL.started().get(3, TimeUnit.SECONDS);
+                if (question.equals("wait-next")) {
+                    assertThat(events.next()).isEqualTo("event:content");
+                    assertThat(events.next()).contains("第一段");
+                    assertThat(events.next()).isEmpty();
+                }
+                var stop = HttpRequest.newBuilder(uri("/rag/v3/chat/stop?taskId=" + id))
+                    .timeout(Duration.ofSeconds(3)).POST(HttpRequest.BodyPublishers.noBody());
+                stop.header("s-token", other);
+                assertThat(responseCode(stop.build())).isEqualTo("A000001");
+                assertThat(tasks.get(id)).isNotNull();
+                stop.setHeader("s-token", token);
+                var authorizedStop = stop.build();
+                assertThat(responseCode(authorizedStop)).isEqualTo("0");
+                assertThat(events.next()).isEqualTo("event:cancelled");
+                assertThat(events.next()).contains(id, "elapsedMs");
+                assertThat(events.next()).isEmpty();
+                assertThat(events.hasNext()).isFalse();
+                assertThat(tasks.get(id)).isNull();
+                assertThat(responseCode(authorizedStop)).isEqualTo("0");
+                MODEL.disconnected().get(3, TimeUnit.SECONDS);
+                assertThat(MODEL.received()).hasSize(1);
+                String conversationId = meta.get("conversationId").getAsString();
+                var history = HttpRequest.newBuilder(uri("/rag/v3/conversations/" + conversationId + "/messages"))
+                    .timeout(Duration.ofSeconds(3));
+                history.header("s-token", token);
+                String saved = HTTP.send(history.GET().build(), HttpResponse.BodyHandlers.ofString()).body();
+                assertThat(saved).contains("\"status\":\"CANCELLED\"", id);
+                if (question.equals("wait-next")) {
+                    assertThat(saved).contains("第一段");
+                }
             }
         }
-    }
 
-    private String stopCode(HttpClient client, HttpRequest request) throws Exception {
-        var response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        assertThat(response.statusCode()).isEqualTo(200);
-        return JsonParser.parseString(response.body()).getAsJsonObject().get("code").getAsString();
-    }
+        private String responseCode(HttpRequest request) throws Exception {
+            var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+            assertThat(response.statusCode()).isEqualTo(200);
+            return JsonParser.parseString(response.body()).getAsJsonObject().get("code").getAsString();
+        }
 
-    private String streamChat(String query) throws Exception {
-        return chatWith(HTTP, query);
-    }
+        private String streamChat(String query) throws Exception {
+            return chatWith(token, query);
+        }
 
-    private String chatWith(HttpClient client, String query) throws Exception {
-        var request = HttpRequest.newBuilder(uri("/rag/v3/chat?" + query))
-            .header("Accept", "text/event-stream").timeout(Duration.ofSeconds(10)).GET().build();
-        var response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        assertThat(response.statusCode()).isEqualTo(200);
-        assertThat(response.headers().firstValue("Content-Type").orElseThrow()).startsWith("text/event-stream");
-        return response.body();
+        private String chatWith(String sessionToken, String query) throws Exception {
+            var request = HttpRequest.newBuilder(uri("/rag/v3/chat?" + query))
+                .header("s-token", sessionToken).header("Accept", "text/event-stream").timeout(Duration.ofSeconds(10)).GET().build();
+            var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+            assertThat(response.statusCode()).isEqualTo(200);
+            assertThat(response.headers().firstValue("Content-Type").orElseThrow()).startsWith("text/event-stream");
+            return response.body();
+        }
     }
 
     @Test void streamReadsActualSseAndCompletesCallback() throws Exception {
@@ -332,7 +427,7 @@ class ModulesIntegrationTest {
 
     @Test void businessExceptionUsesFrameworkResponse() throws Exception {
         var response = HTTP.send(HttpRequest.newBuilder(uri("/api/rag/business-error"))
-            .timeout(Duration.ofSeconds(10)).GET().build(), HttpResponse.BodyHandlers.ofString());
+            .header("s-token", authToken()).timeout(Duration.ofSeconds(10)).GET().build(), HttpResponse.BodyHandlers.ofString());
         JsonObject result = JsonParser.parseString(response.body()).getAsJsonObject();
         assertThat(result.get("code").getAsString()).isNotEqualTo("0");
         assertThat(result.get("message").getAsString()).isEqualTo("测试业务异常");
@@ -347,7 +442,7 @@ class ModulesIntegrationTest {
     private URI uri(String path) { return URI.create("http://127.0.0.1:" + port + path); }
 
     private JsonObject post(String path, String json) throws Exception {
-        var request = HttpRequest.newBuilder(uri(path)).timeout(Duration.ofSeconds(10))
+        var request = HttpRequest.newBuilder(uri(path)).header("s-token", authToken()).timeout(Duration.ofSeconds(10))
             .header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(json)).build();
         var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
         assertThat(response.statusCode()).isEqualTo(200);

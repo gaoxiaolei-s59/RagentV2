@@ -1,21 +1,25 @@
-package org.puregxl.ragent.rag.conversation;
+package org.puregxl.ragent.rag.rag.core.memory;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.puregxl.ragent.bootstrap.conversation.ConversationPgsqlTestSupport;
 import org.puregxl.ragent.framework.convention.ChatMessage;
 import org.puregxl.ragent.infra.token.HeuristicTokenCounterService;
-import org.puregxl.ragent.rag.conversation.memory.ShortTermMemoryService;
+import org.puregxl.ragent.rag.conversation.dto.response.ChatTurnResponse;
+import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
+import org.puregxl.ragent.rag.conversation.model.ConversationKey;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class ShortTermMemoryTest {
-    private final ConversationStore store = new InMemoryConversationStore();
-    private final ConversationStore.Key key = new ConversationStore.Key("user:1", "chat");
+@EnabledIfSystemProperty(named = "memory.pgsql.test", matches = "true")
+class ShortTermMemoryTest extends ConversationPgsqlTestSupport {
+    private final ConversationKey key = new ConversationKey("1", "chat");
 
     @Test
     void limitsWholePairsByBothBudgetsAndKeepsChronologicalOrder() {
         for (String value : new String[]{"甲", "乙", "丙", "丁"}) {
             store.begin(key, value, "trace", value);
-            store.finish(key, value, "答", ConversationStore.Status.COMPLETED);
+            store.finish(key, value, "答", ChatTurnStatus.COMPLETED);
         }
         var counter = new HeuristicTokenCounterService();
         var rounds = new ShortTermMemoryService(store, counter, 2, 100);
@@ -30,14 +34,14 @@ class ShortTermMemoryTest {
     void outOfOrderCallbacksAndLateWritesCannotCrossTurnsOrReviveDeletedHistory() {
         store.begin(key, "first", "trace", "第一问");
         store.begin(key, "second", "trace", "第二问");
-        store.finish(key, "second", "第二答", ConversationStore.Status.COMPLETED);
+        store.finish(key, "second", "第二答", ChatTurnStatus.COMPLETED);
         assertThat(store.recent(key, 2, 6)).isEmpty();
-        store.finish(key, "first", "第一答", ConversationStore.Status.COMPLETED);
-        assertThat(store.recent(key, 3, 6)).extracting(ConversationStore.Turn::answer)
+        store.finish(key, "first", "第一答", ChatTurnStatus.COMPLETED);
+        assertThat(store.recent(key, 3, 6)).extracting(ChatTurnResponse::getAnswer)
                 .containsExactly("第二答", "第一答");
         store.delete(key);
         store.begin(key, "third", "trace", "新问");
-        store.finish(key, "first", "迟到", ConversationStore.Status.COMPLETED);
+        store.finish(key, "first", "迟到", ChatTurnStatus.COMPLETED);
         assertThat(store.recent(key, 4, 6)).isEmpty();
     }
 }

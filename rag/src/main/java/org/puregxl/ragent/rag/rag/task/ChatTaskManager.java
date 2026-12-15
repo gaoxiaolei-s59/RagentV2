@@ -8,7 +8,9 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.Future;
 import java.util.function.Consumer;
 
-/** 仅保存当前实例上正在执行的问答任务。 */
+/**
+ * 仅保存当前实例上正在执行的问答任务。
+ */
 @Component
 public class ChatTaskManager {
 

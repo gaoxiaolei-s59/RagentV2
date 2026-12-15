@@ -5,8 +5,8 @@ import org.puregxl.ragent.framework.web.SseEmitterSender;
 import org.puregxl.ragent.infra.chat.StreamCallback;
 import org.puregxl.ragent.infra.chat.StreamCancellationHandle;
 import org.puregxl.ragent.rag.conversation.ConversationStore;
-import org.puregxl.ragent.rag.conversation.ConversationStore.Key;
-import org.puregxl.ragent.rag.conversation.ConversationStore.Status;
+import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
+import org.puregxl.ragent.rag.conversation.model.ConversationKey;
 import org.puregxl.ragent.rag.rag.task.ChatTask;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
@@ -20,7 +20,7 @@ final class RagChatStream implements StreamCallback {
 
     private final SseEmitterSender sender;
     private final ConversationStore store;
-    private final Key key;
+    private final ConversationKey key;
     private final StringBuilder answer = new StringBuilder();
     private long sequence;
     private boolean timedOut;
@@ -29,7 +29,7 @@ final class RagChatStream implements StreamCallback {
     private ChatTask task;
     private long firstContentMs = -1;
 
-    RagChatStream(SseEmitter emitter, ConversationStore store, Key key) {
+    RagChatStream(SseEmitter emitter, ConversationStore store, ConversationKey key) {
         sender = new SseEmitterSender(emitter);
         this.store = store;
         this.key = key;
@@ -38,7 +38,7 @@ final class RagChatStream implements StreamCallback {
     void open(ChatTask task, String question) {
         this.task = task;
         sequence = store.begin(key, task.id(), traceId, question);
-        sender.sendEvent("meta", Map.of("conversationId", key.conversationId(), "traceId", traceId, "taskId", task.id()));
+        sender.sendEvent("meta", Map.of("conversationId", key.getConversationId(), "traceId", traceId, "taskId", task.id()));
     }
 
     long sequence() {
@@ -71,7 +71,7 @@ final class RagChatStream implements StreamCallback {
     @Override
     public synchronized void onComplete() {
         if (task.finish()) {
-            if (!save(Status.COMPLETED)) {
+            if (!save(ChatTurnStatus.COMPLETED)) {
                 sender.sendEvent("error", Map.of("message", "回答已生成，但保存会话失败"));
                 sender.complete();
                 return;
@@ -86,7 +86,7 @@ final class RagChatStream implements StreamCallback {
     @Override
     public synchronized void onError(Throwable error) {
         if (task.finish()) {
-            save(Status.FAILED);
+            save(ChatTurnStatus.FAILED);
             sender.sendEvent("error", Map.of("message", "暂时无法生成回答，请稍后重试"));
             sender.complete();
             log.warn("问答失败 traceId={} elapsedMs={}", traceId, elapsedMs(), error);
@@ -99,14 +99,14 @@ final class RagChatStream implements StreamCallback {
     }
 
     synchronized void onCancelled(String taskId) {
-        save(timedOut ? Status.TIMEOUT : Status.CANCELLED);
+        save(timedOut ? ChatTurnStatus.TIMEOUT : ChatTurnStatus.CANCELLED);
         long elapsed = elapsedMs();
         sender.sendEvent("cancelled", Map.of("taskId", taskId, "elapsedMs", elapsed));
         sender.complete();
         log.info("问答取消 traceId={} taskId={} elapsedMs={}", traceId, taskId, elapsed);
     }
 
-    private boolean save(Status status) {
+    private boolean save(ChatTurnStatus status) {
         if (sequence == 0) {
             return false;
         }

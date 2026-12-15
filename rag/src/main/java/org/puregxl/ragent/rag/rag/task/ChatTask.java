@@ -8,7 +8,9 @@ import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
-/** 一次生成任务。路由等待首包和模型持续输出分属两个线程。 */
+/**
+ * 一次生成任务。路由等待首包和模型持续输出分属两个线程。
+ */
 public final class ChatTask {
 
     private final String id = UUID.randomUUID().toString();
@@ -42,7 +44,9 @@ public final class ChatTask {
         handle.complete(cancellationHandle);
     }
 
-    /** 正常完成、异常、取消共用一个终态，只有抢到终态的调用方可以发送结束事件。 */
+    /**
+     * 正常完成、异常、取消共用一个终态，只有抢到终态的调用方可以发送结束事件。
+     */
     public boolean finish() {
         if (!finished.compareAndSet(false, true)) {
             return false;

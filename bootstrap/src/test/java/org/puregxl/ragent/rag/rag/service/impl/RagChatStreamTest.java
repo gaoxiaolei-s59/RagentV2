@@ -1,8 +1,12 @@
 package org.puregxl.ragent.rag.rag.service.impl;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.puregxl.ragent.rag.conversation.ConversationStore;
-import org.puregxl.ragent.rag.conversation.InMemoryConversationStore;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.puregxl.ragent.bootstrap.conversation.ConversationPgsqlTestSupport;
+import org.puregxl.ragent.rag.conversation.dto.request.ConversationPageRequest;
+import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
+import org.puregxl.ragent.rag.conversation.model.ConversationKey;
 import org.puregxl.ragent.rag.rag.task.ChatTask;
 import org.puregxl.ragent.rag.rag.task.ChatTaskManager;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
@@ -12,17 +16,20 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class RagChatStreamTest {
+@EnabledIfSystemProperty(named = "memory.pgsql.test", matches = "true")
+class RagChatStreamTest extends ConversationPgsqlTestSupport {
 
-    private final ConversationStore store = new InMemoryConversationStore();
-    private final ConversationStore.Key key = new ConversationStore.Key("user:1", "conv-1");
-    private final RagChatStream stream = new RagChatStream(new SseEmitter(), store, key);
+    private final ConversationKey key = new ConversationKey("1", "conv-1");
+    private RagChatStream stream;
     private final FutureTask<Void> routing = new FutureTask<>(() -> null);
     private final AtomicInteger cancellations = new AtomicInteger();
     private final ChatTaskManager tasks = new ChatTaskManager();
-    private final ChatTask task = tasks.register("user:1", routing, stream::onCancelled);
+    private ChatTask task;
 
-    RagChatStreamTest() {
+    @BeforeEach
+    void openStream() {
+        stream = new RagChatStream(new SseEmitter(), store, key);
+        task = tasks.register("1", routing, stream::onCancelled);
         stream.open(task, "问题");
     }
 
@@ -42,8 +49,8 @@ class RagChatStreamTest {
         stream.onTimeout();
         task.cancel();
         assertThat(cancellations.get()).isOne();
-        assertThat(store.history(key, new ConversationStore.Paging(1, 10)).records().get(0).status())
-                .isEqualTo(ConversationStore.Status.TIMEOUT);
+        assertThat(store.history(key, new ConversationPageRequest(1, 10)).getRecords().get(0).getStatus())
+                .isEqualTo(ChatTurnStatus.TIMEOUT);
         assertThat(store.recent(key, 2, 6)).isEmpty();
     }
 
@@ -54,9 +61,9 @@ class RagChatStreamTest {
         task.cancel();
         stream.onContent("迟到内容");
         stream.onComplete();
-        var saved = store.history(key, new ConversationStore.Paging(1, 10)).records().get(0);
-        assertThat(saved.answer()).isEqualTo("已生成");
-        assertThat(saved.status()).isEqualTo(ConversationStore.Status.CANCELLED);
+        var saved = store.history(key, new ConversationPageRequest(1, 10)).getRecords().get(0);
+        assertThat(saved.getAnswer()).isEqualTo("已生成");
+        assertThat(saved.getStatus()).isEqualTo(ChatTurnStatus.CANCELLED);
         assertThat(store.recent(key, 2, 6)).isEmpty();
     }
 
@@ -73,8 +80,8 @@ class RagChatStreamTest {
     void stopTargetsOnlyOneTaskAndSkipsQueuedWork() {
         AtomicInteger starts = new AtomicInteger();
         FutureTask<Void> queued = new FutureTask<>(starts::incrementAndGet, null);
-        ChatTask other = tasks.register("user:1", queued, id -> {});
-        tasks.cancel(other.id(), "user:1");
+        ChatTask other = tasks.register("1", queued, id -> {});
+        tasks.cancel(other.id(), "1");
         queued.run();
         assertThat(starts.get()).isZero();
         assertThat(tasks.get(other.id())).isNull();
@@ -85,7 +92,7 @@ class RagChatStreamTest {
     void errorRemovesTaskBeforeLaterCancellation() {
         stream.onError(new IllegalStateException("model unavailable"));
         assertThat(tasks.get(task.id())).isNull();
-        tasks.cancel(task.id(), "user:1");
+        tasks.cancel(task.id(), "1");
         assertThat(routing.isCancelled()).isFalse();
     }
 }

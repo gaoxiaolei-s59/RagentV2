@@ -6,8 +6,8 @@ import org.puregxl.ragent.framework.convention.ChatRequest;
 import org.puregxl.ragent.infra.chat.LLMService;
 import org.puregxl.ragent.infra.chat.StreamCallback;
 import org.puregxl.ragent.infra.chat.StreamCancellationHandle;
-import org.puregxl.ragent.rag.conversation.ConversationStore.Key;
-import org.puregxl.ragent.rag.conversation.memory.MemoryService;
+import org.puregxl.ragent.rag.conversation.model.ConversationKey;
+import org.puregxl.ragent.rag.rag.core.memory.MemoryService;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -23,8 +23,8 @@ public class RagChatPipeline {
     private final LLMService llmService;
     private final MemoryService memoryService;
 
-    public StreamCancellationHandle execute(Key key, long sequence, String question,
-                                             boolean deepThinking, StreamCallback callback) {
+    public StreamCancellationHandle execute(ConversationKey key, long sequence, String question,
+                                            boolean deepThinking, StreamCallback callback) {
         var messages = new ArrayList<>(memoryService.load(key, sequence));
         if (Thread.currentThread().isInterrupted()) {
             throw new CancellationException("加载记忆期间任务已取消");

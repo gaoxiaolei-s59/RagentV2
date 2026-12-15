@@ -32,7 +32,9 @@ public class RagChatController {
         return sseEmitter;
     }
 
-    /** 停止 meta 事件指定的这一轮生成，重复停止成功返回。 */
+    /**
+     * 停止 meta 事件指定的这一轮生成，重复停止成功返回。
+     */
     @PostMapping("/rag/v3/chat/stop")
     public Result<Void> stop(@RequestParam String taskId) {
         ragChatService.stop(taskId);

@@ -30,6 +30,9 @@ import org.puregxl.ragent.framework.convention.Result;
 import org.puregxl.ragent.framework.errorcode.BaseErrorCode;
 import org.puregxl.ragent.framework.exception.AbstractException;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -91,9 +94,11 @@ public class GlobalExceptionHandler {
      * 拦截未登录异常
      */
     @ExceptionHandler(value = NotLoginException.class)
-    public Result<Void> notLoginException(HttpServletRequest request, NotLoginException ex) {
-        log.warn("[{}] {} [auth] not-login: {}", request.getMethod(), getUrl(request), ex.getMessage());
-        return Results.failure(BaseErrorCode.CLIENT_ERROR.code(), "未登录或登录已过期");
+    public ResponseEntity<Result<Void>> notLoginException(HttpServletRequest request, NotLoginException ex) {
+        log.warn("[{}] {} [auth] not-login: {}", request.getMethod(), request.getRequestURI(), ex.getType());
+        // 鉴权发生在 SSE 建立前，显式指定 JSON，避免按 text/event-stream 序列化错误响应。
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).contentType(MediaType.APPLICATION_JSON)
+                .body(Results.failure(BaseErrorCode.CLIENT_ERROR.code(), "未登录或登录已过期"));
     }
 
     /**

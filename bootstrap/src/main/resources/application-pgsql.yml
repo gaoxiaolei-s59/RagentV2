@@ -1,4 +1,4 @@
-# 本地知识库功能：使用 --spring.profiles.active=pgsql 启用。
+# 默认 profile，共用登录用户、知识库和会话的 PostgreSQL 数据源。
 spring:
   datasource:
     url: ${PGSQL_URL:jdbc:postgresql://127.0.0.1:5432/ragent_v2}

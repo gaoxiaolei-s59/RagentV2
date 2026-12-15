@@ -32,7 +32,7 @@ public class AuthController {
 
     /**
      * 用户退出登录。
-     * 显式注销当前 Sa-Token 会话，确保请求头与 Cookie 两侧登录态都被统一清理。
+     * 注销请求头 s-token 对应的登录凭证，保留该用户的历史问答。
      */
     @PostMapping("/auth/logout")
     public Result<Void> logout() {

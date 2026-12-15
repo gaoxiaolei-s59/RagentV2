@@ -1,8 +1,10 @@
 spring:
+  profiles:
+    default: pgsql
   application:
     name: ragent-bootstrap
 server:
-  port: ${SERVER_PORT:8080}
+  port: ${SERVER_PORT:18080}
 
 rag:
   memory:
@@ -53,7 +55,7 @@ ai:
       - id: passthrough
         provider: noop
 
-# system 登录使用请求头 s-token；当前为内存会话，重启后需重新登录。
+# Sa-Token 登录凭证在后端重启后失效，重新登录即可读取 PostgreSQL 中的会话。
 sa-token:
   token-name: s-token
   timeout: 2592000

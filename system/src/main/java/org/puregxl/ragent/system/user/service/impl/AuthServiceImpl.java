@@ -61,9 +61,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * 执行用户登出。
-     * 这里显式调用 Sa-Token 的登出逻辑，统一清理当前登录会话，
-     * 避免前端仅删除 localStorage 后，浏览器残留 Cookie 仍然让受保护接口继续放行。
+     * 注销请求头中的 s-token，使该凭证在服务端失效。
      */
     @Override
     public void logout() {

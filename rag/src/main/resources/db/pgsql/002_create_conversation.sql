@@ -1,4 +1,4 @@
--- 在目标 schema 中执行。会话内序号由 PostgreSQL UPSERT 原子分配。
+-- 在目标 schema 中执行。会话内序号由持久层在写入轮次的事务中分配。
 CREATE TABLE IF NOT EXISTS rag_conversation (
     id          VARCHAR(128) PRIMARY KEY,
     owner_id    VARCHAR(255) NOT NULL,
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS rag_chat_turn (
 CREATE INDEX IF NOT EXISTS idx_rag_chat_turn_completed ON rag_chat_turn(conversation_id, seq DESC)
     WHERE status='COMPLETED' AND answer<>'';
 
-COMMENT ON TABLE rag_conversation IS '问答会话。owner_id 区分登录用户和匿名会话';
+COMMENT ON TABLE rag_conversation IS '问答会话。owner_id 标识会话所属的登录用户';
 COMMENT ON COLUMN rag_conversation.last_seq IS '已分配的最大轮次序号';
 COMMENT ON TABLE rag_chat_turn IS '每条记录对应一轮用户提问与模型回答';
 COMMENT ON COLUMN rag_chat_turn.answer IS '仅保存回答正文，取消或失败时可能只有部分内容';

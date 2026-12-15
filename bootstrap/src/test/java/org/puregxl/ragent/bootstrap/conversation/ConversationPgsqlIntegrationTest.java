@@ -2,74 +2,82 @@ package org.puregxl.ragent.bootstrap.conversation;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
-import org.puregxl.ragent.framework.config.DataBaseConfiguration;
 import org.puregxl.ragent.framework.exception.ClientException;
-import org.puregxl.ragent.rag.conversation.ConversationStore;
-import org.puregxl.ragent.rag.conversation.ConversationStore.Key;
-import org.puregxl.ragent.rag.conversation.ConversationStore.Paging;
-import org.puregxl.ragent.rag.conversation.ConversationStore.Status;
-import org.puregxl.ragent.rag.conversation.PostgresConversationStore;
-import org.puregxl.ragent.rag.knowledge.config.KnowledgeDataSourceConfiguration;
+import org.puregxl.ragent.rag.conversation.dto.request.ConversationPageRequest;
+import org.puregxl.ragent.rag.conversation.dto.response.ChatTurnResponse;
+import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
+import org.puregxl.ragent.rag.conversation.mapper.ChatTurnMapper;
+import org.puregxl.ragent.rag.conversation.model.ConversationKey;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.ConfigDataApplicationContextInitializer;
-import org.springframework.core.io.ClassPathResource;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
-import org.springframework.transaction.annotation.Transactional;
-
-import javax.sql.DataSource;
-import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@SpringJUnitConfig(classes = {KnowledgeDataSourceConfiguration.class, DataBaseConfiguration.class,
-        PostgresConversationStore.class}, initializers = ConfigDataApplicationContextInitializer.class)
-@ActiveProfiles("pgsql")
-@Transactional
 @EnabledIfSystemProperty(named = "memory.pgsql.test", matches = "true")
-class ConversationPgsqlIntegrationTest {
+class ConversationPgsqlIntegrationTest extends ConversationPgsqlTestSupport {
 
-    @Autowired DataSource source;
-    @Autowired ConversationStore store;
+    @Autowired ChatTurnMapper turns;
+
+    @Test
+    void duplicateCreationCannotTakeOverOrInvalidateTheExistingConversation() {
+        var key = new ConversationKey("1", "shared");
+        var other = new ConversationKey("2", "shared");
+        store.create(key, "原会话");
+        assertThatThrownBy(() -> store.create(other, "另一个会话")).isInstanceOf(ClientException.class);
+        assertThat(store.begin(key, "one", "trace", "第一问")).isOne();
+        assertThat(store.list(key.getOwnerId(), new ConversationPageRequest(1, 1)).getRecords().get(0).getTitle()).isEqualTo("原会话");
+    }
+
+    @Test
+    void anotherOwnerCannotReadWriteOrDeleteTurns() {
+        var key = new ConversationKey("1", "shared");
+        var other = new ConversationKey("2", "shared");
+        store.begin(key, "one", "trace", "第一问");
+        store.finish(other, "one", "越权回答", ChatTurnStatus.COMPLETED);
+        assertThat(store.history(key, new ConversationPageRequest(1, 1)).getRecords().get(0).getStatus()).isEqualTo(ChatTurnStatus.GENERATING);
+        store.finish(key, "one", "第一答", ChatTurnStatus.COMPLETED);
+        assertThat(store.recent(other, 2, 6)).isEmpty();
+        assertThatThrownBy(() -> store.rename(other, "改名")).isInstanceOf(ClientException.class);
+        assertThatThrownBy(() -> store.delete(other)).isInstanceOf(ClientException.class);
+        assertThatThrownBy(() -> store.begin(other, "bad", "trace", "问题")).isInstanceOf(ClientException.class);
+        assertThatThrownBy(() -> store.history(other, new ConversationPageRequest(1, 1))).isInstanceOf(ClientException.class);
+    }
+
+    @Test
+    void recentUsesStrictSequenceBoundaryAndLimitsCompletedTurns() {
+        var key = new ConversationKey("1", "window");
+        for (int i = 1; i <= 4; i++) {
+            assertThat(store.begin(key, "task" + i, "trace" + i, "问题" + i)).isEqualTo(i);
+            store.finish(key, "task" + i, "回答" + i, ChatTurnStatus.COMPLETED);
+        }
+        assertThat(store.recent(key, 4, 2)).extracting(ChatTurnResponse::getSequence).containsExactly(3L, 2L);
+        assertThat(store.recent(key, 4, 0)).isEmpty();
+    }
 
     @Test
     void verifiesMigrationAndStoreInIsolatedSchema() {
-        JdbcTemplate jdbc = new JdbcTemplate(source);
-        String schema = "memory_test_" + UUID.randomUUID().toString().replace("-", "");
-        jdbc.execute("CREATE SCHEMA " + schema);
-        jdbc.execute("SET LOCAL search_path TO " + schema);
-        assertThat(jdbc.queryForObject("SELECT current_schema()", String.class)).isEqualTo(schema);
-        script("create");
-        script("create");
-        var key = new Key("user:1", "conv");
-        var other = new Key("user:2", "conv");
-        var page = new Paging(1, 10);
+        var key = new ConversationKey("1", "conv");
+        var other = new ConversationKey("2", "conv");
+        var page = new ConversationPageRequest(1, 10);
         store.create(key, "新会话");
         store.rename(key, "已改名");
-        assertThat(store.list(key.ownerId(), page).records().get(0).title()).isEqualTo("已改名");
-        assertThat(store.list(other.ownerId(), page).total()).isZero();
+        assertThat(store.list(key.getOwnerId(), page).getRecords().get(0).getTitle()).isEqualTo("已改名");
+        assertThat(store.list(other.getOwnerId(), page).getTotal()).isZero();
         assertThat(store.begin(key, "one", "trace1", "第一问")).isOne();
         assertThat(store.begin(key, "two", "trace2", "第二问")).isEqualTo(2);
-        store.finish(key, "two", "一半", Status.CANCELLED);
-        store.finish(key, "two", "迟到", Status.COMPLETED);
-        store.finish(key, "one", "第一答", Status.COMPLETED);
-        assertThat(store.recent(key, 3, 6)).extracting(ConversationStore.Turn::answer).containsExactly("第一答");
-        assertThat(store.history(key, new Paging(2, 1)).records().get(0).sequence()).isOne();
-        assertThat(store.recent(other, 3, 6)).isEmpty();
-        assertThatThrownBy(() -> store.history(other, page)).isInstanceOf(ClientException.class);
-        assertThatThrownBy(() -> store.delete(other)).isInstanceOf(ClientException.class);
+        store.finish(key, "two", "一半", ChatTurnStatus.CANCELLED);
+        store.finish(key, "two", "迟到", ChatTurnStatus.COMPLETED);
+        store.finish(key, "one", "第一答", ChatTurnStatus.COMPLETED);
+        assertThat(store.recent(key, 3, 6)).extracting(ChatTurnResponse::getAnswer).containsExactly("第一答");
+        assertThat(store.history(key, new ConversationPageRequest(2, 1)).getRecords().get(0).getSequence()).isOne();
+        assertThat(store.history(key, page).getTotal()).isEqualTo(2);
+        assertThat(store.history(key, page).getRecords().get(0).getAnswer()).isEqualTo("一半");
         script("verify");
         store.delete(key);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM rag_chat_turn", Long.class)).isZero();
+        assertThat(turns.selectCount(null)).isZero();
         assertThat(store.begin(key, "new", "trace3", "新问题")).isOne();
+        store.finish(key, "new", "", ChatTurnStatus.COMPLETED);
+        assertThat(store.recent(key, 2, 6)).isEmpty();
         // 由 Spring 回滚本次事务创建的 schema、表和测试数据。
-    }
-
-    private void script(String operation) {
-        var resource = new ClassPathResource("db/pgsql/002_" + operation + "_conversation.sql");
-        new ResourceDatabasePopulator(resource).execute(source);
     }
 }
