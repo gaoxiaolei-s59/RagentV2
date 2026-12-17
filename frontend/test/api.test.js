@@ -4,6 +4,28 @@ import * as api from '../src/api.js'
 
 const { streamChat } = api
 
+test('长期记忆按登录账号读取、修改和删除，字段值只在请求体传输', async t => {
+  const path = '/rag/v3/memory/profile'
+  const send = t.mock.method(globalThis, 'fetch', async url => {
+    const data = url === '/auth/login' ? { token: 'profile-test' } : url === path ? { language: '中文' } : null
+    return Response.json({ code: '0', data })
+  })
+  await api.login('alice', 'sample')
+  try {
+    assert.deepEqual(await api.getProfile(), { language: '中文' })
+    await api.editProfile('language', '英文')
+    await api.deleteProfile('language')
+    const calls = send.mock.calls.slice(1).map(call => call.arguments)
+    assert.deepEqual(calls.map(([url, options]) => [url, options.method || 'GET']), [
+      [path, 'GET'], [path + '/language', 'PUT'], [path + '/language', 'DELETE'],
+    ])
+    assert.deepEqual(JSON.parse(calls[1][1].body), { value: '英文' })
+    for (const [, options] of calls) assert.equal(options.headers.get('s-token'), 'profile-test')
+  } finally {
+    await api.logout()
+  }
+})
+
 test('登录、读取当前用户、流式问答、停止和退出共用请求头，退出后清除凭证', async t => {
   const responses = [{ token: 'test-token' }, { userName: 'alice' }, null, null]
   const send = t.mock.method(globalThis, 'fetch', async url => {

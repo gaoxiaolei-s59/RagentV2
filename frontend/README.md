@@ -6,7 +6,7 @@ React + Vite 聊天页面，使用 [system 登录接口](../system/README.md) �
 
 ## 本地启动
 
-启动 PostgreSQL，按照[数据库说明](../rag/src/main/resources/db/pgsql/README.md)依次初始化知识库、用户表和[会话表](../docs/memory/storage.md)。需要一个已有的 `t_user` 账号，建表脚本不创建默认用户。数据库连接账号与网页登录账号用途不同。
+启动 PostgreSQL，按照[数据库说明](../rag/src/main/resources/db/pgsql/README.md)依次初始化知识库、用户表和[会话与记忆表](../docs/memory/storage.md)。需要一个已有的 `t_user` 账号，建表脚本不创建默认用户。数据库连接账号与网页登录账号用途不同。
 
 在项目根目录使用 JDK 17 启动后端。默认启用 `pgsql`，监听 18080。
 
@@ -36,6 +36,8 @@ RAG_BACKEND_URL=http://127.0.0.1:8080 npm run dev
 - Enter 发送，Shift + Enter 换行。快捷提示只填入草稿。点击「新建对话」后，第一条消息触发后端建会话。
 - 通过 [SSE 接口](../docs/memory/api.md) 接收思考过程和正文。停止时提交当前任务 ID，继续等待终态。断线不会自动重复提交问题。
 - 搜索按会话标题匹配。历史按轮次分页，支持重命名和删除。生成期间请先停止或等回答完成再切换会话。
+
+新会话只继承同一账号的用户画像。在聊天中单独发送“请记住我的职业是后端工程师”，回答下方会显示保存结果。在侧栏打开「长期记忆」即可查看、修改或删除已保存的字段。详见[画像接口](../docs/memory/profile.md)。
 
 ## 测试与构建
 

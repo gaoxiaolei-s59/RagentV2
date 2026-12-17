@@ -52,6 +52,17 @@ nav { flex: 1; overflow: auto; min-height: 0; scrollbar-width: thin; }
 .account span { display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--tint); color: var(--active); width: 34px; height: 34px; }
 .account strong { flex: 1; font-weight: 550; margin-left: 5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .account button:disabled { opacity: .45; }
+.memory-link { flex: none; justify-content: flex-start; padding: 10px; margin: 8px 0; font-size: 14px; color: var(--mid); }
+.memory-link:hover:not(:disabled) { background: var(--hover); color: var(--ink); }
+.memory-link:disabled { opacity: .5; }
+.memory-result { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--active); margin-top: 10px; }
+.memory-result svg, .memories .icon svg { width: 16px; height: 16px; }
+.memories .row { border-top: 1px solid var(--line); padding: 12px 0; }
+.memories .row > div { flex: 1; min-width: 0; padding-right: 8px; }
+.memories small { display: block; color: var(--mid); margin-bottom: 2px; }
+.no-memory { text-align: center; padding: 22px 12px 0; }
+.no-memory svg { display: block; margin: 0 auto 14px; padding: 12px; width: 50px; height: 50px; border-radius: 50%; color: var(--active); background: var(--tint); }
+.no-memory p { margin-top: 6px; }
 .login { overflow-y: auto; padding: 30px 18px max(60px, 12dvh); }
 .login [role=status] { margin: auto; display: flex; align-items: center; gap: 8px; color: var(--mid); }
 .login-card { width: min(100%, 404px); margin: auto; padding: clamp(24px, 5vw, 40px); border-radius: 26px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 16px 50px #7139190d, 0 3px 10px #6d351108; }
