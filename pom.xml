@@ -12,6 +12,7 @@
     <modules>
         <module>framework</module>
         <module>infra</module>
+        <module>agent</module>
         <module>rag</module>
         <module>bootstrap</module>
         <module>system</module>
@@ -23,6 +24,7 @@
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spring-boot.version>4.0.1</spring-boot.version>
+        <agentscope.version>2.0.3</agentscope.version>
         <mybatis-plus.version>3.5.14</mybatis-plus.version>
         <mybatis-spring.version>3.0.5</mybatis-spring.version>
         <sa-token.version>1.45.0</sa-token.version>
@@ -38,6 +40,11 @@
                 <version>${spring-boot.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.agentscope</groupId>
+                <artifactId>agentscope-core</artifactId>
+                <version>${agentscope.version}</version>
             </dependency>
             <dependency>
                 <groupId>software.amazon.awssdk</groupId>

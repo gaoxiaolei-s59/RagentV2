@@ -4,11 +4,12 @@
 
 ## 自动装配
 
-`BootstrapApplication` 扫描 bootstrap、rag 与 system 业务包。framework 和 infra 通过自动装配接入。
+`BootstrapApplication` 扫描 bootstrap、agent、rag 与 system 业务包。framework 和 infra 通过自动装配接入。独立的 [agent 模块](../agent/README.md) 默认只提供注册表，不影响现有聊天流程。
 
 ```text
 BootstrapApplication 启动
-→ 扫描 bootstrap、rag 和 system 业务组件
+→ 扫描 bootstrap、agent、rag 和 system 业务组件
+→ AgentRegistry 收集全部 AgentDefinition，允许没有业务定义
 → Spring Boot 读取依赖 JAR 中的 AutoConfiguration.imports
 → framework：WebConfiguration / DataBaseConfiguration 按条件装配
 → infra：InfraConfiguration 绑定 ai 配置并装配资源、客户端、路由服务

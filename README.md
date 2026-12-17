@@ -7,10 +7,11 @@
 | 根工程 | ragent-parent | 聚合构建、统一依赖版本与编译/测试插件 |
 | framework | ragent-framework | 公共 DTO、统一响应、异常处理、SSE、MyBatis-Plus 配置、MQ 接口 |
 | infra | ragent-infra | 模型客户端、聊天/Embedding/Rerank 路由、故障切换、健康状态、Token 估算 |
+| [agent](agent/README.md) | ragent-agent | 基于 AgentScope Java 注册并按需创建智能体 |
 | rag | ragent-rag | 普通业务 JAR，包含模型接口、知识库与文档上传 |
 | bootstrap | bootstrap | 唯一 Spring Boot 启动模块、YAML 配置、运行时驱动及应用集成测试 |
 
-项目依赖方向为 `bootstrap → rag → infra → framework`。framework、infra、rag 均为普通 JAR，只有 bootstrap 打包为可执行 Spring Boot 应用。只需要 Web/公共约定时，其他应用仍可单独引入 framework。
+RAG 依赖方向为 `bootstrap → rag → infra → framework`，智能体模块独立接入 `bootstrap → agent → agentscope-core`。只有 bootstrap 打包为可执行 Spring Boot 应用。只需要 Web/公共约定时，其他应用仍可单独引入 framework。
 
 会话记忆从 [memory.md](docs/memory/memory.md) 开始阅读，包含多轮问答示例、窗口裁剪规则、会话接口和 PostgreSQL 初始化步骤。
 
@@ -165,7 +166,7 @@ flowchart LR
 
 ## Spring Boot 应用与跨模块测试
 
-`bootstrap` 提供唯一启动类 `org.puregxl.ragent.bootstrap.BootstrapApplication`，扫描 bootstrap、rag 和 system 业务包，framework/infra 通过自动装配接入。两个 YAML 均位于 `bootstrap/src/main/resources`，rag 仅提供普通业务 JAR。执行 `mvn -pl bootstrap -am clean package` 后运行 `java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar`。默认启用 `pgsql`，登录与对话需要 [PostgreSQL 初始化](rag/src/main/resources/db/pgsql/README.md)及[会话表](docs/memory/storage.md)。React 入口见[前端启动说明](frontend/README.md)。
+`bootstrap` 提供唯一启动类 `org.puregxl.ragent.bootstrap.BootstrapApplication`，扫描 bootstrap、agent、rag 和 system 业务包，framework/infra 通过自动装配接入。两个 YAML 均位于 `bootstrap/src/main/resources`，rag 仅提供普通业务 JAR。执行 `mvn -pl bootstrap -am clean package` 后运行 `java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar`。默认启用 `pgsql`，登录与对话需要 [PostgreSQL 初始化](rag/src/main/resources/db/pgsql/README.md)及[会话表](docs/memory/storage.md)。React 入口见[前端启动说明](frontend/README.md)。
 
 运行 `mvn -pl bootstrap -am test` 验证正式应用的自动装配及本地模型 HTTP 协议链路。启动、配置和接口示例见 [bootstrap/README.md](bootstrap/README.md)。
 
