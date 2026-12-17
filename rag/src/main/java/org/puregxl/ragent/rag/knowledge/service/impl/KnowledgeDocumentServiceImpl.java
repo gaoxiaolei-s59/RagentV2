@@ -58,7 +58,9 @@ public class KnowledgeDocumentServiceImpl implements KnowledgeDocumentService {
 
     private final PlatformTransactionManager transactionManager;
 
-    /** 文档删除时在同一事务内更新所属切片。 */
+    /**
+     * 文档删除时在同一事务内更新所属切片。
+     */
     private final KnowledgeChunkMapper knowledgeChunkMapper;
 
     @Override
@@ -154,7 +156,9 @@ public class KnowledgeDocumentServiceImpl implements KnowledgeDocumentService {
         }
     }
 
-    /** 查询文档前先检查父级存在；管理接口允许查看禁用记录。 */
+    /**
+     * 查询文档前先检查父级存在；管理接口允许查看禁用记录。
+     */
     @Override
     public KnowledgeDocumentResponse detail(Long knowledgeBaseId, Long documentId) {
         requireManagementBase(knowledgeBaseId, false);
@@ -177,7 +181,9 @@ public class KnowledgeDocumentServiceImpl implements KnowledgeDocumentService {
                 page.getRecords().stream().map(this::toResponse).toList());
     }
 
-    /** 与知识库修改、删除共用父记录锁，所有管理写操作均在短事务内执行。 */
+    /**
+     * 与知识库修改、删除共用父记录锁，所有管理写操作均在短事务内执行。
+     */
     @Override
     public void update(Long knowledgeBaseId, Long documentId, KnowledgeDocumentUpdateRequest request) {
         if (request == null || !StringUtils.hasText(request.getName()) || request.getName().length() > 255) {
@@ -230,7 +236,9 @@ public class KnowledgeDocumentServiceImpl implements KnowledgeDocumentService {
         });
     }
 
-    /** 管理操作允许禁用的父库，父库不存在或被删除则拒绝。 */
+    /**
+     * 管理操作允许禁用的父库，父库不存在或被删除则拒绝。
+     */
     private KnowledgeBase requireManagementBase(Long id, boolean lock) {
         if (id == null || id <= 0) {
             throw new ClientException("知识库ID必须大于0");
@@ -242,7 +250,9 @@ public class KnowledgeDocumentServiceImpl implements KnowledgeDocumentService {
         return base;
     }
 
-    /** 必须同时限定父库与文档，避免仅凭文档 ID 操作其他知识库的数据。 */
+    /**
+     * 必须同时限定父库与文档，避免仅凭文档 ID 操作其他知识库的数据。
+     */
     private KnowledgeDocument requireDocument(Long knowledgeBaseId, Long documentId) {
         if (documentId == null || documentId <= 0) {
             throw new ClientException("文档ID必须大于0");

@@ -96,7 +96,7 @@ public class KnowledgeBaseController {
     @PatchMapping("/{id}/enabled")
     public Result<Void> setEnabled(@PathVariable("id") Long id,
                                    @Valid @RequestBody KnowledgeBaseEnabledRequest request) {
-        knowledgeBaseService.setEnabled(id, request.enabled());
+        knowledgeBaseService.setEnabled(id, request.getEnabled());
         return Results.success();
     }
 }
