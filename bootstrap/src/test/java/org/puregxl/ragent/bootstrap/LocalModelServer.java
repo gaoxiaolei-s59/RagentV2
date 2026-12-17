@@ -100,7 +100,13 @@ final class LocalModelServer implements AutoCloseable {
         } else {
             JsonObject message = new JsonObject();
             message.addProperty("role", "assistant");
-            message.addProperty("content", "answer:" + prompt);
+            if (messages.size() == 2 && messages.get(0).getAsJsonObject().get("content").getAsString()
+                    .contains("增量压缩")) {
+                var input = JsonParser.parseString(prompt).getAsJsonObject();
+                message.addProperty("content", input.get("previous").getAsString().isEmpty() ? "首轮摘要" : "合并摘要");
+            } else {
+                message.addProperty("content", "answer:" + prompt);
+            }
             JsonObject choice = new JsonObject();
             choice.add("message", message);
             JsonArray choices = new JsonArray();

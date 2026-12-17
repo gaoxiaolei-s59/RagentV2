@@ -139,15 +139,16 @@ public class PostgresConversationStore implements ConversationStore {
 
     @Override
     @Transactional(isolation = Isolation.REPEATABLE_READ)
-    public void finish(ConversationKey key, String taskId, String answer, ChatTurnStatus status) {
+    public boolean finish(ConversationKey key, String taskId, String answer, ChatTurnStatus status) {
         if (conversations.exists(owned(key))) {
-            turns.update(Wrappers.<ChatTurn>lambdaUpdate()
+            return turns.update(Wrappers.<ChatTurn>lambdaUpdate()
                     .eq(ChatTurn::getConversationId, key.getConversationId())
                     .eq(ChatTurn::getTaskId, taskId)
                     .eq(ChatTurn::getStatus, ChatTurnStatus.GENERATING)
                     .set(ChatTurn::getAnswer, answer)
-                    .set(ChatTurn::getStatus, status));
+                    .set(ChatTurn::getStatus, status)) == 1;
         }
+        return false;
     }
 
     @Override

@@ -17,4 +17,15 @@ public class RagChatConfiguration {
         executor.setQueueCapacity(32);
         return executor;
     }
+
+    /** 摘要模型单独排队，队列满时放弃此次更新，下一轮从已保存的序号继续。 */
+    @Bean
+    public ThreadPoolTaskExecutor memorySummaryExecutor() {
+        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setThreadNamePrefix("memory-summary-");
+        executor.setCorePoolSize(2);
+        executor.setMaxPoolSize(2);
+        executor.setQueueCapacity(64);
+        return executor;
+    }
 }

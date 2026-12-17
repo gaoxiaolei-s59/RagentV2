@@ -2,35 +2,54 @@ package org.puregxl.ragent.bootstrap;
 
 import cn.dev33.satoken.stp.StpUtil;
 import com.google.gson.*;
-import org.puregxl.ragent.testfixture.TestErrorConfiguration;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.puregxl.ragent.agent.AgentRegistry;
+import org.puregxl.ragent.framework.convention.ChatRequest;
 import org.puregxl.ragent.framework.web.GlobalExceptionHandler;
 import org.puregxl.ragent.infra.chat.*;
 import org.puregxl.ragent.infra.embedding.EmbeddingService;
 import org.puregxl.ragent.infra.rerank.RerankService;
+import org.puregxl.ragent.infra.token.TokenCounterService;
+import org.puregxl.ragent.rag.conversation.ConversationStore;
+import org.puregxl.ragent.rag.conversation.PostgresConversationStore;
+import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
+import org.puregxl.ragent.rag.conversation.mapper.ChatTurnMapper;
+import org.puregxl.ragent.rag.conversation.mapper.ConversationMapper;
+import org.puregxl.ragent.rag.conversation.model.ConversationKey;
+import org.puregxl.ragent.rag.rag.core.memory.ShortTermMemoryService;
+import org.puregxl.ragent.rag.rag.core.memory.mapper.ConversationSummaryMapper;
+import org.puregxl.ragent.rag.rag.core.memory.profile.ProfileCommand;
+import org.puregxl.ragent.rag.rag.core.memory.profile.UserProfileService;
+import org.puregxl.ragent.rag.rag.core.memory.summary.SummaryMemoryService;
+import org.puregxl.ragent.rag.rag.core.memory.summary.SummaryStore;
 import org.puregxl.ragent.rag.rag.task.ChatTaskManager;
+import org.puregxl.ragent.system.user.entity.UserDO;
+import org.puregxl.ragent.system.user.mapper.UserMapper;
+import org.puregxl.ragent.testfixture.TestErrorConfiguration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.ApplicationContext;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import org.springframework.test.annotation.DirtiesContext;
-import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
-import org.puregxl.ragent.rag.conversation.ConversationStore;
-import org.puregxl.ragent.rag.conversation.PostgresConversationStore;
-import org.puregxl.ragent.rag.conversation.mapper.ConversationMapper;
-import org.puregxl.ragent.system.user.entity.UserDO;
-import org.puregxl.ragent.system.user.mapper.UserMapper;
 
-import java.util.UUID;
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.*;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 /** 从测试消费者的真实 HTTP 入口验证 framework → infra → 模型 HTTP 协议整条链路。 */
 @SpringBootTest(classes = BootstrapApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
@@ -50,6 +69,10 @@ class ModulesIntegrationTest {
     @Autowired UserMapper users;
     @Autowired ConversationStore store;
     @Autowired ConversationMapper conversations;
+    @Autowired ConversationSummaryMapper summaries;
+    @Autowired UserProfileService profiles;
+    @Autowired ChatTurnMapper turns;
+    @Autowired TokenCounterService tokenCounter;
     private String token;
 
     /** 所有供应商地址指向测试服务器；测试专用占位 Key 不对应任何真实账号。 */
@@ -96,7 +119,8 @@ class ModulesIntegrationTest {
     }
     @AfterAll static void stopModelServer() { MODEL.close(); }
 
-    @Test void discoversBothModulesWithoutScanningTheirPackages() {
+    @Test void assemblesBusinessModulesAndAutoConfiguredServices() {
+        assertThat(context.getBeansOfType(AgentRegistry.class)).hasSize(1);
         assertThat(context.getBeansOfType(LLMService.class)).hasSize(1);
         assertThat(context.getBeansOfType(EmbeddingService.class)).hasSize(1);
         assertThat(context.getBeansOfType(RerankService.class)).hasSize(1);
@@ -263,6 +287,127 @@ class ModulesIntegrationTest {
             assertThat(MODEL.received().get(requests.size()).body().getAsJsonArray("messages").size()).isOne();
         }
 
+        @Test void profileIsSharedOnlyByItsOwnerAndCanBeCorrectedOrRemoved() throws Exception {
+            String remember = URLEncoder.encode("请记住我的职业是后端工程师", StandardCharsets.UTF_8);
+            assertThat(streamChat("question=" + remember)).contains("event:done", "\"profileUpdate\":\"SAVED\"");
+            String path = "/rag/v3/memory/profile";
+            assertThat(call(token, "GET", path, null).getAsJsonObject("data").get("occupation").getAsString())
+                    .isEqualTo("后端工程师");
+            assertThat(call(other, "GET", path, null).getAsJsonObject("data").size()).isZero();
+            assertThat(call(token, "PUT", path + "/occupation", "{\"value\":\"架构师\"}").get("code").getAsString()).isEqualTo("0");
+            assertThat(streamChat("question=next")).contains("event:done");
+            assertThat(lastMessages().toString()).contains("架构师").doesNotContain("后端工程师");
+            assertThat(chatWith(other, "question=another")).contains("event:done");
+            assertThat(lastMessages().size()).isOne();
+            assertThat(call(token, "DELETE", path + "/occupation", null).get("code").getAsString()).isEqualTo("0");
+            assertThat(call(token, "GET", path, null).getAsJsonObject("data").size()).isZero();
+        }
+
+        @Test void ordinaryRequestsAndStaleCompletionsCannotOverwritePreferences() throws Exception {
+            String ordinary = URLEncoder.encode("我的职业是后端工程师", StandardCharsets.UTF_8);
+            assertThat(streamChat("question=" + ordinary)).contains("event:done").doesNotContain("profileUpdate");
+            String tooLong = URLEncoder.encode("请记住我的项目是" + "甲".repeat(161), StandardCharsets.UTF_8);
+            assertThat(streamChat("question=" + tooLong)).contains("event:done", "\"profileUpdate\":\"NOT_SAVED\"");
+            String userId = account.getId();
+            assertThat(profiles.list(userId)).isEmpty();
+            var earlier = Instant.now().minusSeconds(30);
+            var stale = ProfileCommand.change("occupation", "旧职业");
+            profiles.remember(userId, ProfileCommand.change("occupation", "新职业"), Instant.now());
+            assertThat(profiles.remember(userId, stale, earlier)).isFalse();
+            assertThat(profiles.list(userId)).containsEntry("occupation", "新职业");
+            profiles.forget(userId, "occupation");
+            profiles.remember(userId, stale, earlier);
+            assertThat(profiles.list(userId)).isEmpty();
+        }
+
+        @Test void summaryWaitsForEarlierTasksAndSkipsCancelledTurnsAndStaleVersions() {
+            var key = new ConversationKey(account.getId(), UUID.randomUUID().toString());
+            var shortTerm = new ShortTermMemoryService(store, tokenCounter, 1, 3000);
+            var summaryStore = new SummaryStore(conversations, turns, summaries, shortTerm);
+            String first = UUID.randomUUID().toString();
+            store.begin(key, first, "trace", "早期未完成的问题");
+            saveTurn(key, "取消轮次", ChatTurnStatus.CANCELLED);
+            saveTurn(key, "已完成的问题", ChatTurnStatus.COMPLETED);
+            saveTurn(key, "最近一轮", ChatTurnStatus.COMPLETED);
+            assertThat(summaryStore.pending(key, 8)).isNull();
+            store.finish(key, first, "迟到回答", ChatTurnStatus.COMPLETED);
+            var batch = summaryStore.pending(key, 8);
+            assertThat(batch.getTurns()).extracting(t -> t.getSeq()).containsExactly(1L, 3L);
+            assertThat(summaryStore.save(batch, "第一次摘要")).isTrue();
+            assertThat(summaryStore.save(batch, "迟到的旧版本")).isFalse();
+            assertThat(summaryStore.find(new ConversationKey("someone-else", key.getConversationId()))).isNull();
+            saveTurn(key, "下一轮", ChatTurnStatus.COMPLETED);
+            var delta = summaryStore.pending(key, 8);
+            assertThat(delta.getTurns()).extracting(t -> t.getSeq()).containsExactly(4L);
+            assertThat(summaryStore.save(delta, "增量摘要")).isTrue();
+            assertThat(summaryStore.save(delta, "旧结果")).isFalse();
+            assertThat(summaryStore.find(key).getSummary()).isEqualTo("增量摘要");
+        }
+
+        @Test void oversizedTurnUsesSummaryAndFailedCompressionLeavesCursorUnchanged() {
+            var key = new ConversationKey(account.getId(), UUID.randomUUID().toString());
+            var shortTerm = new ShortTermMemoryService(store, tokenCounter, 6, 1);
+            var summaryStore = new SummaryStore(conversations, turns, summaries, shortTerm);
+            var upstream = mock(LLMService.class);
+            var service = new SummaryMemoryService(summaryStore, upstream, tokenCounter, Runnable::run, 40, 8);
+            saveTurn(key, "一个问题", ChatTurnStatus.COMPLETED);
+            when(upstream.chat(any(ChatRequest.class)))
+                    .thenReturn("有效摘要").thenThrow(new IllegalStateException("模拟失败")).thenReturn("重试成功");
+            service.schedule(key);
+            assertThat(service.load(key, 1)).isNull();
+            assertThat(service.load(key, 2).getSummary()).isEqualTo("有效摘要");
+            saveTurn(key, "另一个问题", ChatTurnStatus.COMPLETED);
+            service.schedule(key);
+            assertThat(service.load(key, 3).getLastSeq()).isEqualTo(1);
+            service.schedule(key);
+            assertThat(service.load(key, 3).getLastSeq()).isEqualTo(2);
+        }
+
+        private void saveTurn(ConversationKey key, String question, ChatTurnStatus status) {
+            String task = UUID.randomUUID().toString();
+            store.begin(key, task, "trace", question);
+            store.finish(key, task, "回答", status);
+        }
+
+        @Test @Timeout(25)
+        void combinesIncrementalSummaryProfileAndSixRecentTurnsWithoutDuplication() throws Exception {
+            String id = conversationRequest(token, "POST", "", null).get("data").getAsString();
+            String path = "/rag/v3/memory/profile";
+            assertThat(call(token, "PUT", path + "/language", "{\"value\":\"中文\"}").get("code").getAsString()).isEqualTo("0");
+            for (int i = 1; i <= 7; i++) {
+                assertThat(streamChat("question=round-" + i + "&conversationId=" + id)).contains("event:done");
+            }
+            awaitSummary(id, 1);
+            assertThat(lastMessages().toString()).contains("round-1").doesNotContain("round-2", "中文", "分析中");
+            assertThat(streamChat("question=round-8&conversationId=" + id)).contains("event:done");
+            awaitSummary(id, 2);
+            var calls = MODEL.received();
+            var eighth = calls.get(calls.size() - 2).body().getAsJsonArray("messages");
+            assertThat(eighth.toString()).contains("首轮摘要", "中文", "round-2", "round-7")
+                    .containsOnlyOnce("round-8").doesNotContain("round-1", "分析中");
+            assertThat(eighth.size()).isEqualTo(15);
+            assertThat(lastMessages().toString()).contains("首轮摘要", "round-2").doesNotContain("round-1", "round-3");
+            assertThat(summaries.selectById(id).getSummary()).isEqualTo("合并摘要");
+            assertThat(conversationRequest(token, "DELETE", "/" + id, null).get("code").getAsString()).isEqualTo("0");
+            assertThat(summaries.selectById(id)).isNull();
+            assertThat(streamChat("question=another")).contains("event:done");
+            assertThat(lastMessages().toString()).contains("中文").doesNotContain("摘要正文", "首轮摘要", "合并摘要");
+            assertThat(MODEL.received()).allMatch(request -> request.path().equals("/v1/chat/completions"));
+        }
+
+        private void awaitSummary(String id, long seq) {
+            org.awaitility.Awaitility.await().atMost(5, TimeUnit.SECONDS).untilAsserted(() -> {
+                var row = summaries.selectById(id);
+                assertThat(row).isNotNull();
+                assertThat(row.getLastSeq()).isEqualTo(seq);
+            });
+        }
+
+        private JsonArray lastMessages() {
+            var requests = MODEL.received();
+            return requests.get(requests.size() - 1).body().getAsJsonArray("messages");
+        }
+
         @Test void managesConversationsAndChecksOwner() throws Exception {
             String id = conversationRequest(token, "POST", "", "{\"title\":\"第一轮\"}").get("data").getAsString();
             assertThat(conversationRequest(token, "PUT", "/" + id, "{\"title\":\"已改名\"}").get("code").getAsString())
@@ -311,8 +456,12 @@ class ModulesIntegrationTest {
         }
 
         private JsonObject conversationRequest(String sessionToken, String method, String path, String json) throws Exception {
+            return call(sessionToken, method, "/rag/v3/conversations" + path, json);
+        }
+
+        private JsonObject call(String sessionToken, String method, String path, String json) throws Exception {
             var body = json == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(json);
-            var request = HttpRequest.newBuilder(uri("/rag/v3/conversations" + path)).timeout(Duration.ofSeconds(5))
+            var request = HttpRequest.newBuilder(uri(path)).timeout(Duration.ofSeconds(5))
                 .header("s-token", sessionToken).header("Content-Type", "application/json").method(method, body).build();
             var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
             assertThat(response.statusCode()).isEqualTo(200);

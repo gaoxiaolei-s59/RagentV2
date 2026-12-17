@@ -6,6 +6,16 @@
 
 先使用已有账号调用 [登录接口](../../system/README.md)，再把返回的 `data.token` 放入 `s-token` 请求头。会话管理、SSE 问答、停止生成和退出登录都使用该凭证。用户身份由后端解析，客户端无需传用户 ID。未登录或凭证失效会在建立 SSE 前返回 HTTP 401 和 JSON 错误信息。
 
+## 跨会话画像
+
+只有用户明确发送“请记住我的职业是后端工程师”一类指令，或使用画像管理接口时才会保存画像。完整字段和示例见[用户画像](profile.md)。
+
+| 方法与路径 | 用途 |
+| --- | --- |
+| `GET /rag/v3/memory/profile` | 查询当前用户的画像字段 |
+| `PUT /rag/v3/memory/profile/{key}` | 传入 `{"value":"后端工程师"}` 更新字段 |
+| `DELETE /rag/v3/memory/profile/{key}` | 清空该字段 |
+
 ## 两轮问答示例
 
 启动应用和模型服务后，在 Bash 或 Zsh 中运行以下命令。请将登录接口返回的凭证赋给当前终端的 `TOKEN` 变量，示例依赖 `jq`。
@@ -87,8 +97,10 @@ id=$("${client[@]}" -X POST "$base/conversations" -H 'Content-Type: application/
 | `meta` | `{"conversationId":"conv-1","taskId":"task-2","traceId":"trace-2"}` | 保存三个 ID。会话 ID 用于追问，任务 ID 用于停止，追踪 ID 用于排查 |
 | `thinking` | `{"delta":"分析中"}` | 可选的思考增量，仅本次展示 |
 | `content` | `{"delta":"299 元"}` | 按到达顺序拼接正文 |
-| `done` | `{"elapsedMs":845}` | 回答完成，停止监听 |
+| `done` | `{"elapsedMs":845,"profileUpdate":"SAVED"}` | 回答完成，停止监听。仅记忆请求可能包含 `profileUpdate` |
 | `cancelled` | `{"taskId":"task-2","elapsedMs":320}` | 保留已有正文，停止监听 |
 | `error` | `{"message":"暂时无法生成回答，请稍后重试"}` | 显示异常并停止监听。归属校验或建会话失败时可早于 `meta` |
+
+普通问答的 `done` 只包含 `elapsedMs`。明确记忆请求中，`SAVED` 表示本轮画像已写入，`NOT_SAVED` 表示内容未通过校验、已有更新的值或写入失败。前端只根据服务端结果展示本次保存状态，历史问答不会重放该提示。当前有效的画像以 `GET /rag/v3/memory/profile` 为准。
 
 主动停止时，从另一个请求调用 `POST /rag/v3/chat/stop?taskId=task-2`。使用原问答身份，保持原流打开以接收终态。连接已断开或超时后，客户端可重新查询历史确认状态。

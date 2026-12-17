@@ -7,14 +7,18 @@ import org.puregxl.ragent.infra.chat.StreamCancellationHandle;
 import org.puregxl.ragent.rag.conversation.ConversationStore;
 import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
 import org.puregxl.ragent.rag.conversation.model.ConversationKey;
+import org.puregxl.ragent.rag.rag.core.memory.MemoryService;
 import org.puregxl.ragent.rag.rag.task.ChatTask;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
+import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-/** 每轮问答独享一个回调，串行发送增量和终态事件，避免停止后追加正文。 */
+/**
+ * 每轮问答独享一个回调，串行发送增量和终态事件，避免停止后追加正文。
+ */
 @Slf4j
 final class RagChatStream implements StreamCallback {
 
@@ -22,6 +26,9 @@ final class RagChatStream implements StreamCallback {
     private final ConversationStore store;
     private final ConversationKey key;
     private final StringBuilder answer = new StringBuilder();
+    private final MemoryService memory;
+    private final Instant requestedAt = Instant.now();
+    private String question;
     private long sequence;
     private boolean timedOut;
     private final String traceId = UUID.randomUUID().toString();
@@ -29,14 +36,16 @@ final class RagChatStream implements StreamCallback {
     private ChatTask task;
     private long firstContentMs = -1;
 
-    RagChatStream(SseEmitter emitter, ConversationStore store, ConversationKey key) {
+    RagChatStream(SseEmitter emitter, ConversationStore store, ConversationKey key, MemoryService memory) {
         sender = new SseEmitterSender(emitter);
         this.store = store;
         this.key = key;
+        this.memory = memory;
     }
 
     void open(ChatTask task, String question) {
         this.task = task;
+        this.question = question;
         sequence = store.begin(key, task.id(), traceId, question);
         sender.sendEvent("meta", Map.of("conversationId", key.getConversationId(), "traceId", traceId, "taskId", task.id()));
     }
@@ -76,8 +85,12 @@ final class RagChatStream implements StreamCallback {
                 sender.complete();
                 return;
             }
+            var profileUpdate = answer.toString().isBlank() ? MemoryService.ProfileUpdate.NONE
+                    : memory.onTurnCompleted(key, question, requestedAt);
             long elapsed = elapsedMs();
-            sender.sendEvent("done", Map.of("elapsedMs", elapsed));
+            sender.sendEvent("done", profileUpdate == null || profileUpdate == MemoryService.ProfileUpdate.NONE
+                    ? Map.of("elapsedMs", elapsed)
+                    : Map.of("elapsedMs", elapsed, "profileUpdate", profileUpdate.name()));
             sender.complete();
             log.info("问答完成 traceId={} firstContentMs={} elapsedMs={}", traceId, firstContentMs, elapsed);
         }
@@ -111,8 +124,7 @@ final class RagChatStream implements StreamCallback {
             return false;
         }
         try {
-            store.finish(key, task.id(), answer.toString(), status);
-            return true;
+            return store.finish(key, task.id(), answer.toString(), status);
         } catch (RuntimeException ex) {
             log.error("保存问答失败 traceId={} status={}", traceId, status, ex);
             return false;

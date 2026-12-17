@@ -4,6 +4,7 @@ import org.puregxl.ragent.framework.context.UserContext;
 import org.puregxl.ragent.framework.exception.ClientException;
 import org.puregxl.ragent.rag.conversation.ConversationStore;
 import org.puregxl.ragent.rag.conversation.model.ConversationKey;
+import org.puregxl.ragent.rag.rag.core.memory.MemoryService;
 import org.puregxl.ragent.rag.rag.pipeline.RagChatPipeline;
 import org.puregxl.ragent.rag.rag.service.RagChatService;
 import org.puregxl.ragent.rag.rag.task.ChatTask;
@@ -24,13 +25,15 @@ public class RagChatServiceImpl implements RagChatService {
     private final AsyncTaskExecutor executor;
     private final ChatTaskManager tasks;
     private final ConversationStore store;
+    private final MemoryService memory;
 
     public RagChatServiceImpl(RagChatPipeline pipeline, @Qualifier("ragChatExecutor") AsyncTaskExecutor executor,
-                              ChatTaskManager tasks, ConversationStore store) {
+                              ChatTaskManager tasks, ConversationStore store, MemoryService memory) {
         this.pipeline = pipeline;
         this.executor = executor;
         this.tasks = tasks;
         this.store = store;
+        this.memory = memory;
     }
 
     @Override
@@ -38,7 +41,7 @@ public class RagChatServiceImpl implements RagChatService {
         String id = StringUtils.hasText(conversationId) ? conversationId : UUID.randomUUID().toString();
         // 在请求线程确定归属，异步问答和记忆读写共用同一个会话标识。
         ConversationKey key = new ConversationKey(UserContext.getUserId(), id);
-        RagChatStream stream = new RagChatStream(emitter, store, key);
+        RagChatStream stream = new RagChatStream(emitter, store, key, memory);
         FutureTask<Void> routing = new FutureTask<>(() -> {
             try {
                 stream.bind(pipeline.execute(key, stream.sequence(), question, deepThinking, stream));

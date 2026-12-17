@@ -1,0 +1,55 @@
+package org.puregxl.ragent.rag.rag.core.memory;
+
+import org.junit.jupiter.api.Test;
+import org.puregxl.ragent.infra.chat.LLMService;
+import org.puregxl.ragent.infra.token.HeuristicTokenCounterService;
+import org.puregxl.ragent.rag.conversation.model.ConversationKey;
+import org.puregxl.ragent.rag.rag.core.memory.summary.SummaryMemoryService;
+import org.puregxl.ragent.rag.rag.core.memory.summary.SummaryStore;
+
+import java.util.ArrayDeque;
+import java.util.concurrent.RejectedExecutionException;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.*;
+
+class SummaryMemoryTest {
+
+    @Test
+    void coalescesQueuedUpdatesAndReschedulesCompletionsDuringRefresh() {
+        var queue = new ArrayDeque<Runnable>();
+        var key = new ConversationKey("user", "chat");
+        var store = mock(SummaryStore.class);
+        var service = new SummaryMemoryService(store, mock(LLMService.class),
+                new HeuristicTokenCounterService(), queue::add, 100, 8);
+        when(store.pending(key, 8)).thenAnswer(call -> {
+            service.schedule(key);
+            return null;
+        }).thenReturn(null);
+
+        service.schedule(key);
+        service.schedule(key);
+        assertThat(queue).hasSize(1);
+        queue.remove().run();
+        assertThat(queue).hasSize(1);
+        queue.remove().run();
+        assertThat(queue).isEmpty();
+        verify(store, times(2)).pending(key, 8);
+    }
+
+    @Test
+    void rejectionDoesNotBlockFutureUpdates() {
+        var key = new ConversationKey("user", "chat");
+        var store = mock(SummaryStore.class);
+        var executor = mock(org.springframework.core.task.TaskExecutor.class);
+        doThrow(new RejectedExecutionException()).doAnswer(invocation -> {
+            invocation.getArgument(0, Runnable.class).run();
+            return null;
+        }).when(executor).execute(any());
+        var service = new SummaryMemoryService(store, mock(LLMService.class),
+                new HeuristicTokenCounterService(), executor, 100, 8);
+        service.schedule(key);
+        service.schedule(key);
+        verify(store).pending(key, 8);
+    }
+}

@@ -49,8 +49,9 @@ public interface ConversationStore {
      * @param taskId 要结束的生成任务 ID
      * @param answer 已收到的回答正文，不含思考过程
      * @param status 本轮最终状态
+     * @return 只有首次成功写入终态时返回 true，删除或迟到的任务不能更新记忆
      */
-    void finish(ConversationKey key, String taskId, String answer, ChatTurnStatus status);
+    boolean finish(ConversationKey key, String taskId, String answer, ChatTurnStatus status);
 
     /**
      * 为短期记忆查询已完成且有回答正文的轮次，最新的在前。
