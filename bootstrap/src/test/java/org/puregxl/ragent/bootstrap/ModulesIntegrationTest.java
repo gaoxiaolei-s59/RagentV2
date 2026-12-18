@@ -19,8 +19,6 @@ import org.puregxl.ragent.rag.conversation.mapper.ConversationMapper;
 import org.puregxl.ragent.rag.conversation.model.ConversationKey;
 import org.puregxl.ragent.rag.rag.core.memory.ShortTermMemoryService;
 import org.puregxl.ragent.rag.rag.core.memory.mapper.ConversationSummaryMapper;
-import org.puregxl.ragent.rag.rag.core.memory.profile.ProfileCommand;
-import org.puregxl.ragent.rag.rag.core.memory.profile.UserProfileService;
 import org.puregxl.ragent.rag.rag.core.memory.summary.SummaryMemoryService;
 import org.puregxl.ragent.rag.rag.core.memory.summary.SummaryStore;
 import org.puregxl.ragent.rag.rag.task.ChatTaskManager;
@@ -40,7 +38,6 @@ import java.net.URLEncoder;
 import java.net.http.*;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
-import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -70,7 +67,6 @@ class ModulesIntegrationTest {
     @Autowired ConversationStore store;
     @Autowired ConversationMapper conversations;
     @Autowired ConversationSummaryMapper summaries;
-    @Autowired UserProfileService profiles;
     @Autowired ChatTurnMapper turns;
     @Autowired TokenCounterService tokenCounter;
     private String token;
@@ -287,37 +283,14 @@ class ModulesIntegrationTest {
             assertThat(MODEL.received().get(requests.size()).body().getAsJsonArray("messages").size()).isOne();
         }
 
-        @Test void profileIsSharedOnlyByItsOwnerAndCanBeCorrectedOrRemoved() throws Exception {
-            String remember = URLEncoder.encode("请记住我的职业是后端工程师", StandardCharsets.UTF_8);
-            assertThat(streamChat("question=" + remember)).contains("event:done", "\"profileUpdate\":\"SAVED\"");
-            String path = "/rag/v3/memory/profile";
-            assertThat(call(token, "GET", path, null).getAsJsonObject("data").get("occupation").getAsString())
-                    .isEqualTo("后端工程师");
-            assertThat(call(other, "GET", path, null).getAsJsonObject("data").size()).isZero();
-            assertThat(call(token, "PUT", path + "/occupation", "{\"value\":\"架构师\"}").get("code").getAsString()).isEqualTo("0");
-            assertThat(streamChat("question=next")).contains("event:done");
-            assertThat(lastMessages().toString()).contains("架构师").doesNotContain("后端工程师");
-            assertThat(chatWith(other, "question=another")).contains("event:done");
-            assertThat(lastMessages().size()).isOne();
-            assertThat(call(token, "DELETE", path + "/occupation", null).get("code").getAsString()).isEqualTo("0");
-            assertThat(call(token, "GET", path, null).getAsJsonObject("data").size()).isZero();
-        }
-
-        @Test void ordinaryRequestsAndStaleCompletionsCannotOverwritePreferences() throws Exception {
-            String ordinary = URLEncoder.encode("我的职业是后端工程师", StandardCharsets.UTF_8);
-            assertThat(streamChat("question=" + ordinary)).contains("event:done").doesNotContain("profileUpdate");
-            String tooLong = URLEncoder.encode("请记住我的项目是" + "甲".repeat(161), StandardCharsets.UTF_8);
-            assertThat(streamChat("question=" + tooLong)).contains("event:done", "\"profileUpdate\":\"NOT_SAVED\"");
-            String userId = account.getId();
-            assertThat(profiles.list(userId)).isEmpty();
-            var earlier = Instant.now().minusSeconds(30);
-            var stale = ProfileCommand.change("occupation", "旧职业");
-            profiles.remember(userId, ProfileCommand.change("occupation", "新职业"), Instant.now());
-            assertThat(profiles.remember(userId, stale, earlier)).isFalse();
-            assertThat(profiles.list(userId)).containsEntry("occupation", "新职业");
-            profiles.forget(userId, "occupation");
-            profiles.remember(userId, stale, earlier);
-            assertThat(profiles.list(userId)).isEmpty();
+        @Test void rememberRequestStaysWithinItsConversation() throws Exception {
+            String question = "请记住我的职业是后端工程师";
+            String first = streamChat("question=" + URLEncoder.encode(question, StandardCharsets.UTF_8));
+            assertThat(first).contains("event:done", "\"elapsedMs\"").doesNotContain("profileUpdate");
+            assertThat(lastMessages().toString()).contains(question);
+            assertThat(streamChat("question=new-chat")).contains("event:done");
+            assertThat(lastMessages()).isEqualTo(JsonParser.parseString(
+                    "[{\"role\":\"user\",\"content\":\"new-chat\"}]"));
         }
 
         @Test void summaryWaitsForEarlierTasksAndSkipsCancelledTurnsAndStaleVersions() {
@@ -370,20 +343,18 @@ class ModulesIntegrationTest {
         }
 
         @Test @Timeout(25)
-        void combinesIncrementalSummaryProfileAndSixRecentTurnsWithoutDuplication() throws Exception {
+        void combinesIncrementalSummaryAndSixRecentTurnsWithoutDuplication() throws Exception {
             String id = conversationRequest(token, "POST", "", null).get("data").getAsString();
-            String path = "/rag/v3/memory/profile";
-            assertThat(call(token, "PUT", path + "/language", "{\"value\":\"中文\"}").get("code").getAsString()).isEqualTo("0");
             for (int i = 1; i <= 7; i++) {
                 assertThat(streamChat("question=round-" + i + "&conversationId=" + id)).contains("event:done");
             }
             awaitSummary(id, 1);
-            assertThat(lastMessages().toString()).contains("round-1").doesNotContain("round-2", "中文", "分析中");
+            assertThat(lastMessages().toString()).contains("round-1").doesNotContain("round-2", "分析中");
             assertThat(streamChat("question=round-8&conversationId=" + id)).contains("event:done");
             awaitSummary(id, 2);
             var calls = MODEL.received();
             var eighth = calls.get(calls.size() - 2).body().getAsJsonArray("messages");
-            assertThat(eighth.toString()).contains("首轮摘要", "中文", "round-2", "round-7")
+            assertThat(eighth.toString()).contains("首轮摘要", "round-2", "round-7")
                     .containsOnlyOnce("round-8").doesNotContain("round-1", "分析中");
             assertThat(eighth.size()).isEqualTo(15);
             assertThat(lastMessages().toString()).contains("首轮摘要", "round-2").doesNotContain("round-1", "round-3");
@@ -391,7 +362,8 @@ class ModulesIntegrationTest {
             assertThat(conversationRequest(token, "DELETE", "/" + id, null).get("code").getAsString()).isEqualTo("0");
             assertThat(summaries.selectById(id)).isNull();
             assertThat(streamChat("question=another")).contains("event:done");
-            assertThat(lastMessages().toString()).contains("中文").doesNotContain("摘要正文", "首轮摘要", "合并摘要");
+            assertThat(lastMessages()).hasSize(1);
+            assertThat(lastMessages().get(0).getAsJsonObject().get("content").getAsString()).isEqualTo("another");
             assertThat(MODEL.received()).allMatch(request -> request.path().equals("/v1/chat/completions"));
         }
 

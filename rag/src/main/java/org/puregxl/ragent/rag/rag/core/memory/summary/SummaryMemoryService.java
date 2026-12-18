@@ -19,7 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 /**
- * 只处理单个会话的历史，不读取或推断长期画像。
+ * 将同一会话中退出短期窗口的完整问答增量合并到摘要。
  */
 @Slf4j
 @Service

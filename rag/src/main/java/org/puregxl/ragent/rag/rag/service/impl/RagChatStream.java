@@ -11,7 +11,6 @@ import org.puregxl.ragent.rag.rag.core.memory.MemoryService;
 import org.puregxl.ragent.rag.rag.task.ChatTask;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -27,8 +26,6 @@ final class RagChatStream implements StreamCallback {
     private final ConversationKey key;
     private final StringBuilder answer = new StringBuilder();
     private final MemoryService memory;
-    private final Instant requestedAt = Instant.now();
-    private String question;
     private long sequence;
     private boolean timedOut;
     private final String traceId = UUID.randomUUID().toString();
@@ -45,7 +42,6 @@ final class RagChatStream implements StreamCallback {
 
     void open(ChatTask task, String question) {
         this.task = task;
-        this.question = question;
         sequence = store.begin(key, task.id(), traceId, question);
         sender.sendEvent("meta", Map.of("conversationId", key.getConversationId(), "traceId", traceId, "taskId", task.id()));
     }
@@ -85,12 +81,11 @@ final class RagChatStream implements StreamCallback {
                 sender.complete();
                 return;
             }
-            var profileUpdate = answer.toString().isBlank() ? MemoryService.ProfileUpdate.NONE
-                    : memory.onTurnCompleted(key, question, requestedAt);
+            if (!answer.toString().isBlank()) {
+                memory.onTurnCompleted(key);
+            }
             long elapsed = elapsedMs();
-            sender.sendEvent("done", profileUpdate == null || profileUpdate == MemoryService.ProfileUpdate.NONE
-                    ? Map.of("elapsedMs", elapsed)
-                    : Map.of("elapsedMs", elapsed, "profileUpdate", profileUpdate.name()));
+            sender.sendEvent("done", Map.of("elapsedMs", elapsed));
             sender.complete();
             log.info("问答完成 traceId={} firstContentMs={} elapsedMs={}", traceId, firstContentMs, elapsed);
         }

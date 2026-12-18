@@ -76,7 +76,7 @@ class RagChatStreamTest extends ConversationPgsqlTestSupport {
         stream.onContent("完整回答");
         stream.onComplete();
         stream.onComplete();
-        verify(memory).onTurnCompleted(eq(key), eq("问题"), any());
+        verify(memory).onTurnCompleted(key);
     }
 
     @Test
@@ -90,6 +90,7 @@ class RagChatStreamTest extends ConversationPgsqlTestSupport {
     @Test
     void normalCompletionDoesNotCancelModel() {
         stream.onComplete();
+        verifyNoInteractions(memory);
         stream.bind(cancellations::incrementAndGet);
         assertThat(tasks.get(task.id())).isNull();
         task.cancel();

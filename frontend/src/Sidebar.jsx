@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BookOpen, CircleHelp, LogOut, MessageSquare, MessagesSquare, PanelLeftClose, Pencil, Plus,
+import { CircleHelp, LogOut, MessageSquare, MessagesSquare, PanelLeftClose, Pencil, Plus,
   Search, Trash2, UserRound, X } from 'lucide-react'
 import * as api from './api'
 
@@ -22,7 +22,7 @@ export function Dialog({ title, close, children }) {
   </dialog>
 }
 
-export default function Sidebar({ user, logout, current, disabled, select, hide, refresh, onRename, help, openMemory }) {
+export default function Sidebar({ user, logout, current, disabled, select, hide, refresh, onRename, help }) {
   const [list, setList] = useState([])
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(true)
@@ -115,9 +115,6 @@ export default function Sidebar({ user, logout, current, disabled, select, hide,
           onClick={() => change(item, true)}><Trash2 /></button>
       </div>)}
     </nav>
-    <button className="memory-link" disabled={disabled} onClick={openMemory}>
-      <BookOpen />长期记忆
-    </button>
     <div className="row account">
       <span><UserRound /></span>
       <strong title={user.userName}>{user.userName}</strong>

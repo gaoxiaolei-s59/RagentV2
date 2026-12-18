@@ -5,7 +5,6 @@ import Sidebar, { Dialog } from './Sidebar'
 import Composer from './Composer'
 import Messages from './Messages'
 import AuthGate from './AuthGate'
-import MemoryDialog from './MemoryDialog'
 import * as api from './api'
 import './style.css'
 
@@ -15,7 +14,6 @@ function App({ user, logout }) {
   const [sidebar, setSidebar] = useState(!small.matches)
   const [dark, setDark] = useState(localStorage.getItem('theme') === 'dark')
   const [help, setHelp] = useState(false)
-  const [memoryOpen, setMemoryOpen] = useState(false)
   const [refresh, setRefresh] = useState(0)
   const [session, setSession] = useState(null)
   const [turns, setTurns] = useState([])
@@ -136,7 +134,6 @@ function App({ user, logout }) {
           case 'cancelled':
             turn.status = event === 'done' ? 'COMPLETED' : 'CANCELLED'
             turn.elapsedMs = data.elapsedMs
-            turn.profileUpdate = data.profileUpdate
             break
         }
         update()
@@ -154,7 +151,6 @@ function App({ user, logout }) {
 
   return <div className={'app' + (dark ? ' dark' : '') + (sidebar ? ' expanded' : '')}>
     <Sidebar user={user} logout={logout} current={session?.conversationId} disabled={streaming} select={select}
-      openMemory={() => setMemoryOpen(true)}
       hide={() => setSidebar(false)} refresh={refresh} help={() => setHelp(true)}
       onRename={title => setSession({ ...session, title })} />
     {sidebar && <button className="scrim" aria-label="关闭侧栏" onClick={() => setSidebar(false)} />}
@@ -190,12 +186,10 @@ function App({ user, logout }) {
         streaming={streaming} stopping={stopping} onSend={send} onStop={cancel} />
       <div className="disclaimer">内容由 AI 生成，请注意甄别</div>
     </main>
-    {memoryOpen && <MemoryDialog close={() => setMemoryOpen(false)} />}
     {help && <Dialog title="使用帮助" close={() => setHelp(false)}>
       <p>按 Enter 发送，Shift + Enter 换行。每次最多输入 500 个字符。</p>
       <p>开启深度思考后可展开查看模型返回的思考过程。点击方形停止按钮可中止生成。</p>
-      <p>历史对话保存在当前账号下，使用同一账号重新登录后可以继续提问。</p>
-      <p>发送“请记住我的职业是后端工程师”可以保存长期记忆。在侧栏的“长期记忆”中查看、修改或删除。</p>
+      <p>历史对话保存在当前账号下，重新打开原会话可以继续追问。新会话从空白上下文开始。</p>
     </Dialog>}
   </div>
 }

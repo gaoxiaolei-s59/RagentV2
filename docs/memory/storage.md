@@ -12,7 +12,7 @@
 
 ## 初始化 PostgreSQL
 
-在目标业务库使用有建表权限的业务角色执行，项目默认库为 `ragent_v2`。SQL 由部署者手动运行。已有用户表和会话表的环境只需执行 003 脚本。新环境可先阅读[基础库初始化说明](../../rag/src/main/resources/db/pgsql/README.md)。
+在目标业务库使用有建表权限的业务角色执行，项目默认库为 `ragent_v2`。SQL 由部署者手动运行。已有会话表但缺少摘要表的环境只需执行 003 脚本。新环境可先阅读[基础库初始化说明](../../rag/src/main/resources/db/pgsql/README.md)。
 
 ```bash
 psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 -1 -f rag/src/main/resources/db/pgsql/002_create_conversation.sql
@@ -23,7 +23,9 @@ psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 -f rag/src/main/r
 
 [建表 SQL](../../rag/src/main/resources/db/pgsql/002_create_conversation.sql) 可重复执行。已有同名对象时，使用[验证 SQL](../../rag/src/main/resources/db/pgsql/002_verify_conversation.sql) 核对结构。预期 13 列（会话 5 列、问答轮次 8 列）、5 个索引，最后一条查询返回 0 行。本次无需种子数据、额外扩展或业务配置表记录。
 
-[003 建表脚本](../../rag/src/main/resources/db/pgsql/003_create_memory.sql) 新增两张表，不回填旧聊天。[核验脚本](../../rag/src/main/resources/db/pgsql/003_verify_memory.sql) 应返回 11 个字段、3 个外键，最后两条查询应为空。画像和摘要无需向量字段。
+[003 建表脚本](../../rag/src/main/resources/db/pgsql/003_create_memory.sql) 只创建 `rag_conversation_summary`，不回填旧聊天。[核验脚本](../../rag/src/main/resources/db/pgsql/003_verify_memory.sql) 应返回 6 个字段、2 个外键，最后一条查询应为空。
+
+已有摘要表的环境无需迁移。旧版创建的 `rag_user_profile` 表及数据可以原样保留。当前 RAG 不再读写该表，003 回滚脚本也不会删除它。
 
 ## 表与事务
 
@@ -32,7 +34,6 @@ psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 -f rag/src/main/r
 | `rag_conversation` | `id` 主键，`(owner_id, updated_at DESC, id)` 索引 | 标题、归属、最后分配序号、列表排序 |
 | `rag_chat_turn` | `(conversation_id, seq)` 主键，`task_id` 唯一，已完成且有正文的部分索引 | 一行保存一轮问题和回答，按任务回写，按序号读取 |
 | `rag_conversation_summary` | `conversation_id` 主键，`last_task_id` 关联来源轮次 | 增量摘要及覆盖序号，随会话删除 |
-| `rag_user_profile` | `id` 主键，`(user_id, memory_key)` 唯一 | 用户明确保存的画像，随用户物理删除 |
 
 [ConversationMapper](../../rag/src/main/java/org/puregxl/ragent/rag/conversation/mapper/ConversationMapper.java) 和 [ChatTurnMapper](../../rag/src/main/java/org/puregxl/ragent/rag/conversation/mapper/ChatTurnMapper.java) 继承 MyBatis-Plus 的 `BaseMapper`，由框架生成增删改查语句。分页复用 PostgreSQL 分页插件，短期记忆仅查询窗口内的记录，跳过总数统计。轮次表保留复合主键，实体使用唯一列 `task_id` 作为单行标识。
 
@@ -50,4 +51,4 @@ mvn -pl bootstrap -am -Dmemory.pgsql.test=true -Dtest=ConversationPgsqlIntegrati
 
 [集成测试](../../bootstrap/src/test/java/org/puregxl/ragent/bootstrap/conversation/ConversationPgsqlIntegrationTest.java) 将事务内的搜索路径设为随机新建的 schema，验证建表、读写、身份隔离、终态保护、分页及删除。Spring 在测试结束后回滚整个事务。
 
-回退前停止依赖新表的应用，优先保留数据。确认已备份且允许清除数据时，先执行 [003 回滚](../../rag/src/main/resources/db/pgsql/003_rollback_memory.sql) 删除画像和摘要。仅当需要删除所有原始会话与问答时再执行 [002 回滚](../../rag/src/main/resources/db/pgsql/002_rollback_conversation.sql)。
+回退前停止依赖新表的应用，优先保留数据。确认已备份且允许清除数据时，先执行 [003 回滚](../../rag/src/main/resources/db/pgsql/003_rollback_memory.sql) 删除会话摘要。仅当需要删除所有原始会话与问答时再执行 [002 回滚](../../rag/src/main/resources/db/pgsql/002_rollback_conversation.sql)。

@@ -62,13 +62,6 @@ export async function login(userName, password) {
 
 export const currentUser = () => json('/api/user')
 
-const profile = base + '/memory/profile'
-export const getProfile = () => json(profile)
-export const editProfile = (key, value) => json(profile + '/' + encodeURIComponent(key), {
-  method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ value }),
-})
-export const deleteProfile = key => json(profile + '/' + encodeURIComponent(key), { method: 'DELETE' })
-
 export async function logout() {
   const previous = token
   try {

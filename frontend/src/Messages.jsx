@@ -34,8 +34,6 @@ export default memo(function Messages({ turn, retry }) {
       {thinking}
     </details>}
     {answer && <div className="markdown" dangerouslySetInnerHTML={{ __html: html }} />}
-    {turn.profileUpdate === 'SAVED' && <div className="memory-result" role="status"><Check />已保存到长期记忆</div>}
-    {turn.profileUpdate === 'NOT_SAVED' && <div className="memory-result" role="status">本次未保存长期记忆，请检查内容或稍后重试。</div>}
     <div className="meta">
       {pending && !answer && !thinking && <span className="typing">正在生成…</span>}
       {!pending && <span role="status">{turn.error || states[status] || (!answer && '未收到回答')}</span>}

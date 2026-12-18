@@ -11,7 +11,7 @@
 3. 用 `TokenCounterService` 分别估算问题和正文的 Token 数。下一整轮放不下或无法估算时停止，保留最近的连续完整轮次。
 4. 排除已被本次所用摘要覆盖的轮次，再按时间正序交给 Pipeline。Pipeline 在最后追加本轮问题，再将本轮的 `deepThinking` 传给模型路由。
 
-例如最近三轮从旧到新占 100、700、500 Token。预算为 1000 时，只保留最近的 500 Token。遇到 700 Token 的一轮即停止。最新一轮自身已超预算时，本次不注入短期原文，仍可使用画像和已有摘要。
+例如最近三轮从旧到新占 100、700、500 Token。预算为 1000 时，只保留最近的 500 Token。遇到 700 Token 的一轮即停止。最新一轮自身已超预算时，本次不注入短期原文，仍可使用已有摘要。
 
 ## 配置与观测
 
@@ -41,7 +41,7 @@ rag:
 | `TIMEOUT` | SSE 超时 | 已累计的部分 | 跳过 |
 | `FAILED` | 路由、模型、读取记忆或提交任务失败 | 已累计的部分 | 跳过 |
 
-用户画像和会话摘要的预算分别配置，详见[画像](profile.md)和[摘要](summary.md)。
+[会话摘要](summary.md)单独计算预算，不占用短期原文的 3000 Token。
 
 `RagChatStream` 只拼接 `content`，`thinking` 仅转发。终态由 `ChatTask.finish()` 原子判定，存储再次限制仅更新 `GENERATING`。正常回答先保存再发 `done`，保存异常时发送 `error`。若进程崩溃或终态写入失败，数据库中可能留下 `GENERATING` 记录，后续记忆会跳过它们。
 
@@ -51,7 +51,7 @@ rag:
 
 ```bash
 RAG_TEST_PGSQL_URL="$PGSQL_URL" mvn -pl bootstrap -am -Dmemory.pgsql.test=true \
-  -Dtest='ProfileCommandTest,ShortTermMemoryTest,RagChatStreamTest,ConversationPgsqlIntegrationTest,ModulesIntegrationTest*' \
+  -Dtest='SummaryMemoryTest,ShortTermMemoryTest,RagChatStreamTest,ConversationPgsqlIntegrationTest,ModulesIntegrationTest*' \
   -Dsurefire.failIfNoSpecifiedTests=false test
 ```
 
