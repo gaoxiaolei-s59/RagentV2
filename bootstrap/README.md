@@ -1,6 +1,6 @@
 # RAgent Bootstrap 启动模块
 
-`bootstrap` 是唯一可运行的 Spring Boot 4.0.1 / Java 17 启动模块，artifactId 为 `bootstrap`。依赖方向为 `bootstrap → rag → infra → framework`，由 `rag` 提供业务代码，启动类和应用配置统一位于 `bootstrap`。当前提供模型能力接口、知识库管理接口，文档上传已接入本地 RustFS，尚未包含完整切分及向量检索流程。
+`bootstrap` 是唯一可运行的 Spring Boot 4.0.1 / Java 17 启动模块，artifactId 为 `bootstrap`。依赖方向为 `bootstrap → rag → infra → framework`，由 `rag` 提供业务代码，启动类和应用配置统一位于 `bootstrap`。当前提供模型能力接口、知识库管理接口，原文件使用 RustFS，切片预览与正式发布使用 PostgreSQL。向量化和检索尚未接入。
 
 ## 自动装配
 
@@ -126,16 +126,28 @@ mvn -pl bootstrap -am -Dtest=KnowledgeBasePgsqlIntegrationTest \
 
 测试事务自动回滚，不保留测试记录。默认构建跳过该测试，继续使用本地模拟模型测试；全量包含 PostgreSQL 验证可执行 `mvn -pl bootstrap -am -Dknowledge.pgsql.test=true clean verify`。
 
-## 文档上传（RustFS）
+## 文档管理与原文件访问
 
-现有 `KnowledgeChunkController` 的上传方法已实现，调用链为 `Controller → KnowledgeDocumentService → KnowledgeDocumentServiceImpl → RustFS / Mapper`。接口地址为：
+升级前执行 [004 建表脚本](../rag/src/main/resources/db/pgsql/004_create_chunking.sql) 和 [004 校验脚本](../rag/src/main/resources/db/pgsql/004_verify_chunking.sql)。
 
-```text
-POST /knowledge-base/{kb-id}/docs/upload
-Content-Type: multipart/form-data
-```
+`KnowledgeDocumentController` 统一处理文件接口。路径前缀为 `/knowledge-base/{kb-id}/docs`，所有请求都需要 `s-token` 请求头。路径中的 `{id}` 是上传返回的文档 ID。前端应将 ID 保留为字符串。
 
-先启动已有 Docker 容器并运行 pgsql profile 应用：
+| 方法 | 相对路径 | 操作与参数 |
+| --- | --- | --- |
+| POST | `/upload` | multipart 上传原件，参数见下方 |
+| GET | 根路径 | 分页，支持 `pageNum`、`pageSize`、`name`、`enabled`、`processStatus` |
+| GET | `/{id}` | 文档详情，包含原文件名、大小、摘要校验值和处理状态 |
+| PUT | `/{id}` | 仅修改展示名称，传入 `{"name":"新名称"}` |
+| PATCH | `/{id}/enabled` | 启用或禁用，传入 `{"enabled":false}` |
+| DELETE | `/{id}` | 逻辑删除文档和切片，保留存储中的原件 |
+| GET | `/{id}/download` | 以附件返回原始字节和上传时的文件名 |
+| GET | `/{id}/preview` | 内联返回 PDF 或 UTF-8 纯文本 |
+
+下载和预览要求知识库与文档均启用、未删除且归属匹配。文档上传成功后即可访问，无需等待解析。只传知识库和文档 ID，由后端查询 RustFS 对象，不接受客户端指定存储路径。
+
+### 上传文档
+
+先启动已有 Docker 容器并运行 pgsql profile 应用。
 
 ```bash
 docker start rustfs postgres
@@ -152,11 +164,25 @@ curl -X POST http://127.0.0.1:18080/knowledge-base/你的知识库ID/docs/upload
   -F 'chunkOverlap=100'
 ```
 
-`file` 必填；`name`、`chunkSize`、`chunkOverlap` 可选。未传名称时使用原文件名，未传切分参数时继承知识库配置。默认允许 txt、md、pdf、doc、docx、xls、xlsx、ppt、pptx、csv，限制单文件 50MB；格式支持仅表示可以保存原文件，不代表已经实现对应解析器。
+`file` 必填；`name`、`chunkSize`、`chunkOverlap` 可选。未传名称时使用原文件名，未传切分参数时继承知识库配置。默认允许 txt、md、pdf、doc、docx、xls、xlsx、ppt、pptx、csv，限制单文件 50MB。
 
-返回 `Result<KnowledgeDocumentResponse>`，包含字符串文档 ID、知识库 ID、文件信息、SHA-256、对象 key、实际切分参数及时间。上传后文档状态为 `PENDING`，本次不自动解析、切分或向量化。
+返回 `Result<KnowledgeDocumentResponse>`，包含字符串文档 ID、知识库 ID、文件信息、SHA-256、对象 key、实际切分参数及时间。上传后文档状态为 `PENDING`，手动发起切片预览，确认后异步入库。详见[切片接口与状态说明](../docs/knowledge/chunking.md)。
 
-RustFS 配置位于 `bootstrap/src/main/resources/application-pgsql.yml`：
+### 下载和在线预览
+
+```bash
+doc="http://127.0.0.1:18080/knowledge-base/${KB_ID}/docs/${DOC_ID}"
+curl -sS -D - -H "s-token: $TOKEN" "$doc/download" -o original.bin
+curl -sS -D - -H "s-token: $TOKEN" "$doc/preview" -o preview.bin
+```
+
+下载成功时返回 `application/octet-stream` 和 `Content-Disposition: attachment`。预览成功时返回 `inline`。PDF 会先检查 `%PDF-` 文件头，TXT、Markdown 和 CSV 统一按 UTF-8 纯文本展示。Office 文档暂不转换，请使用下载接口。
+
+浏览器端用带 `s-token` 的 `fetch` 请求，先检查状态和 `Content-Type`。若收到 `application/json`，按统一错误响应读取提示。文件响应可转为 Blob，使用对象 URL 预览或下载，关闭预览后释放该 URL。不要将登录令牌拼入地址。
+
+### RustFS 配置与验证
+
+RustFS 配置位于 `bootstrap/src/main/resources/application-pgsql.yml`。
 
 | 环境变量 | 本地默认值 | 用途 |
 | --- | --- | --- |

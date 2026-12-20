@@ -16,6 +16,8 @@ docker exec -i postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres -v ON_ERROR_
 docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1' \
   < rag/src/main/resources/db/pgsql/001_create_knowledge_tables.sql
 docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1' \
+  < rag/src/main/resources/db/pgsql/004_create_chunking.sql
+docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1' \
   < system/src/main/resources/db/pgsql/001_create_user.sql
 ```
 
@@ -24,6 +26,8 @@ docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d
 重复建表不删除数据，也不会自动修正不兼容的已有同名表。
 
 ## 启动与验证
+
+文档切块依赖 [004 建表脚本](004_create_chunking.sql)。已有知识库升级后请运行 [004 校验脚本](004_verify_chunking.sql)。试切、任务恢复和回退说明见[文档切块](../../../../../../docs/knowledge/chunking.md)。
 
 流式问答、会话和会话摘要还需要依次执行 [002_create_conversation.sql](002_create_conversation.sql) 和 [003_create_memory.sql](003_create_memory.sql)。初始化与回滚步骤见[会话存储文档](../../../../../../docs/memory/storage.md)。
 
