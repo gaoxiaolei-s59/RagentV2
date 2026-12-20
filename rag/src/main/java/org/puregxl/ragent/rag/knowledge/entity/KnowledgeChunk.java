@@ -1,9 +1,13 @@
 package org.puregxl.ragent.rag.knowledge.entity;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.puregxl.ragent.rag.knowledge.config.ChunkMetadataHandler;
 import org.puregxl.ragent.rag.knowledge.enums.ChunkVectorStatus;
+
+import java.util.Map;
 
 /** 文档切片；向量库以本记录 ID 关联，PostgreSQL 只保存正文和索引状态。 */
 @Data
@@ -17,10 +21,20 @@ public class KnowledgeChunk extends BaseKnowledgeEntity {
     /** 所属文档 ID，对应 knowledge_document.id。 */
     private Long documentId;
 
+    /** 切片所属的正式发布批次。旧版切片可为空。 */
+    private Long batchId;
+
+    /** 文档中的来源位置，表格等非分页文档使用 metadata 保存工作表和行号。 */
+    private Integer startPage;
+    private Integer endPage;
+    private String heading;
+    @TableField(typeHandler = ChunkMetadataHandler.class)
+    private Map<String, Object> metadata;
+
     /** 文档内从 1 开始的片段序号。 */
     private Integer chunkNo;
 
-    /** 切片正文，数据库使用 LONGTEXT 保存。 */
+    /** 切片正文，使用 PostgreSQL TEXT 保存。 */
     private String content;
 
     /** 正文的估算 Token 数，尚未计算时为 0。 */
