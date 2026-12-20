@@ -64,7 +64,7 @@ public class SummaryMemoryService {
         if (maxTokens == 0 || sequence <= 1) {
             return null;
         }
-        var row = store.find(key);
+        ConversationSummary row = store.find(key);
         return row != null && row.getLastSeq() < sequence && fits(row.getSummary()) ? row : null;
     }
 
@@ -85,7 +85,7 @@ public class SummaryMemoryService {
         try {
             // 有积压时有限追赶，写入竞争失败也会重新读取最新版本。
             for (int i = 0; i < 3 && !Thread.currentThread().isInterrupted(); i++) {
-                var batch = store.pending(key, batchSize);
+                SummaryStore.Batch batch = store.pending(key, batchSize);
                 if (batch == null || !summarize(batch)) {
                     break;
                 }
@@ -103,7 +103,7 @@ public class SummaryMemoryService {
     private boolean summarize(SummaryStore.Batch batch) {
         long started = System.nanoTime();
         String previous = batch.getPrevious() == null ? "" : batch.getPrevious().getSummary();
-        var turns = batch.getTurns().stream()
+        List<Map<String, String>> turns = batch.getTurns().stream()
                 .map(turn -> Map.of("question", turn.getQuestion(), "answer", excerpt(turn.getAnswer())))
                 .toList();
         String data = JSON.toJson(Map.of("previous", previous, "turns", turns));

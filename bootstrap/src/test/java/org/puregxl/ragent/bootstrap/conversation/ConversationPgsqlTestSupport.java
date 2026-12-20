@@ -43,7 +43,7 @@ public abstract class ConversationPgsqlTestSupport {
     }
 
     protected void script(String operation) {
-        var resource = new ClassPathResource("db/pgsql/002_" + operation + "_conversation.sql");
+        ClassPathResource resource = new ClassPathResource("db/pgsql/002_" + operation + "_conversation.sql");
         new ResourceDatabasePopulator(resource).execute(source);
     }
 }

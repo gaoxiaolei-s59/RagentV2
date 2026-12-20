@@ -1,6 +1,7 @@
 package org.puregxl.ragent.agent;
 
 import io.agentscope.core.ReActAgent;
+import io.agentscope.core.message.Msg;
 import io.agentscope.core.message.TextBlock;
 import io.agentscope.core.model.ChatResponse;
 import io.agentscope.core.model.Model;
@@ -20,8 +21,8 @@ class AgentRegistryTest {
 
     @Test
     void startsWithoutModelOrAgentDefinitions() {
-        try (var context = new AnnotationConfigApplicationContext(AgentRegistry.class)) {
-            var registry = context.getBean(AgentRegistry.class);
+        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(AgentRegistry.class)) {
+            AgentRegistry registry = context.getBean(AgentRegistry.class);
             assertThat(registry.names()).isEmpty();
             assertThatThrownBy(() -> registry.create("missing"))
                     .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("missing");
@@ -30,7 +31,7 @@ class AgentRegistryTest {
 
     @Test
     void rejectsAmbiguousNamesBeforeCreatingAgents() {
-        var definition = definition("assistant", mock(Model.class));
+        AgentDefinition definition = definition("assistant", mock(Model.class));
         assertThatThrownBy(() -> new AgentRegistry(List.of(definition, definition)))
                 .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("assistant");
         assertThatThrownBy(() -> new AgentRegistry(List.of(definition(" ", mock(Model.class)))))
@@ -45,17 +46,17 @@ class AgentRegistryTest {
         when(model.stream(any(), any(), any())).thenReturn(Flux.just(ChatResponse.builder()
                 .id("reply-1").content(List.of(TextBlock.builder().text("测试成功").build()))
                 .finishReason("stop").build()));
-        try (var context = new AnnotationConfigApplicationContext()) {
+        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext()) {
             context.registerBean(AgentDefinition.class, () -> definition("assistant", model));
             context.register(AgentRegistry.class);
             context.refresh();
-            var registry = context.getBean(AgentRegistry.class);
+            AgentRegistry registry = context.getBean(AgentRegistry.class);
             assertThat(registry.names()).containsExactly("assistant");
             verifyNoInteractions(model);
-            try (var first = registry.create("assistant"); var second = registry.create("assistant")) {
+            try (ReActAgent first = registry.create("assistant"); ReActAgent second = registry.create("assistant")) {
                 assertThat(first).isNotSameAs(second);
                 assertThat(first.getName()).isEqualTo("assistant");
-                var reply = first.call("你好").block(Duration.ofSeconds(10));
+                Msg reply = first.call("你好").block(Duration.ofSeconds(10));
                 assertThat(reply).isNotNull();
                 assertThat(reply.getTextContent()).isEqualTo("测试成功");
             }

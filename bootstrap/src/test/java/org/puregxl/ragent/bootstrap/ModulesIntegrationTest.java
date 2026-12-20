@@ -18,6 +18,7 @@ import org.puregxl.ragent.rag.conversation.mapper.ChatTurnMapper;
 import org.puregxl.ragent.rag.conversation.mapper.ConversationMapper;
 import org.puregxl.ragent.rag.conversation.model.ConversationKey;
 import org.puregxl.ragent.rag.rag.core.memory.ShortTermMemoryService;
+import org.puregxl.ragent.rag.rag.core.memory.entity.ConversationSummary;
 import org.puregxl.ragent.rag.rag.core.memory.mapper.ConversationSummaryMapper;
 import org.puregxl.ragent.rag.rag.core.memory.summary.SummaryMemoryService;
 import org.puregxl.ragent.rag.rag.core.memory.summary.SummaryStore;
@@ -38,10 +39,12 @@ import java.net.URLEncoder;
 import java.net.http.*;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -130,7 +133,7 @@ class ModulesIntegrationTest {
         assertThat(result.get("code").getAsString()).isEqualTo("0");
         assertThat(result.get("data").getAsString()).isEqualTo("answer:hello");
         assertThat(MODEL.received()).hasSize(1);
-        var request = MODEL.received().get(0);
+        LocalModelServer.Received request = MODEL.received().get(0);
         assertThat(request.path()).isEqualTo("/v1/chat/completions");
         assertThat(request.body().get("model").getAsString()).isEqualTo("primary-model");
         assertThat(request.body().getAsJsonArray("messages").get(0).getAsJsonObject().get("role").getAsString())
@@ -175,9 +178,9 @@ class ModulesIntegrationTest {
     }
 
     @Test void missingLoginRejectsChatBeforeOpeningTheStream() throws Exception {
-        var request = HttpRequest.newBuilder(uri("/rag/v3/chat?question=test"))
+        HttpRequest request = HttpRequest.newBuilder(uri("/rag/v3/chat?question=test"))
                 .header("Accept", "text/event-stream").GET().build();
-        var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
         assertThat(response.statusCode()).isEqualTo(401);
         assertThat(response.headers().firstValue("Content-Type").orElseThrow()).startsWith("application/json");
         assertThat(response.body()).contains("未登录或登录已过期").doesNotContain("event:meta");
@@ -209,14 +212,14 @@ class ModulesIntegrationTest {
         }
 
         private String login(UserDO user) throws Exception {
-            var body = new JsonObject();
+            JsonObject body = new JsonObject();
             body.addProperty("userName", user.getUsername());
             body.addProperty("password", user.getPassword());
-            var request = HttpRequest.newBuilder(uri("/auth/login"))
+            HttpRequest request = HttpRequest.newBuilder(uri("/auth/login"))
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(body.toString())).build();
-            var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
-            var result = JsonParser.parseString(response.body()).getAsJsonObject();
+            HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+            JsonObject result = JsonParser.parseString(response.body()).getAsJsonObject();
             assertThat(result.get("code").getAsString()).isEqualTo("0");
             return result.getAsJsonObject("data").get("token").getAsString();
         }
@@ -226,13 +229,14 @@ class ModulesIntegrationTest {
             assertThat(streamChat("question=remember&conversationId=" + id)).contains("event:done");
             // 会话与异步问答都使用登录时的原始用户 ID，重新登录无需转换归属标识。
             assertThat(conversations.selectById(id).getOwnerId()).isEqualTo(account.getId());
-            var logout = HttpRequest.newBuilder(uri("/auth/logout")).header("s-token", token)
+            HttpRequest logout = HttpRequest.newBuilder(uri("/auth/logout")).header("s-token", token)
                     .POST(HttpRequest.BodyPublishers.noBody()).build();
             assertThat(responseCode(logout)).isEqualTo("0");
-            var profile = HttpRequest.newBuilder(uri("/api/user")).header("s-token", token).GET();
+            HttpRequest.Builder profile = HttpRequest.newBuilder(uri("/api/user")).header("s-token", token).GET();
             assertThat(HTTP.send(profile.build(), HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(401);
             token = login(account);
-            var info = HTTP.send(profile.setHeader("s-token", token).build(), HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> info = HTTP.send(
+                profile.setHeader("s-token", token).build(), HttpResponse.BodyHandlers.ofString());
             assertThat(info.body()).contains(account.getUsername());
             assertThat(conversationRequest(token, "GET", "/" + id + "/messages", null).toString()).contains("remember");
             assertThat(conversationRequest(other, "GET", "", null).getAsJsonObject("data").get("total").getAsInt()).isZero();
@@ -270,11 +274,11 @@ class ModulesIntegrationTest {
             String id = JsonParser.parseString(meta.substring(5)).getAsJsonObject().get("conversationId").getAsString();
             assertThat(streamChat("question=all-fail&conversationId=" + id)).contains("event:error");
             assertThat(streamChat("question=followup&conversationId=" + id)).contains("event:done");
-            var requests = MODEL.received();
+            List<LocalModelServer.Received> requests = MODEL.received();
             JsonArray messages = requests.get(requests.size() - 1).body().getAsJsonArray("messages");
             assertThat(messages).isEqualTo(JsonParser.parseString("""
                 [{"role":"user","content":"first"},{"role":"assistant","content":"你好，世界"},{"role":"user","content":"followup"}]"""));
-            var history = conversationRequest(token, "GET", "/" + id + "/messages", null).getAsJsonObject("data");
+            JsonObject history = conversationRequest(token, "GET", "/" + id + "/messages", null).getAsJsonObject("data");
             assertThat(history.get("total").getAsInt()).isEqualTo(3);
             assertThat(history.getAsJsonArray("records").get(1).getAsJsonObject().get("status").getAsString())
                 .isEqualTo("FAILED");
@@ -294,9 +298,9 @@ class ModulesIntegrationTest {
         }
 
         @Test void summaryWaitsForEarlierTasksAndSkipsCancelledTurnsAndStaleVersions() {
-            var key = new ConversationKey(account.getId(), UUID.randomUUID().toString());
-            var shortTerm = new ShortTermMemoryService(store, tokenCounter, 1, 3000);
-            var summaryStore = new SummaryStore(conversations, turns, summaries, shortTerm);
+            ConversationKey key = new ConversationKey(account.getId(), UUID.randomUUID().toString());
+            ShortTermMemoryService shortTerm = new ShortTermMemoryService(store, tokenCounter, 1, 3000);
+            SummaryStore summaryStore = new SummaryStore(conversations, turns, summaries, shortTerm);
             String first = UUID.randomUUID().toString();
             store.begin(key, first, "trace", "早期未完成的问题");
             saveTurn(key, "取消轮次", ChatTurnStatus.CANCELLED);
@@ -304,13 +308,13 @@ class ModulesIntegrationTest {
             saveTurn(key, "最近一轮", ChatTurnStatus.COMPLETED);
             assertThat(summaryStore.pending(key, 8)).isNull();
             store.finish(key, first, "迟到回答", ChatTurnStatus.COMPLETED);
-            var batch = summaryStore.pending(key, 8);
+            SummaryStore.Batch batch = summaryStore.pending(key, 8);
             assertThat(batch.getTurns()).extracting(t -> t.getSeq()).containsExactly(1L, 3L);
             assertThat(summaryStore.save(batch, "第一次摘要")).isTrue();
             assertThat(summaryStore.save(batch, "迟到的旧版本")).isFalse();
             assertThat(summaryStore.find(new ConversationKey("someone-else", key.getConversationId()))).isNull();
             saveTurn(key, "下一轮", ChatTurnStatus.COMPLETED);
-            var delta = summaryStore.pending(key, 8);
+            SummaryStore.Batch delta = summaryStore.pending(key, 8);
             assertThat(delta.getTurns()).extracting(t -> t.getSeq()).containsExactly(4L);
             assertThat(summaryStore.save(delta, "增量摘要")).isTrue();
             assertThat(summaryStore.save(delta, "旧结果")).isFalse();
@@ -318,11 +322,12 @@ class ModulesIntegrationTest {
         }
 
         @Test void oversizedTurnUsesSummaryAndFailedCompressionLeavesCursorUnchanged() {
-            var key = new ConversationKey(account.getId(), UUID.randomUUID().toString());
-            var shortTerm = new ShortTermMemoryService(store, tokenCounter, 6, 1);
-            var summaryStore = new SummaryStore(conversations, turns, summaries, shortTerm);
-            var upstream = mock(LLMService.class);
-            var service = new SummaryMemoryService(summaryStore, upstream, tokenCounter, Runnable::run, 40, 8);
+            ConversationKey key = new ConversationKey(account.getId(), UUID.randomUUID().toString());
+            ShortTermMemoryService shortTerm = new ShortTermMemoryService(store, tokenCounter, 6, 1);
+            SummaryStore summaryStore = new SummaryStore(conversations, turns, summaries, shortTerm);
+            LLMService upstream = mock(LLMService.class);
+            SummaryMemoryService service = new SummaryMemoryService(
+                summaryStore, upstream, tokenCounter, Runnable::run, 40, 8);
             saveTurn(key, "一个问题", ChatTurnStatus.COMPLETED);
             when(upstream.chat(any(ChatRequest.class)))
                     .thenReturn("有效摘要").thenThrow(new IllegalStateException("模拟失败")).thenReturn("重试成功");
@@ -352,8 +357,8 @@ class ModulesIntegrationTest {
             assertThat(lastMessages().toString()).contains("round-1").doesNotContain("round-2", "分析中");
             assertThat(streamChat("question=round-8&conversationId=" + id)).contains("event:done");
             awaitSummary(id, 2);
-            var calls = MODEL.received();
-            var eighth = calls.get(calls.size() - 2).body().getAsJsonArray("messages");
+            List<LocalModelServer.Received> calls = MODEL.received();
+            JsonArray eighth = calls.get(calls.size() - 2).body().getAsJsonArray("messages");
             assertThat(eighth.toString()).contains("首轮摘要", "round-2", "round-7")
                     .containsOnlyOnce("round-8").doesNotContain("round-1", "分析中");
             assertThat(eighth.size()).isEqualTo(15);
@@ -369,14 +374,14 @@ class ModulesIntegrationTest {
 
         private void awaitSummary(String id, long seq) {
             org.awaitility.Awaitility.await().atMost(5, TimeUnit.SECONDS).untilAsserted(() -> {
-                var row = summaries.selectById(id);
+                ConversationSummary row = summaries.selectById(id);
                 assertThat(row).isNotNull();
                 assertThat(row.getLastSeq()).isEqualTo(seq);
             });
         }
 
         private JsonArray lastMessages() {
-            var requests = MODEL.received();
+            List<LocalModelServer.Received> requests = MODEL.received();
             return requests.get(requests.size() - 1).body().getAsJsonArray("messages");
         }
 
@@ -384,7 +389,7 @@ class ModulesIntegrationTest {
             String id = conversationRequest(token, "POST", "", "{\"title\":\"第一轮\"}").get("data").getAsString();
             assertThat(conversationRequest(token, "PUT", "/" + id, "{\"title\":\"已改名\"}").get("code").getAsString())
                 .isEqualTo("0");
-            var page = conversationRequest(token, "GET", "?pageNum=1&pageSize=1", null).getAsJsonObject("data");
+            JsonObject page = conversationRequest(token, "GET", "?pageNum=1&pageSize=1", null).getAsJsonObject("data");
             assertThat(page.get("total").getAsInt()).isOne();
             assertThat(page.toString()).contains("已改名", id);
             assertThat(conversationRequest(other, "GET", "/" + id + "/messages", null).get("code").getAsString())
@@ -398,19 +403,19 @@ class ModulesIntegrationTest {
 
         @Test void conversationAndHistoryExposeOnlyPublicPageFields() throws Exception {
             String id = conversationRequest(token, "POST", "", "{\"title\":\"  标题  \"}").get("data").getAsString();
-            var page = conversationRequest(token, "GET", "", null).getAsJsonObject("data");
+            JsonObject page = conversationRequest(token, "GET", "", null).getAsJsonObject("data");
             assertThat(page.keySet()).containsExactlyInAnyOrder("pageNum", "pageSize", "total", "records");
             assertThat(page.get("pageNum").getAsInt()).isOne();
             assertThat(page.get("pageSize").getAsInt()).isEqualTo(10);
-            var session = page.getAsJsonArray("records").get(0).getAsJsonObject();
+            JsonObject session = page.getAsJsonArray("records").get(0).getAsJsonObject();
             assertThat(session.keySet()).containsExactlyInAnyOrder("conversationId", "title", "updatedAt");
             assertThat(session.get("title").getAsString()).isEqualTo("标题");
 
             assertThat(streamChat("question=first&conversationId=" + id)).contains("event:done");
             String messages = "/" + id + "/messages";
-            var history = conversationRequest(token, "GET", messages + "?pageSize=1", null).getAsJsonObject("data");
+            JsonObject history = conversationRequest(token, "GET", messages + "?pageSize=1", null).getAsJsonObject("data");
             assertThat(history.get("pageSize").getAsInt()).isOne();
-            var turn = history.getAsJsonArray("records").get(0).getAsJsonObject();
+            JsonObject turn = history.getAsJsonArray("records").get(0).getAsJsonObject();
             assertThat(turn.keySet()).containsExactlyInAnyOrder("sequence", "taskId", "traceId", "question",
                     "answer", "status", "createdAt");
             assertThat(conversationRequest(token, "GET", messages + "?pageNum=0", null).get("code").getAsString())
@@ -432,10 +437,11 @@ class ModulesIntegrationTest {
         }
 
         private JsonObject call(String sessionToken, String method, String path, String json) throws Exception {
-            var body = json == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(json);
-            var request = HttpRequest.newBuilder(uri(path)).timeout(Duration.ofSeconds(5))
+            HttpRequest.BodyPublisher body = json == null
+                ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(json);
+            HttpRequest request = HttpRequest.newBuilder(uri(path)).timeout(Duration.ofSeconds(5))
                 .header("s-token", sessionToken).header("Content-Type", "application/json").method(method, body).build();
-            var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
             assertThat(response.statusCode()).isEqualTo(200);
             return JsonParser.parseString(response.body()).getAsJsonObject();
         }
@@ -451,12 +457,12 @@ class ModulesIntegrationTest {
         }
 
         private void verifyStop(String question) throws Exception {
-            var chat = HttpRequest.newBuilder(uri("/rag/v3/chat?question=" + question))
+            HttpRequest.Builder chat = HttpRequest.newBuilder(uri("/rag/v3/chat?question=" + question))
                 .timeout(Duration.ofSeconds(5)).GET();
             chat.header("s-token", token);
-            var response = HTTP.send(chat.build(), HttpResponse.BodyHandlers.ofLines());
-            try (var lines = response.body()) {
-                var events = lines.iterator();
+            HttpResponse<Stream<String>> response = HTTP.send(chat.build(), HttpResponse.BodyHandlers.ofLines());
+            try (Stream<String> lines = response.body()) {
+                Iterator<String> events = lines.iterator();
                 assertThat(events.next()).isEqualTo("event:meta");
                 JsonObject meta = JsonParser.parseString(events.next().substring("data:".length())).getAsJsonObject();
                 assertThat(meta.has("taskId")).isTrue();
@@ -469,13 +475,13 @@ class ModulesIntegrationTest {
                     assertThat(events.next()).contains("第一段");
                     assertThat(events.next()).isEmpty();
                 }
-                var stop = HttpRequest.newBuilder(uri("/rag/v3/chat/stop?taskId=" + id))
+                HttpRequest.Builder stop = HttpRequest.newBuilder(uri("/rag/v3/chat/stop?taskId=" + id))
                     .timeout(Duration.ofSeconds(3)).POST(HttpRequest.BodyPublishers.noBody());
                 stop.header("s-token", other);
                 assertThat(responseCode(stop.build())).isEqualTo("A000001");
                 assertThat(tasks.get(id)).isNotNull();
                 stop.setHeader("s-token", token);
-                var authorizedStop = stop.build();
+                HttpRequest authorizedStop = stop.build();
                 assertThat(responseCode(authorizedStop)).isEqualTo("0");
                 assertThat(events.next()).isEqualTo("event:cancelled");
                 assertThat(events.next()).contains(id, "elapsedMs");
@@ -486,7 +492,8 @@ class ModulesIntegrationTest {
                 MODEL.disconnected().get(3, TimeUnit.SECONDS);
                 assertThat(MODEL.received()).hasSize(1);
                 String conversationId = meta.get("conversationId").getAsString();
-                var history = HttpRequest.newBuilder(uri("/rag/v3/conversations/" + conversationId + "/messages"))
+                HttpRequest.Builder history = HttpRequest.newBuilder(
+                        uri("/rag/v3/conversations/" + conversationId + "/messages"))
                     .timeout(Duration.ofSeconds(3));
                 history.header("s-token", token);
                 String saved = HTTP.send(history.GET().build(), HttpResponse.BodyHandlers.ofString()).body();
@@ -498,7 +505,7 @@ class ModulesIntegrationTest {
         }
 
         private String responseCode(HttpRequest request) throws Exception {
-            var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
             assertThat(response.statusCode()).isEqualTo(200);
             return JsonParser.parseString(response.body()).getAsJsonObject().get("code").getAsString();
         }
@@ -508,9 +515,9 @@ class ModulesIntegrationTest {
         }
 
         private String chatWith(String sessionToken, String query) throws Exception {
-            var request = HttpRequest.newBuilder(uri("/rag/v3/chat?" + query))
+            HttpRequest request = HttpRequest.newBuilder(uri("/rag/v3/chat?" + query))
                 .header("s-token", sessionToken).header("Accept", "text/event-stream").timeout(Duration.ofSeconds(10)).GET().build();
-            var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
             assertThat(response.statusCode()).isEqualTo(200);
             assertThat(response.headers().firstValue("Content-Type").orElseThrow()).startsWith("text/event-stream");
             return response.body();
@@ -547,7 +554,7 @@ class ModulesIntegrationTest {
     }
 
     @Test void businessExceptionUsesFrameworkResponse() throws Exception {
-        var response = HTTP.send(HttpRequest.newBuilder(uri("/api/rag/business-error"))
+        HttpResponse<String> response = HTTP.send(HttpRequest.newBuilder(uri("/api/rag/business-error"))
             .header("s-token", authToken()).timeout(Duration.ofSeconds(10)).GET().build(), HttpResponse.BodyHandlers.ofString());
         JsonObject result = JsonParser.parseString(response.body()).getAsJsonObject();
         assertThat(result.get("code").getAsString()).isNotEqualTo("0");
@@ -563,9 +570,10 @@ class ModulesIntegrationTest {
     private URI uri(String path) { return URI.create("http://127.0.0.1:" + port + path); }
 
     private JsonObject post(String path, String json) throws Exception {
-        var request = HttpRequest.newBuilder(uri(path)).header("s-token", authToken()).timeout(Duration.ofSeconds(10))
+        HttpRequest request = HttpRequest.newBuilder(uri(path))
+            .header("s-token", authToken()).timeout(Duration.ofSeconds(10))
             .header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(json)).build();
-        var response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
         assertThat(response.statusCode()).isEqualTo(200);
         return JsonParser.parseString(response.body()).getAsJsonObject();
     }

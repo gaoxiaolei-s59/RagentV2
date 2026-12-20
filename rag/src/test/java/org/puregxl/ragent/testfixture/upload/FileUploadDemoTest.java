@@ -28,6 +28,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
@@ -127,7 +128,7 @@ class FileUploadDemoTest {
     }
 
     private List<Path> storedFiles() throws IOException {
-        try (var paths = Files.walk(uploadRoot)) {
+        try (Stream<Path> paths = Files.walk(uploadRoot)) {
             return paths.filter(Files::isRegularFile).toList();
         }
     }
@@ -186,7 +187,7 @@ class FileUploadDemoTest {
             Files.createDirectories(directory);
             MessageDigest digest = sha256();
             Path target = Files.createTempFile(directory, "upload-", "." + extension);
-            try (var input = new DigestInputStream(file.getInputStream(), digest)) {
+            try (DigestInputStream input = new DigestInputStream(file.getInputStream(), digest)) {
                 // 流式写入，替换的仅是上一步由本次请求创建的空文件。
                 Files.copy(input, target, StandardCopyOption.REPLACE_EXISTING);
             } catch (IOException exception) {

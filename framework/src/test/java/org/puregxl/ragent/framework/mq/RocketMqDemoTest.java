@@ -8,6 +8,7 @@ import org.apache.rocketmq.client.producer.SendResult;
 import org.apache.rocketmq.client.producer.SendStatus;
 import org.apache.rocketmq.common.consumer.ConsumeFromWhere;
 import org.apache.rocketmq.common.message.Message;
+import org.apache.rocketmq.common.message.MessageExt;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
@@ -63,7 +64,7 @@ class RocketMqDemoTest {
             // 1. 订阅 Topic 和 Tag，注册消费回调。
             consumer.subscribe(TOPIC, TAG);
             consumer.registerMessageListener((MessageListenerConcurrently) (messages, context) -> {
-                for (var message : messages) {
+                for (MessageExt message : messages) {
                     // 同一个演示 Topic 可能留有历史消息，只记录本次发送的 Key。
                     if (messageKey.equals(message.getKeys())) {
                         String content = new String(message.getBody(), StandardCharsets.UTF_8);

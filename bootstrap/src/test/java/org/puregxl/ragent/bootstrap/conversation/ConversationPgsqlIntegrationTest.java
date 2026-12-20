@@ -20,8 +20,8 @@ class ConversationPgsqlIntegrationTest extends ConversationPgsqlTestSupport {
 
     @Test
     void duplicateCreationCannotTakeOverOrInvalidateTheExistingConversation() {
-        var key = new ConversationKey("1", "shared");
-        var other = new ConversationKey("2", "shared");
+        ConversationKey key = new ConversationKey("1", "shared");
+        ConversationKey other = new ConversationKey("2", "shared");
         store.create(key, "原会话");
         assertThatThrownBy(() -> store.create(other, "另一个会话")).isInstanceOf(ClientException.class);
         assertThat(store.begin(key, "one", "trace", "第一问")).isOne();
@@ -30,8 +30,8 @@ class ConversationPgsqlIntegrationTest extends ConversationPgsqlTestSupport {
 
     @Test
     void anotherOwnerCannotReadWriteOrDeleteTurns() {
-        var key = new ConversationKey("1", "shared");
-        var other = new ConversationKey("2", "shared");
+        ConversationKey key = new ConversationKey("1", "shared");
+        ConversationKey other = new ConversationKey("2", "shared");
         store.begin(key, "one", "trace", "第一问");
         store.finish(other, "one", "越权回答", ChatTurnStatus.COMPLETED);
         assertThat(store.history(key, new ConversationPageRequest(1, 1)).getRecords().get(0).getStatus()).isEqualTo(ChatTurnStatus.GENERATING);
@@ -45,7 +45,7 @@ class ConversationPgsqlIntegrationTest extends ConversationPgsqlTestSupport {
 
     @Test
     void recentUsesStrictSequenceBoundaryAndLimitsCompletedTurns() {
-        var key = new ConversationKey("1", "window");
+        ConversationKey key = new ConversationKey("1", "window");
         for (int i = 1; i <= 4; i++) {
             assertThat(store.begin(key, "task" + i, "trace" + i, "问题" + i)).isEqualTo(i);
             store.finish(key, "task" + i, "回答" + i, ChatTurnStatus.COMPLETED);
@@ -56,9 +56,9 @@ class ConversationPgsqlIntegrationTest extends ConversationPgsqlTestSupport {
 
     @Test
     void verifiesMigrationAndStoreInIsolatedSchema() {
-        var key = new ConversationKey("1", "conv");
-        var other = new ConversationKey("2", "conv");
-        var page = new ConversationPageRequest(1, 10);
+        ConversationKey key = new ConversationKey("1", "conv");
+        ConversationKey other = new ConversationKey("2", "conv");
+        ConversationPageRequest page = new ConversationPageRequest(1, 10);
         store.create(key, "新会话");
         store.rename(key, "已改名");
         assertThat(store.list(key.getOwnerId(), page).getRecords().get(0).getTitle()).isEqualTo("已改名");

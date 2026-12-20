@@ -4,6 +4,7 @@ import com.google.gson.*;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.io.UncheckedIOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -102,7 +103,7 @@ final class LocalModelServer implements AutoCloseable {
             message.addProperty("role", "assistant");
             if (messages.size() == 2 && messages.get(0).getAsJsonObject().get("content").getAsString()
                     .contains("增量压缩")) {
-                var input = JsonParser.parseString(prompt).getAsJsonObject();
+                JsonObject input = JsonParser.parseString(prompt).getAsJsonObject();
                 message.addProperty("content", input.get("previous").getAsString().isEmpty() ? "首轮摘要" : "合并摘要");
             } else {
                 message.addProperty("content", "answer:" + prompt);
@@ -119,10 +120,10 @@ final class LocalModelServer implements AutoCloseable {
 
     // 持续写 SSE 注释，验证取消确实关闭了模型 HTTP 连接。
     private void waitForCancellation(HttpExchange exchange, boolean sendFirst) throws IOException {
-        var closed = disconnected;
+        CompletableFuture<Void> closed = disconnected;
         exchange.getResponseHeaders().set("Content-Type", "text/event-stream");
         exchange.sendResponseHeaders(200, 0);
-        var output = exchange.getResponseBody();
+        OutputStream output = exchange.getResponseBody();
         if (sendFirst) {
             output.write("data: {\"choices\":[{\"delta\":{\"content\":\"第一段\"}}]}\n\n".getBytes(StandardCharsets.UTF_8));
         }

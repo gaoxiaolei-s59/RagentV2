@@ -39,11 +39,11 @@ public class WritingAgentDefinition implements AgentDefinition {
 
 ## 调用与释放
 
-在业务服务中注入 `AgentRegistry`，使用 `registry.names()` 查看已注册的名称。以下示例适用于同步调用，使用 `java.time.Duration` 设置超时。
+在业务服务中注入 `AgentRegistry`，使用 `registry.names()` 查看已注册的名称。以下同步调用示例使用 `io.agentscope.core.ReActAgent`、`io.agentscope.core.message.Msg` 和 `java.time.Duration`。
 
 ```java
-try (var agent = registry.create("writing")) {
-    var reply = agent.call("请润色这段文字。").block(Duration.ofSeconds(30));
+try (ReActAgent agent = registry.create("writing")) {
+    Msg reply = agent.call("请润色这段文字。").block(Duration.ofSeconds(30));
     return reply.getTextContent();
 }
 ```

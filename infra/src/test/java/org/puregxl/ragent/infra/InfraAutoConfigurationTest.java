@@ -1,25 +1,32 @@
 package org.puregxl.ragent.infra;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
-import org.springframework.boot.test.context.runner.ApplicationContextRunner;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Bean;
 import okhttp3.OkHttpClient;
-import org.puregxl.ragent.infra.chat.ChatClient;
-import org.puregxl.ragent.infra.model.ModelHealthStore;
+import org.junit.jupiter.api.Test;
 import org.puregxl.ragent.framework.convention.ChatRequest;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicReference;
-import static org.mockito.Mockito.*;
-import static org.mockito.ArgumentMatchers.any;
+import org.puregxl.ragent.framework.convention.RetrievedChunk;
+import org.puregxl.ragent.infra.chat.BaiLianChatClient;
+import org.puregxl.ragent.infra.chat.ChatClient;
 import org.puregxl.ragent.infra.chat.LLMService;
 import org.puregxl.ragent.infra.config.AIModelProperties;
 import org.puregxl.ragent.infra.embedding.EmbeddingService;
+import org.puregxl.ragent.infra.model.ModelHealthStore;
+import org.puregxl.ragent.infra.model.ModelTarget;
+import org.puregxl.ragent.infra.rerank.RerankClient;
 import org.puregxl.ragent.infra.rerank.RerankService;
 import org.puregxl.ragent.infra.token.TokenCounterService;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicReference;
+
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
 
 class InfraAutoConfigurationTest {
     @Configuration(proxyBeanMethods = false)
@@ -77,7 +84,7 @@ class InfraAutoConfigurationTest {
         ChatClient client = mock(ChatClient.class);
         when(client.provider()).thenReturn("test");
         when(client.chat(any(), any())).thenAnswer(invocation -> {
-            var target = invocation.getArgument(1, org.puregxl.ragent.infra.model.ModelTarget.class);
+            ModelTarget target = invocation.getArgument(1, ModelTarget.class);
             if (target.id().equals("first")) throw new IllegalStateException("模拟首选模型故障");
             return "fallback-response";
         });
@@ -108,7 +115,7 @@ class InfraAutoConfigurationTest {
 
     @Test void namedResourcesAreNotReplacedByUnrelatedPrimaryBeans() {
         new ApplicationContextRunner().withUserConfiguration(Consumer.class, UnrelatedPrimary.class).run(context -> {
-            var client = context.getBean(org.puregxl.ragent.infra.chat.BaiLianChatClient.class);
+            BaiLianChatClient client = context.getBean(BaiLianChatClient.class);
             assertThat(org.springframework.test.util.ReflectionTestUtils.getField(client, "syncHttpClient"))
                 .isSameAs(context.getBean("syncHttpClient"));
             assertThat(org.springframework.test.util.ReflectionTestUtils.getField(client, "streamingHttpClient"))
@@ -119,14 +126,14 @@ class InfraAutoConfigurationTest {
     }
 
     @Test void customProviderCanReplaceDefaultUnderAnotherBeanName() {
-        var custom = mock(org.puregxl.ragent.infra.rerank.RerankClient.class);
+        RerankClient custom = mock(RerankClient.class);
         when(custom.provider()).thenReturn("noop");
         new ApplicationContextRunner().withUserConfiguration(Consumer.class)
-            .withBean("myRerankClient", org.puregxl.ragent.infra.rerank.RerankClient.class, () -> custom)
+            .withBean("myRerankClient", RerankClient.class, () -> custom)
             .withPropertyValues("ai.rerank.candidates[0].id=noop-model", "ai.rerank.candidates[0].provider=noop")
             .run(context -> {
                 assertThat(context).hasNotFailed();
-                var chunks = java.util.List.<org.puregxl.ragent.framework.convention.RetrievedChunk>of();
+                List<RetrievedChunk> chunks = List.of();
                 when(custom.rerank(eq("query"), eq(chunks), eq(1), any())).thenReturn(chunks);
                 assertThat(context.getBean(RerankService.class).rerank("query", chunks, 1)).isSameAs(chunks);
                 verify(custom).rerank(eq("query"), eq(chunks), eq(1), any());

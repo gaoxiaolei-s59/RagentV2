@@ -25,7 +25,7 @@ public class RagChatPipeline {
 
     public StreamCancellationHandle execute(ConversationKey key, long sequence, String question,
                                             boolean deepThinking, StreamCallback callback) {
-        var messages = new ArrayList<>(memoryService.load(key, sequence));
+        ArrayList<ChatMessage> messages = new ArrayList<>(memoryService.load(key, sequence));
         if (Thread.currentThread().isInterrupted()) {
             throw new CancellationException("加载记忆期间任务已取消");
         }

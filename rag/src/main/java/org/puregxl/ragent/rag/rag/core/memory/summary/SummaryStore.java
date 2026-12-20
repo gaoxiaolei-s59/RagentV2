@@ -1,9 +1,11 @@
 package org.puregxl.ragent.rag.rag.core.memory.summary;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.PageDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.Value;
+import org.puregxl.ragent.rag.conversation.dto.response.ChatTurnResponse;
 import org.puregxl.ragent.rag.conversation.entity.ChatTurn;
 import org.puregxl.ragent.rag.conversation.entity.Conversation;
 import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
@@ -41,24 +43,24 @@ public class SummaryStore {
     /** 只压缩已退出短期窗口的轮次。遇到尚在生成的早期问题时停止，避免越过它推进游标。 */
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public Batch pending(ConversationKey key, int limit) {
-        var conversation = conversations.selectOne(Wrappers.<Conversation>lambdaQuery()
+        Conversation conversation = conversations.selectOne(Wrappers.<Conversation>lambdaQuery()
                 .eq(Conversation::getId, key.getConversationId())
                 .eq(Conversation::getOwnerId, key.getOwnerId()));
         if (conversation == null) {
             return null;
         }
         long next = conversation.getLastSeq() + 1;
-        var window = shortTerm.window(key, next);
+        List<ChatTurnResponse> window = shortTerm.window(key, next);
         long boundary = window.isEmpty() ? next : window.get(0).getSequence();
         if (boundary <= 1) {
             return null;
         }
-        var previous = find(key);
+        ConversationSummary previous = find(key);
         long covered = previous == null ? 0 : previous.getLastSeq();
         if (boundary <= covered + 1) {
             return null;
         }
-        var query = Wrappers.<ChatTurn>lambdaQuery()
+        LambdaQueryWrapper<ChatTurn> query = Wrappers.<ChatTurn>lambdaQuery()
                 .eq(ChatTurn::getConversationId, key.getConversationId())
                 .gt(ChatTurn::getSeq, covered).lt(ChatTurn::getSeq, boundary)
                 .and(q -> q.eq(ChatTurn::getStatus, ChatTurnStatus.GENERATING)
@@ -79,7 +81,7 @@ public class SummaryStore {
     public boolean save(Batch batch, String text) {
         ChatTurn last = batch.getTurns().get(batch.getTurns().size() - 1);
         ConversationKey key = batch.getKey();
-        var row = new ConversationSummary();
+        ConversationSummary row = new ConversationSummary();
         row.setConversationId(key.getConversationId());
         row.setOwnerId(key.getOwnerId());
         row.setLastSeq(last.getSeq());

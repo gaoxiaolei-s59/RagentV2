@@ -1,5 +1,6 @@
 package org.puregxl.ragent.rag.knowledge.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import lombok.RequiredArgsConstructor;
@@ -134,7 +135,7 @@ public class KnowledgeBaseServiceImpl implements KnowledgeBaseService {
      */
     @Override
     public KnowledgeBasePageResponse page(KnowledgeBasePageRequest request) {
-        var query = Wrappers.<KnowledgeBase>lambdaQuery()
+        LambdaQueryWrapper<KnowledgeBase> query = Wrappers.<KnowledgeBase>lambdaQuery()
                 .like(StringUtils.hasText(request.getName()), KnowledgeBase::getName,
                         request.getName() == null ? null : request.getName().trim())
                 .eq(request.getEnabled() != null, KnowledgeBase::getEnabled, request.getEnabled())

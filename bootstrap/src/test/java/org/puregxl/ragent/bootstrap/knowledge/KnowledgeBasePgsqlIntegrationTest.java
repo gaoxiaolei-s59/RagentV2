@@ -11,6 +11,7 @@ import org.puregxl.ragent.rag.knowledge.config.KnowledgeDataSourceConfiguration;
 import org.puregxl.ragent.rag.knowledge.controller.KnowledgeBaseController;
 import org.puregxl.ragent.rag.knowledge.dto.request.KnowledgeBasePageRequest;
 import org.puregxl.ragent.rag.knowledge.dto.request.KnowledgeBaseSaveRequest;
+import org.puregxl.ragent.rag.knowledge.dto.response.KnowledgeBaseResponse;
 import org.puregxl.ragent.rag.knowledge.service.KnowledgeBaseService;
 import org.puregxl.ragent.rag.knowledge.service.impl.KnowledgeBaseServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,7 +78,7 @@ class KnowledgeBasePgsqlIntegrationTest {
         update.setEmbeddingDimension(null);
         update.setChunkSize(600);
         service.update(id, update);
-        var result = service.detail(id);
+        KnowledgeBaseResponse result = service.detail(id);
         assertThat(result.getName()).isEqualTo("新名称");
         assertThat(result.getEnabled()).isFalse();
         assertThat(result.getDescription()).isNull();

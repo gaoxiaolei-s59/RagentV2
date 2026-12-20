@@ -41,7 +41,7 @@ public class ShortTermMemoryService {
     /** 已摘要的轮次不再以原文注入，即使短期窗口随后扩大。 */
     List<ChatMessage> loadAfter(ConversationKey key, long currentSequence, long coveredThrough) {
         List<ChatMessage> messages = new ArrayList<>();
-        for (var turn : window(key, currentSequence)) {
+        for (ChatTurnResponse turn : window(key, currentSequence)) {
             if (turn.getSequence() > coveredThrough) {
                 messages.add(ChatMessage.user(turn.getQuestion()));
                 messages.add(ChatMessage.assistant(turn.getAnswer()));
@@ -56,7 +56,7 @@ public class ShortTermMemoryService {
             return List.of();
         }
         long started = System.nanoTime();
-        var history = new ArrayDeque<ChatTurnResponse>();
+        ArrayDeque<ChatTurnResponse> history = new ArrayDeque<>();
         int remaining = maxTokens;
         // 最新轮优先，超预算时整轮截断，头插恢复原始问答顺序。
         for (ChatTurnResponse turn : store.recent(key, currentSequence, maxRounds)) {

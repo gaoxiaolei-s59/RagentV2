@@ -21,9 +21,9 @@ class ShortTermMemoryTest extends ConversationPgsqlTestSupport {
             store.begin(key, value, "trace", value);
             store.finish(key, value, "答", ChatTurnStatus.COMPLETED);
         }
-        var counter = new HeuristicTokenCounterService();
-        var rounds = new ShortTermMemoryService(store, counter, 2, 100);
-        var tokens = new ShortTermMemoryService(store, counter, 6, 5);
+        HeuristicTokenCounterService counter = new HeuristicTokenCounterService();
+        ShortTermMemoryService rounds = new ShortTermMemoryService(store, counter, 2, 100);
+        ShortTermMemoryService tokens = new ShortTermMemoryService(store, counter, 6, 5);
         assertThat(rounds.load(key, 5)).extracting(ChatMessage::getContent).containsExactly("丙", "答", "丁", "答");
         assertThat(tokens.load(key, 5)).isEqualTo(rounds.load(key, 5));
         assertThat(tokens.load(key, 3)).extracting(ChatMessage::getContent).containsExactly("甲", "答", "乙", "答");

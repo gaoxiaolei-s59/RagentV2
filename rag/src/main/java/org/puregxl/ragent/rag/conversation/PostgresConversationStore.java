@@ -69,12 +69,13 @@ public class PostgresConversationStore implements ConversationStore {
 
     @Override
     public ConversationPageResponse<ConversationResponse> list(String ownerId, ConversationPageRequest paging) {
-        var query = Wrappers.<Conversation>lambdaQuery()
+        LambdaQueryWrapper<Conversation> query = Wrappers.<Conversation>lambdaQuery()
                 .eq(Conversation::getOwnerId, ownerId)
                 .orderByDesc(Conversation::getUpdatedAt)
                 .orderByAsc(Conversation::getId);
-        var page = conversations.selectPage(new PageDTO<>(paging.getPageNum(), paging.getPageSize()), query);
-        var records = page.getRecords().stream()
+        PageDTO<Conversation> page = conversations.selectPage(
+                new PageDTO<>(paging.getPageNum(), paging.getPageSize()), query);
+        List<ConversationResponse> records = page.getRecords().stream()
                 .map(row -> new ConversationResponse(row.getId(), row.getTitle(), row.getUpdatedAt())).toList();
         return new ConversationPageResponse<>(paging.getPageNum(), paging.getPageSize(), page.getTotal(), records);
     }
@@ -100,7 +101,8 @@ public class PostgresConversationStore implements ConversationStore {
         if (!conversations.exists(owned(key))) {
             throw ConversationStore.unavailable();
         }
-        var page = turns.selectPage(new PageDTO<>(paging.getPageNum(), paging.getPageSize()), newestFirst(key));
+        PageDTO<ChatTurn> page = turns.selectPage(
+                new PageDTO<>(paging.getPageNum(), paging.getPageSize()), newestFirst(key));
         return new ConversationPageResponse<>(paging.getPageNum(), paging.getPageSize(), page.getTotal(),
                 page.getRecords().stream().map(PostgresConversationStore::toTurn).toList());
     }
@@ -157,8 +159,8 @@ public class PostgresConversationStore implements ConversationStore {
         if (limit <= 0 || !conversations.exists(owned(key))) {
             return List.of();
         }
-        var window = new PageDTO<ChatTurn>(1, limit, false);
-        var query = newestFirst(key)
+        PageDTO<ChatTurn> window = new PageDTO<ChatTurn>(1, limit, false);
+        LambdaQueryWrapper<ChatTurn> query = newestFirst(key)
                 .lt(ChatTurn::getSeq, before)
                 .eq(ChatTurn::getStatus, ChatTurnStatus.COMPLETED)
                 .ne(ChatTurn::getAnswer, "");

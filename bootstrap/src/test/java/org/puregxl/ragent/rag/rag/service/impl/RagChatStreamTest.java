@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.puregxl.ragent.bootstrap.conversation.ConversationPgsqlTestSupport;
 import org.puregxl.ragent.rag.conversation.dto.request.ConversationPageRequest;
+import org.puregxl.ragent.rag.conversation.dto.response.ChatTurnResponse;
 import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
 import org.puregxl.ragent.rag.conversation.model.ConversationKey;
 import org.puregxl.ragent.rag.rag.core.memory.MemoryService;
@@ -64,7 +65,7 @@ class RagChatStreamTest extends ConversationPgsqlTestSupport {
         task.cancel();
         stream.onContent("迟到内容");
         stream.onComplete();
-        var saved = store.history(key, new ConversationPageRequest(1, 10)).getRecords().get(0);
+        ChatTurnResponse saved = store.history(key, new ConversationPageRequest(1, 10)).getRecords().get(0);
         verifyNoInteractions(memory);
         assertThat(saved.getAnswer()).isEqualTo("已生成");
         assertThat(saved.getStatus()).isEqualTo(ChatTurnStatus.CANCELLED);
