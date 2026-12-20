@@ -8,6 +8,7 @@ import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.S3Exception;
 
+import java.io.InputStream;
 import java.nio.file.Path;
 
 /** RustFS 原文件存储；不修改桶的访问策略，不开启公开访问。 */
@@ -28,10 +29,15 @@ public class RustFsDocumentStorage implements DocumentStorage {
         }
     }
 
-    public void upload2(String key, Path file, String contentType) {
-
+    /** 读取时不创建桶，不生成对外公开的对象地址。 */
+    @Override
+    public InputStream openStream(String storageKey) {
+        try {
+            return client.getObject(builder -> builder.bucket(properties.getBucket()).key(storageKey));
+        } catch (RuntimeException exception) {
+            throw new ServiceException("RustFS原文件读取失败", exception, BaseErrorCode.SERVICE_ERROR);
+        }
     }
-
 
     @Override
     public void delete(String storageKey) {

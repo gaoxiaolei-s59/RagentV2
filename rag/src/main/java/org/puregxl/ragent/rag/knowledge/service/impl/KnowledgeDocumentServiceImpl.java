@@ -1,5 +1,6 @@
 package org.puregxl.ragent.rag.knowledge.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -20,6 +21,7 @@ import org.puregxl.ragent.rag.knowledge.entity.KnowledgeBase;
 import org.puregxl.ragent.rag.knowledge.entity.KnowledgeDocument;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeBaseMapper;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeDocumentMapper;
+import org.puregxl.ragent.rag.knowledge.service.KnowledgeDocumentFile;
 import org.puregxl.ragent.rag.knowledge.service.KnowledgeDocumentService;
 import org.puregxl.ragent.rag.knowledge.storage.DocumentStorage;
 import org.springframework.context.annotation.Profile;
@@ -30,7 +32,11 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.BufferedInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
@@ -76,7 +82,7 @@ public class KnowledgeDocumentServiceImpl implements KnowledgeDocumentService {
         }
         String filename = file.getOriginalFilename();
         if (!StringUtils.hasText(filename) || filename.length() > 512 || filename.contains("/")
-                || filename.contains("\\") || filename.indexOf('\0') >= 0) {
+                || filename.contains("\\") || filename.chars().anyMatch(Character::isISOControl)) {
             throw new ClientException("文件名不合法或超过512个字符");
         }
         int dot = filename.lastIndexOf('.');
@@ -166,9 +172,72 @@ public class KnowledgeDocumentServiceImpl implements KnowledgeDocumentService {
     }
 
     @Override
+    public KnowledgeDocumentFile download(Long knowledgeBaseId, Long documentId) {
+        KnowledgeDocument document = requireReadableDocument(knowledgeBaseId, documentId);
+        return new KnowledgeDocumentFile(document.getOriginalFilename(), document.getFileSize(),
+                MediaType.APPLICATION_OCTET_STREAM_VALUE, storage.openStream(document.getStorageKey()));
+    }
+
+    /**
+     * 预览类型由服务端限定。Markdown 和 CSV 均以纯文本返回，不执行文档中的标记。
+     */
+    @Override
+    public KnowledgeDocumentFile preview(Long knowledgeBaseId, Long documentId) {
+        KnowledgeDocument document = requireReadableDocument(knowledgeBaseId, documentId);
+        String contentType = switch (document.getFileExtension()) {
+            case "pdf" -> MediaType.APPLICATION_PDF_VALUE;
+            case "txt", "md", "csv" -> "text/plain;charset=UTF-8";
+            default -> throw new ClientException("该文件类型暂不支持在线预览，请下载原文件");
+        };
+        InputStream input = storage.openStream(document.getStorageKey());
+        if (MediaType.APPLICATION_PDF_VALUE.equals(contentType)) {
+            input = checkPdfHeader(input);
+        }
+        return new KnowledgeDocumentFile(document.getOriginalFilename(), document.getFileSize(), contentType, input);
+    }
+
+    /**
+     * 先验证归属和启用状态，再访问对象存储。传输文件期间不持有数据库事务。
+     */
+    private KnowledgeDocument requireReadableDocument(Long knowledgeBaseId, Long documentId) {
+        KnowledgeBase base = requireManagementBase(knowledgeBaseId, false);
+        KnowledgeDocument document = requireDocument(knowledgeBaseId, documentId);
+        if (!Boolean.TRUE.equals(base.getEnabled()) || !Boolean.TRUE.equals(document.getEnabled())) {
+            throw new ClientException("知识库或文档已禁用，无法读取原文件");
+        }
+        return document;
+    }
+
+    /**
+     * 预读 PDF 文件头后复位，确保客户端仍从第一个字节开始接收。校验失败时在本层关闭流。
+     */
+    private InputStream checkPdfHeader(InputStream input) {
+        BufferedInputStream buffered = new BufferedInputStream(input);
+        buffered.mark(5);
+        try {
+            String header = new String(buffered.readNBytes(5), StandardCharsets.US_ASCII);
+            if (!"%PDF-".equals(header)) {
+                throw new ClientException("文件头与 PDF 格式不符，请下载原文件");
+            }
+            buffered.reset();
+            return buffered;
+        } catch (IOException | RuntimeException failure) {
+            try {
+                buffered.close();
+            } catch (IOException closeFailure) {
+                failure.addSuppressed(closeFailure);
+            }
+            if (failure instanceof ClientException invalid) {
+                throw invalid;
+            }
+            throw new ServiceException("读取 PDF 文件头失败", failure, BaseErrorCode.SERVICE_ERROR);
+        }
+    }
+
+    @Override
     public KnowledgeDocumentPageResponse page(Long knowledgeBaseId, KnowledgeDocumentPageRequest request) {
         requireManagementBase(knowledgeBaseId, false);
-        var query = Wrappers.<KnowledgeDocument>lambdaQuery()
+        LambdaQueryWrapper<KnowledgeDocument> query = Wrappers.<KnowledgeDocument>lambdaQuery()
                 .eq(KnowledgeDocument::getKnowledgeBaseId, knowledgeBaseId)
                 .like(StringUtils.hasText(request.getName()), KnowledgeDocument::getName,
                         request.getName() == null ? null : request.getName().trim())
@@ -293,7 +362,7 @@ public class KnowledgeDocumentServiceImpl implements KnowledgeDocumentService {
         } catch (NoSuchAlgorithmException exception) {
             throw new IllegalStateException("当前JDK不支持SHA-256", exception);
         }
-        try (var input = file.getInputStream(); var output = Files.newOutputStream(target)) {
+        try (InputStream input = file.getInputStream(); OutputStream output = Files.newOutputStream(target)) {
             byte[] buffer = new byte[8192];
             long count = 0;
             int length;
