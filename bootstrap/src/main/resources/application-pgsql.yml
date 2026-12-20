@@ -11,6 +11,10 @@ spring:
 
 # 本地 Docker RustFS 默认账号；实际环境通过环境变量提供凭据。
 knowledge:
+  chunk:
+    # 已确认的任务会保留到发布完成，过期清理仅处理未确认快照和终态快照。
+    preview-hours: ${CHUNK_PREVIEW_HOURS:24}
+    worker-enabled: ${CHUNK_WORKER_ENABLED:true}
   storage:
     endpoint: ${RUSTFS_ENDPOINT:http://127.0.0.1:9000}
     access-key: ${RUSTFS_ACCESS_KEY:rustfsadmin}

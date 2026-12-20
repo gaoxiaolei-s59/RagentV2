@@ -8,7 +8,7 @@ import org.puregxl.ragent.framework.config.DataBaseConfiguration;
 import org.puregxl.ragent.framework.web.GlobalExceptionHandler;
 import org.puregxl.ragent.rag.knowledge.config.KnowledgeDataSourceConfiguration;
 import org.puregxl.ragent.rag.knowledge.config.KnowledgeStorageProperties;
-import org.puregxl.ragent.rag.knowledge.controller.KnowledgeChunkController;
+import org.puregxl.ragent.rag.knowledge.controller.KnowledgeDocumentController;
 import org.puregxl.ragent.rag.knowledge.entity.KnowledgeBase;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeBaseMapper;
 import org.puregxl.ragent.rag.knowledge.service.KnowledgeDocumentService;
@@ -66,7 +66,7 @@ class KnowledgeDocumentManagementPgsqlIntegrationTest {
         other.setName("另一个测试库"); baseMapper.insert(other); otherBaseId = other.getId();
         documentId = insertDocument(baseId, "原名称", true);
         path = "/knowledge-base/" + baseId + "/docs";
-        mvc = MockMvcBuilders.standaloneSetup(new KnowledgeChunkController(service))
+        mvc = MockMvcBuilders.standaloneSetup(new KnowledgeDocumentController(service))
                 .setControllerAdvice(new GlobalExceptionHandler()).build();
     }
 
@@ -106,6 +106,9 @@ class KnowledgeDocumentManagementPgsqlIntegrationTest {
     @Test void rejectsOperationsThroughAnotherBase() throws Exception {
         String foreignPath = "/knowledge-base/" + otherBaseId + "/docs/" + documentId;
         mvc.perform(get(foreignPath)).andExpect(jsonPath("$.code").value("A000001"));
+        mvc.perform(get(foreignPath + "/download")).andExpect(jsonPath("$.code").value("A000001"));
+        mvc.perform(get(foreignPath + "/preview")).andExpect(jsonPath("$.code").value("A000001"));
+        verifyNoInteractions(storage);
         mvc.perform(put(foreignPath).contentType("application/json").content("{\"name\":\"错误修改\"}"))
                 .andExpect(jsonPath("$.code").value("A000001"));
         mvc.perform(patch(foreignPath + "/enabled").contentType("application/json").content("{\"enabled\":false}"))
@@ -141,6 +144,8 @@ class KnowledgeDocumentManagementPgsqlIntegrationTest {
         assertThat(jdbc.queryForObject("SELECT del_flag FROM knowledge_chunk WHERE id=?", Integer.class, chunkId)).isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT del_flag FROM knowledge_chunk WHERE id=?", Integer.class, otherChunk)).isZero();
         mvc.perform(get(path + "/" + documentId)).andExpect(jsonPath("$.code").value("A000001"));
+        mvc.perform(get(path + "/" + documentId + "/download")).andExpect(jsonPath("$.code").value("A000001"));
+        mvc.perform(get(path + "/" + documentId + "/preview")).andExpect(jsonPath("$.code").value("A000001"));
         mvc.perform(get(path)).andExpect(jsonPath("$.data.total").value(1));
         verifyNoInteractions(storage);
     }

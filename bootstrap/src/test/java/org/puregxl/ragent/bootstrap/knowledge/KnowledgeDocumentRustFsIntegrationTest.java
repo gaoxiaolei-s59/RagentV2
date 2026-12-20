@@ -1,5 +1,7 @@
 package org.puregxl.ragent.bootstrap.knowledge;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -9,9 +11,11 @@ import org.puregxl.ragent.framework.web.GlobalExceptionHandler;
 import org.puregxl.ragent.rag.knowledge.config.KnowledgeDataSourceConfiguration;
 import org.puregxl.ragent.rag.knowledge.config.KnowledgeStorageConfiguration;
 import org.puregxl.ragent.rag.knowledge.config.KnowledgeStorageProperties;
-import org.puregxl.ragent.rag.knowledge.controller.KnowledgeChunkController;
+import org.puregxl.ragent.rag.knowledge.controller.KnowledgeDocumentController;
 import org.puregxl.ragent.rag.knowledge.dto.request.KnowledgeDocumentUploadRequest;
+import org.puregxl.ragent.rag.knowledge.dto.response.KnowledgeDocumentResponse;
 import org.puregxl.ragent.rag.knowledge.entity.KnowledgeBase;
+import org.puregxl.ragent.rag.knowledge.entity.KnowledgeDocument;
 import org.puregxl.ragent.rag.knowledge.enums.DocumentProcessStatus;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeBaseMapper;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeDocumentMapper;
@@ -33,6 +37,7 @@ import javax.sql.DataSource;
 import java.nio.charset.StandardCharsets;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -71,7 +76,7 @@ class KnowledgeDocumentRustFsIntegrationTest {
         base.setName("RustFS上传联调临时库");
         baseMapper.insert(base);
         knowledgeBaseId = base.getId();
-        mvc = MockMvcBuilders.standaloneSetup(new KnowledgeChunkController(service))
+        mvc = MockMvcBuilders.standaloneSetup(new KnowledgeDocumentController(service))
                 .setControllerAdvice(new GlobalExceptionHandler()).build();
     }
 
@@ -94,7 +99,7 @@ class KnowledgeDocumentRustFsIntegrationTest {
     @Test
     void uploadsThroughControllerAndReadsBackSameBytesFromRustFs() throws Exception {
         byte[] content = "你好，RustFS 文件上传🙂".getBytes(StandardCharsets.UTF_8);
-        var response = mvc.perform(multipart("/knowledge-base/{id}/docs/upload", knowledgeBaseId)
+        String response = mvc.perform(multipart("/knowledge-base/{id}/docs/upload", knowledgeBaseId)
                         .file(new MockMultipartFile("file", "example.txt", "text/plain", content))
                         .param("name", "联调文档").param("chunkSize", "500").param("chunkOverlap", "50"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.code").value("0"))
@@ -104,21 +109,28 @@ class KnowledgeDocumentRustFsIntegrationTest {
                 .andExpect(jsonPath("$.data.processStatus").value("PENDING"))
                 .andExpect(jsonPath("$.data.createTime").exists())
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
-        var data = com.google.gson.JsonParser.parseString(response).getAsJsonObject().getAsJsonObject("data");
-        var document = documentMapper.selectById(Long.valueOf(data.get("id").getAsString()));
+        JsonObject data = JsonParser.parseString(response).getAsJsonObject().getAsJsonObject("data");
+        KnowledgeDocument document = documentMapper.selectById(Long.valueOf(data.get("id").getAsString()));
         assertThat(document.getName()).isEqualTo("联调文档");
         assertThat(document.getProcessStatus()).isEqualTo(DocumentProcessStatus.PENDING);
         assertThat(document.getFileSize()).isEqualTo(content.length);
         assertThat(document.getSha256()).hasSize(64);
         assertThat(readObject(document.getStorageKey())).isEqualTo(content);
+        String path = "/knowledge-base/" + knowledgeBaseId + "/docs/" + document.getId();
+        mvc.perform(get(path + "/download"))
+                .andExpect(content().contentType("application/octet-stream"))
+                .andExpect(content().bytes(content));
+        mvc.perform(get(path + "/preview"))
+                .andExpect(content().contentType("text/plain;charset=UTF-8"))
+                .andExpect(content().bytes(content));
     }
 
     @Test
     void sameFilenameCreatesIndependentDocumentsAndObjects() {
-        var request = new KnowledgeDocumentUploadRequest();
-        var first = service.uploadKnowledgeDocument(knowledgeBaseId, request,
+        KnowledgeDocumentUploadRequest request = new KnowledgeDocumentUploadRequest();
+        KnowledgeDocumentResponse first = service.uploadKnowledgeDocument(knowledgeBaseId, request,
                 new MockMultipartFile("file", "same.md", "text/markdown", "first".getBytes(StandardCharsets.UTF_8)));
-        var second = service.uploadKnowledgeDocument(knowledgeBaseId, request,
+        KnowledgeDocumentResponse second = service.uploadKnowledgeDocument(knowledgeBaseId, request,
                 new MockMultipartFile("file", "same.md", "text/markdown", "second".getBytes(StandardCharsets.UTF_8)));
         assertThat(first.getId()).isNotEqualTo(second.getId());
         assertThat(first.getStorageKey()).isNotEqualTo(second.getStorageKey());
