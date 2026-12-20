@@ -1,17 +1,20 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Moon, PanelLeftOpen, SquarePen, Sun } from 'lucide-react'
+import { Library, Moon, PanelLeftOpen, SquarePen, Sun } from 'lucide-react'
 import Sidebar, { Dialog } from './Sidebar'
 import Composer from './Composer'
 import Messages from './Messages'
 import AuthGate from './AuthGate'
 import * as api from './api'
 import './style.css'
+import Knowledge from './Knowledge.jsx'
 
 const small = window.matchMedia('(max-width: 760px)')
+const knowledgeRoute = () => location.hash.match(/^#knowledge(?:\/(\d+)(?:\/(\d+))?)?$/)
 
 function App({ user, logout }) {
   const [sidebar, setSidebar] = useState(!small.matches)
+  const [route, setRoute] = useState(knowledgeRoute)
   const [dark, setDark] = useState(localStorage.getItem('theme') === 'dark')
   const [help, setHelp] = useState(false)
   const [refresh, setRefresh] = useState(0)
@@ -32,9 +35,15 @@ function App({ user, logout }) {
 
   useEffect(() => {
     const resize = () => setSidebar(!small.matches)
+    const navigate = () => {
+      setRoute(knowledgeRoute())
+      if (small.matches) setSidebar(false)
+    }
+    window.addEventListener('hashchange', navigate)
     small.addEventListener('change', resize)
     return () => {
       small.removeEventListener('change', resize)
+      window.removeEventListener('hashchange', navigate)
       request.current?.abort()
       active.current?.controller.abort()
     }
@@ -77,6 +86,7 @@ function App({ user, logout }) {
 
   function select(item) {
     if (active.current) return
+    if (route) location.hash = ''
     request.current?.abort()
     setLoading(false)
     setSession(item)
@@ -149,23 +159,33 @@ function App({ user, logout }) {
     }
   }
 
+  const openLibrary = () => {
+    location.hash = 'knowledge'
+    if (small.matches) setSidebar(false)
+  }
+  const theme = <button className="icon" title="切换主题" aria-label="切换主题" onClick={() => {
+    setDark(!dark)
+    localStorage.setItem('theme', dark ? 'light' : 'dark')
+  }}>{dark ? <Sun /> : <Moon />}</button>
+  const expand = !sidebar && <button className="icon" title="展开侧栏" aria-label="展开侧栏" onClick={() => setSidebar(true)}>
+    <PanelLeftOpen /></button>
   return <div className={'app' + (dark ? ' dark' : '') + (sidebar ? ' expanded' : '')}>
     <Sidebar user={user} logout={logout} current={session?.conversationId} disabled={streaming} select={select}
+      library={Boolean(route)} openLibrary={openLibrary}
       hide={() => setSidebar(false)} refresh={refresh} help={() => setHelp(true)}
       onRename={title => setSession({ ...session, title })} />
     {sidebar && <button className="scrim" aria-label="关闭侧栏" onClick={() => setSidebar(false)} />}
-    <main className={welcome ? 'welcome' : 'chat'}>
+    {route && <Knowledge key={route[0]} kb={route[1]} doc={route[2]} user={user} expand={expand} theme={theme} />}
+    <main className={welcome ? 'welcome' : 'chat'} hidden={Boolean(route)}>
       <header className="row">
-        {!sidebar && <button className="icon" title="展开侧栏" aria-label="展开侧栏" onClick={() => setSidebar(true)}>
-          <PanelLeftOpen /></button>}
+        {expand}
         {!welcome && <strong>{session?.title || '新对话'}</strong>}
         <div className="tools">
+          {!sidebar && <button className="icon" title="知识库" aria-label="知识库" disabled={streaming}
+            onClick={openLibrary}><Library /></button>}
           {!sidebar && <button className="icon" title="新建对话" aria-label="新建对话" disabled={streaming}
             onClick={() => select(null)}><SquarePen /></button>}
-          <button className="icon" title="切换主题" aria-label="切换主题" onClick={() => {
-            setDark(!dark)
-            localStorage.setItem('theme', dark ? 'light' : 'dark')
-          }}>{dark ? <Sun /> : <Moon />}</button>
+          {theme}
         </div>
       </header>
       {!welcome && <div className="transcript" ref={transcript} onScroll={e => {

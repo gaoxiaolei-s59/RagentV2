@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CircleHelp, LogOut, MessageSquare, MessagesSquare, PanelLeftClose, Pencil, Plus,
+import { CircleHelp, Library, LogOut, MessageSquare, MessagesSquare, PanelLeftClose, Pencil, Plus,
   Search, Trash2, UserRound, X } from 'lucide-react'
 import * as api from './api'
 
@@ -22,7 +22,7 @@ export function Dialog({ title, close, children }) {
   </dialog>
 }
 
-export default function Sidebar({ user, logout, current, disabled, select, hide, refresh, onRename, help }) {
+export default function Sidebar({ user, logout, current, disabled, select, hide, refresh, onRename, help, library, openLibrary }) {
   const [list, setList] = useState([])
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(true)
@@ -93,6 +93,8 @@ export default function Sidebar({ user, logout, current, disabled, select, hide,
     <button className="new" disabled={disabled} onClick={() => { setQuery(''); select(null) }}>
       <Plus />新建对话
     </button>
+    <button className="library-link" aria-current={library ? 'page' : undefined}
+      disabled={disabled} onClick={openLibrary}><Library />知识库</button>
     <label className="search">
       <Search />
       <input type="search" placeholder="搜索对话" aria-label="搜索对话" value={query}
@@ -105,7 +107,7 @@ export default function Sidebar({ user, logout, current, disabled, select, hide,
           {loading ? '正在加载…' : query ? '没有匹配的对话' : '暂无历史对话'}
         </div>}
       {filtered.map(item => <div key={item.conversationId}
-        className={'session' + (item.conversationId === current ? ' selected' : '')}>
+        className={'session' + (!library && item.conversationId === current ? ' selected' : '')}>
         <button disabled={disabled} className="open" title={item.title} onClick={() => select(item)}>
           <MessageSquare /><span>{item.title}</span>
         </button>

@@ -19,7 +19,7 @@ function clearSession() {
   globalThis.sessionStorage?.removeItem(storageKey)
 }
 
-async function request(url, options = {}) {
+export async function request(url, options = {}) {
   const headers = new Headers(options.headers)
   const sentToken = url === '/auth/login' ? null : token
   if (sentToken) headers.set('s-token', sentToken)
@@ -38,7 +38,7 @@ async function request(url, options = {}) {
   return response
 }
 
-async function readResult(response) {
+export async function readResult(response) {
   const result = await response.json().catch(() => null)
   if (!response.ok || String(result?.code) !== '0') {
     throw new Error(result?.message || '请求失败，请检查后端连接')
@@ -46,7 +46,7 @@ async function readResult(response) {
   return result.data
 }
 
-function json(url, options) {
+export function json(url, options) {
   return request(url, { signal: AbortSignal.timeout(15000), ...options }).then(readResult)
 }
 

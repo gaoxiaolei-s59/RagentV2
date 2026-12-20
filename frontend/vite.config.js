@@ -13,6 +13,7 @@ export default defineConfig({
     proxy: {
       '/auth/': backend,
       '/api/user': backend,
+      '/knowledge-base': backend,
       '/rag/v3/': backend,
     },
   },
