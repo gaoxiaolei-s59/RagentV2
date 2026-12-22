@@ -17,6 +17,8 @@ docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d
   < rag/src/main/resources/db/pgsql/001_create_knowledge_tables.sql
 docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1' \
   < rag/src/main/resources/db/pgsql/004_create_chunking.sql
+docker exec -i postgres psql -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 \
+  < rag/src/main/resources/db/pgsql/005_async_chunking.sql
 docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1' \
   < system/src/main/resources/db/pgsql/001_create_user.sql
 ```
@@ -27,7 +29,7 @@ docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d
 
 ## 启动与验证
 
-文档切块依赖 [004 建表脚本](004_create_chunking.sql)。已有知识库升级后请运行 [004 校验脚本](004_verify_chunking.sql)。试切、任务恢复和回退说明见[文档切块](../../../../../../docs/knowledge/chunking.md)。
+文档切块依赖 [004 建表脚本](004_create_chunking.sql)。异步切分和向量化需要 [005 迁移](005_async_chunking.sql) 和 [005 校验](005_verify_async_chunking.sql)。普通消息投递复用任务表，执行 [007 迁移](007_chunk_delivery.sql) 和 [007 校验](007_verify_chunk_delivery.sql)。脚本自动回填旧任务的投递状态，无配置表 DML。新部署跳过 006。试切、任务恢复和回退说明见[文档切块](../../../../../../docs/knowledge/chunking.md)。
 
 流式问答、会话和会话摘要还需要依次执行 [002_create_conversation.sql](002_create_conversation.sql) 和 [003_create_memory.sql](003_create_memory.sql)。初始化与回滚步骤见[会话存储文档](../../../../../../docs/memory/storage.md)。
 
@@ -45,7 +47,7 @@ java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=p
 
 在目标数据库执行 `001_verify_knowledge_tables.sql`，核验四张表的字段、默认值、索引和 pgvector 运算。
 `PgvectorIntegrationTest` 使用事务内临时三维向量表验证余弦距离与 HNSW 建索引；不创建永久向量业务表。
-向量生成、真实维度、模型与 chunk 对应关系及检索接口由后续功能实现，此次不固定维度。
+业务向量保存在预览表和正式切片表的 `embedding vector(4096)` 字段。聊天检索和近似向量索引未启用。
 
 ## 数据库变更审计
 
