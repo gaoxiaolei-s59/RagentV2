@@ -23,6 +23,7 @@ ai:
       api-key: ${SILICONFLOW_API_KEY:}
       endpoints:
         chat: /v1/chat/completions
+        embedding: /v1/embeddings
     ollama:
       url: ${OLLAMA_BASE_URL:http://localhost:11434}
       endpoints:
@@ -47,11 +48,16 @@ ai:
         priority: 30
         supports-thinking: ${OLLAMA_SUPPORTS_THINKING:true}
   embedding:
-    default-model: local-embedding
+    default-model: qwen3-vl-embedding-8b
     candidates:
+      - id: qwen3-vl-embedding-8b
+        provider: siliconflow
+        model: Qwen/Qwen3-VL-Embedding-8B
+        priority: 10
       - id: local-embedding
         provider: ollama
         model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+        priority: 20
   rerank:
     default-model: passthrough
     candidates:

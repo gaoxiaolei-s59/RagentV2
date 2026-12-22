@@ -63,8 +63,20 @@ final class LocalModelServer implements AutoCloseable {
                 for (int i = 0; i < input.size(); i++) {
                     JsonObject item = new JsonObject();
                     item.addProperty("index", i);
-                    item.add("embedding", JsonParser.parseString("[0.1,0.2,0.3]"));
+                    if ("Qwen/Qwen3-VL-Embedding-8B".equals(body.get("model").getAsString())) {
+                        JsonArray vector = new JsonArray();
+                        for (int j = 0; j < 4096; j++) {
+                            vector.add(i + 0.25f);
+                        }
+                        item.add("embedding", vector);
+                    } else {
+                        item.add("embedding", JsonParser.parseString("[0.1,0.2,0.3]"));
+                    }
                     data.add(item);
+                }
+                // 验证发布时按照 index 关联切片，不能依赖模型返回数组的顺序。
+                if ("Qwen/Qwen3-VL-Embedding-8B".equals(body.get("model").getAsString()) && data.size() == 2) {
+                    data.add(data.remove(0));
                 }
                 JsonObject response = new JsonObject();
                 response.add("data", data);

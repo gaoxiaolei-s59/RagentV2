@@ -128,7 +128,9 @@ public abstract class AbstractOpenAIStyleEmbeddingClient implements EmbeddingCli
             inputArray.add(text);
         }
         body.add("input", inputArray);
-        body.addProperty("dimensions", target.candidate().getDimension());
+        if (target.candidate().getDimension() != null) {
+            body.addProperty("dimensions", target.candidate().getDimension());
+        }
         customizeRequestBody(body, target);
 
         Request.Builder requestBuilder = new Request.Builder()
@@ -173,9 +175,20 @@ public abstract class AbstractOpenAIStyleEmbeddingClient implements EmbeddingCli
                     ModelClientErrorType.INVALID_RESPONSE, null);
         }
 
-        List<List<Float>> results = new ArrayList<>(data.size());
-        for (JsonElement el : data) {
-            JsonObject obj = el.getAsJsonObject();
+        if (data.size() != texts.size()) {
+            throw new ModelClientException(provider() + " embedding 响应数量与输入不一致",
+                    ModelClientErrorType.INVALID_RESPONSE, null);
+        }
+        // 有 index 时以输入序号为准。兼容全部省略 index、按输入顺序返回的服务。
+        boolean indexed = data.get(0).getAsJsonObject().has("index");
+        List<List<Float>> results = new ArrayList<>(Collections.nCopies(data.size(), null));
+        for (int i = 0; i < data.size(); i++) {
+            JsonObject obj = data.get(i).getAsJsonObject();
+            int index = obj.has("index") ? obj.get("index").getAsInt() : i;
+            if (indexed != obj.has("index") || index < 0 || index >= data.size() || results.get(index) != null) {
+                throw new ModelClientException(provider() + " embedding 响应序号异常",
+                        ModelClientErrorType.INVALID_RESPONSE, null);
+            }
             JsonArray emb = obj.getAsJsonArray("embedding");
             if (emb == null || emb.isEmpty()) {
                 throw new ModelClientException(
@@ -186,7 +199,7 @@ public abstract class AbstractOpenAIStyleEmbeddingClient implements EmbeddingCli
             for (JsonElement v : emb) {
                 vector.add(v.getAsFloat());
             }
-            results.add(vector);
+            results.set(index, vector);
         }
 
         return results;
