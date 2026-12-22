@@ -55,3 +55,11 @@ test('非表格隐藏 TABLE，过期或与当前参数不一致的快照不能�
   }
   assert.equal(canConfirm({ ...snapshot, expiresAt: '2000-01-01T00:00:00Z' }, options), false)
 })
+
+test('切分和入库期间持续轮询，预览、成功与两类失败均停止', async () => {
+  const { isChunkRunning, chunkStage } = await import('../src/knowledge.js')
+  for (const status of ['QUEUED','SPLITTING','PENDING','PROCESSING']) assert.equal(isChunkRunning(status), true)
+  for (const status of ['PREVIEW','READY','FAILED','SPLIT_FAILED']) assert.equal(isChunkRunning(status), false)
+  assert.match(chunkStage({status:'PROCESSING', embedded:12, total:42}), /向量化.*12.*42/)
+  assert.match(chunkStage({status:'PROCESSING', embedded:42, total:42}), /入库/)
+})

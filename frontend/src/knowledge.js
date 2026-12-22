@@ -42,6 +42,25 @@ export const knowledge = {
   retry: (doc, id) => json(doc + '/chunks/tasks/' + id + '/retry', { method: 'POST' }),
 }
 
+export function isChunkRunning(status) {
+  return ['QUEUED', 'SPLITTING', 'PENDING', 'PROCESSING'].includes(status)
+}
+
+export function chunkStage(task) {
+  if (task?.errorMessage && isChunkRunning(task.status)) return task.errorMessage
+  switch (task?.status) {
+    case 'QUEUED': return '切分任务已排队'
+    case 'SPLITTING': return task.progress >= 75 ? '正在保存切分结果' : '正在解析并切分文档'
+    case 'PENDING': return '入库任务已排队'
+    case 'PROCESSING':
+      return task.total && task.embedded < task.total
+        ? '正在向量化 · ' + task.embedded + ' / ' + task.total + ' 块'
+        : '正在入库'
+    case 'PREVIEW': return '切分完成，正在读取预览'
+    default: return '正在同步任务'
+  }
+}
+
 export function canConfirm(snapshot, options) {
   return Boolean(snapshot?.previewId && new Date(snapshot.expiresAt).getTime() > Date.now()
     && ['strategy', 'chunkSize', 'chunkOverlap', 'cleanText'].every(key => snapshot[key] === options[key]))

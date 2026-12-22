@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, ChevronUp, Download, Eye, Layers, LoaderCircle, RefreshCw, SlidersHorizontal } from 'lucide-react'
 import { Dialog } from './Sidebar'
 import { download, FileMark, Lengths, Original, Pager, Status } from './KnowledgeControls'
-import { canConfirm, dateTime, formatSize, inline, isTable, knowledge } from './knowledge.js'
+import { canConfirm, chunkStage, isChunkRunning, dateTime, formatSize, inline, isTable, knowledge } from './knowledge.js'
 
 const strategies = { AUTO: '自动切块', RECURSIVE: '递归切块', FIXED_SIZE: '固定长度', TABLE: '表格切块' }
 
@@ -16,6 +16,17 @@ function hint(strategy, ext) {
   return '按标题层级分章，保留完整章节路径。长章节按段落继续切分。'
 }
 
+function TaskProgress({ task }) {
+  const label = chunkStage(task)
+  const running = task && isChunkRunning(task.status)
+  const value = running ? task.progress : undefined
+  return <div className="kb-progress" role="status" aria-live="polite">
+    <div><LoaderCircle className="spin" />{label}
+      {value != null && <strong>{value}%</strong>}</div>
+    <progress max="100" value={value} aria-label={label} />
+  </div>
+}
+
 function Chunk({ item }) {
   const [expanded, setExpanded] = useState(false)
   const { sheet, startRow, endRow } = item.metadata || {}
@@ -24,7 +35,8 @@ function Chunk({ item }) {
   const long = item.content.length > 240 || item.content.split('\n', 7).length > 6
   return <div className="kb-chunk">
     <div className="kb-chunk-meta"><b>#{String(item.chunkNo).padStart(3, '0')}</b>
-      <span>{source.join(' · ')}</span><small>{item.tokenCount ?? '—'} tokens</small></div>
+      <span>{source.join(' · ')}</span>
+      {item.vectorStatus && <small>{({ READY: '已向量化', FAILED: '向量化失败', INDEXING: '向量化中', PENDING: '待向量化' })[item.vectorStatus]}</small>}<small>{item.tokenCount ?? '—'} tokens</small></div>
     <div className={long && !expanded ? 'kb-text clipped' : 'kb-text'}>{item.content}</div>
     {long && <button className="kb-link" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
       {expanded ? <>收起<ChevronUp /></> : <>展开全文<ChevronDown /></>}</button>}
@@ -49,6 +61,7 @@ export default function ChunkEditor({ path, doc, base, user }) {
   const title = useRef(null)
   const disabled = !base.enabled || !doc.enabled
   const locked = Boolean(busy || tracking)
+  const splitting = busy === 'preview' || ['QUEUED', 'SPLITTING'].includes(task?.status)
   const params = { ...options, chunkSize: Number(options.chunkSize), chunkOverlap: Number(options.chunkOverlap) }
   const confirmable = !expired && canConfirm(preview, params)
   const data = tab === 'preview' ? preview : live
@@ -78,8 +91,8 @@ export default function ChunkEditor({ path, doc, base, user }) {
         if (stale) return
         const current = external ? { status: result.processStatus, errorMessage: result.errorMessage } : result
         setTask(current)
-        if (current.status === 'PROCESSING' || (!external && current.status === 'PENDING')) {
-          timer = setTimeout(poll, 2000)
+        if (external ? current.status === 'PROCESSING' : isChunkRunning(current.status)) {
+          timer = setTimeout(poll, 1000)
           return
         }
         if (current.status === 'PREVIEW' && !disabled) {
@@ -136,10 +149,12 @@ export default function ChunkEditor({ path, doc, base, user }) {
   function generate(e) {
     e.preventDefault()
     run('preview', async () => {
-      const snapshot = await knowledge.preview(path, params)
-      sessionStorage.setItem(key, snapshot.previewId)
-      setPreview(snapshot)
-      setTask(null)
+      const result = await knowledge.preview(path, params)
+      sessionStorage.setItem(key, result.taskId)
+      setPreview(null)
+      setTask(result)
+      setTracking(result.taskId)
+      setPollError('')
       setTab('preview')
       showResults()
     })
@@ -179,7 +194,9 @@ export default function ChunkEditor({ path, doc, base, user }) {
     {pollError ? <div role="alert" className="kb-note">{pollError}
       <button onClick={() => { setPollError(''); setRetryPoll(n => n + 1) }}>重试查询</button>
       <button onClick={() => { setPollError(''); setTracking(''); setTask(null); sessionStorage.removeItem(key) }}>停止跟踪</button>
-    </div> : tracking ? <Status>{task?.status === 'PENDING' ? '等待后台入库…' : task?.status === 'PROCESSING' ? '正在入库…' : '正在同步任务…'}</Status>
+    </div> : tracking ? null
+      : task?.status === 'SPLIT_FAILED' ? <div className="kb-note" role="alert">
+        {task.errorMessage || '文档切分失败'}<button disabled={disabled || locked} onClick={generate}>重新切分</button></div>
       : task?.status === 'READY' ? <div role="status" className="kb-note success"><Check />入库完成{task.published != null && ' · 共 ' + task.published + ' 块'}</div>
       : (task?.status === 'FAILED' || (!task && !preview && doc.processStatus === 'FAILED')) &&
         <div className="kb-note" role="alert">{task?.errorMessage || doc.errorMessage || '入库失败，请重新预览'}
@@ -200,7 +217,7 @@ export default function ChunkEditor({ path, doc, base, user }) {
           disabled={disabled || locked} onChange={e => update({ cleanText: e.target.checked })} /></label>
         <p>统一换行，清理行尾空白和多余空行。</p>
         <button className="kb-btn primary" disabled={disabled || locked}>
-          {busy === 'preview' ? <><LoaderCircle className="spin" />正在切块…</> : <><Eye />{preview ? '重新预览' : '预览切块'}</>}</button>
+          {splitting ? <><LoaderCircle className="spin" />正在切分…</> : <><Layers />{preview ? '重新切分' : '开始切分'}</>}</button>
       </form>
       <div className="kb-results" ref={results}>
         <div className="kb-tabs">
@@ -209,25 +226,28 @@ export default function ChunkEditor({ path, doc, base, user }) {
               onClick={() => { setTab(id); setError('') }}>{label}</button>)}
           {data && <span>共 {data.total} 块</span>}
         </div>
-        {tab === 'preview' && preview && <div className="kb-summary">
+        {tracking && !pollError && <TaskProgress task={task} />}
+        {!tracking && tab === 'preview' && preview && <div className="kb-summary">
           <span>{expired ? '预览已过期，请重新预览' : !confirmable ? '参数已变化，请重新预览'
-            : strategies[preview.strategy] + ' · ' + dateTime(preview.expiresAt) + ' 到期'}</span>
+            : '切分完成 · ' + strategies[preview.strategy] + ' · ' + dateTime(preview.expiresAt) + ' 到期'}</span>
           <button className="kb-btn primary" disabled={disabled || !confirmable || locked || task?.status === 'FAILED'}
             onClick={() => setDialog('confirm')}><Check />确认入库</button>
         </div>}
-        {busy === 'preview' || (tab === 'live' && !live && !error && !tracking) ? <Status>正在读取切块…</Status>
+        {busy === 'preview' ? <Status>正在提交切分任务…</Status>
+          : tracking && !data ? null
+          : tab === 'live' && !live && !error && !tracking ? <Status>正在读取切块…</Status>
           : data?.records.length ? <>
             {data.records.map(row => <Chunk key={row.id} item={row} />)}
             <Pager data={data} go={go} busy={locked} />
           </> : !tracking && <div className="kb-empty"><Layers />
             <h2>{tab === 'live' ? '暂无已入库切块' : '等待切块预览'}</h2>
-            <p>{tab === 'live' ? '确认预览并完成入库后，可在这里查看正式切块。' : '选择切块策略后，点击「预览切块」查看结果。'}</p>
+            <p>{tab === 'live' ? '确认预览并完成入库后，可在这里查看正式切块。' : '选择切块策略后，点击「开始切分」查看结果。'}</p>
           </div>}
       </div>
     </div>
     {dialog === 'view' ? <Original path={path} doc={doc} close={() => setDialog('')} /> : dialog &&
       <Dialog title={dialog === 'retry' ? '重试上次入库' : '确认入库'} close={() => setDialog('')}>
-        <p>将「{doc.name}」的 {dialog === 'retry' ? task.total : preview.total} 个切块提交后台处理。成功后将替换此文档之前的正式切块。</p>
+        <p>将「{doc.name}」的 {dialog === 'retry' ? task.total : preview.total} 个切块提交入库。系统会将切片文本发送至硅基流动 Qwen3-VL-Embedding-8B 生成向量，全部成功后替换原有切块。</p>
         <footer><button onClick={() => setDialog('')}>取消</button>
           <button className="primary" onClick={() => publish(dialog === 'retry')}>提交入库</button></footer>
       </Dialog>}
