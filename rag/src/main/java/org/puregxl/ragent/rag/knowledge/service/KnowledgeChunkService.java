@@ -7,7 +7,7 @@ import org.puregxl.ragent.rag.knowledge.dto.response.*;
  * 试切、确认、任务和正式切片均按所属知识库与文档限定。
  */
 public interface KnowledgeChunkService {
-    ChunkPageResponse preview(Long kbId, Long docId, ChunkPreviewRequest request);
+    ChunkTaskResponse preview(Long kbId, Long docId, ChunkPreviewRequest request);
 
     ChunkPageResponse previewPage(Long kbId, Long docId, Long previewId, ChunkPageRequest request);
 

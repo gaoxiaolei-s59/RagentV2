@@ -1,8 +1,7 @@
 package org.puregxl.ragent.rag.knowledge.enums;
 
-/**
- * PREVIEW 表示快照已就绪但尚未确认，只有 PENDING 和过期的 PROCESSING 可领取。
- */
+/** 试切与正式发布分别排队。试切失败没有可供发布的快照。 */
 public enum ChunkTaskStatus {
-    PREVIEW, PENDING, PROCESSING, READY, FAILED
+    QUEUED, SPLITTING, SPLIT_FAILED, PREVIEW,
+    PENDING, PROCESSING, READY, FAILED
 }

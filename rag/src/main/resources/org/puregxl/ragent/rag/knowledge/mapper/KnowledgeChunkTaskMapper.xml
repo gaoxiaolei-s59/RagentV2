@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.puregxl.ragent.rag.knowledge.mapper.KnowledgeChunkTaskMapper">
+
+    <!-- 排队只看投递时钟，执行中只看消费租约。扫描与实际领取检查相同的条件。 -->
+    <sql id="due">
+        ((status = #{stage.queued}
+          AND message_status IN ('PENDING', 'SENDING', 'SENT') AND next_retry_time &lt;= #{now})
+         OR (status = #{stage.running} AND (lease_until IS NULL OR lease_until &lt;= #{now})))
+    </sql>
+
+    <select id="selectDue" resultType="org.puregxl.ragent.rag.knowledge.entity.KnowledgeChunkTask">
+        SELECT id, attempt
+        FROM knowledge_chunk_task
+        WHERE <include refid="due"/>
+        ORDER BY COALESCE(next_retry_time, lease_until, create_time), id
+        LIMIT #{limit}
+    </select>
+
+    <!-- 领取超时执行任务时同时撤销原消费者的写入资格。发送期间不持有数据库锁。 -->
+    <update id="claimSending">
+        <bind name="stage" value="msg.stage"/>
+        UPDATE knowledge_chunk_task
+        SET status = #{msg.stage.queued}, message_status = 'SENDING',
+            send_token = #{token}, next_retry_time = #{until}, lease_until = NULL
+        WHERE id = #{msg.taskId} AND attempt = #{msg.attempt}
+          AND <include refid="due"/>
+    </update>
+
+    <sql id="currentSender">
+        WHERE id = #{msg.taskId} AND status = #{msg.stage.queued} AND attempt = #{msg.attempt}
+          AND message_status = 'SENDING' AND send_token = #{token}
+    </sql>
+
+    <update id="markSent">
+        UPDATE knowledge_chunk_task
+        SET message_status = 'SENT', send_token = NULL, next_retry_time = #{until},
+            send_failures = 0, error_message = NULL
+        <include refid="currentSender"/>
+    </update>
+
+    <update id="markSendFailure">
+        UPDATE knowledge_chunk_task
+        SET send_failures = send_failures + 1, send_token = NULL, next_retry_time = #{retryAt},
+            <choose>
+                <when test="retryAt == null">message_status = 'FAILED'</when>
+                <otherwise>message_status = 'PENDING', error_message = '消息队列暂不可用，正在重试'</otherwise>
+            </choose>
+        <include refid="currentSender"/>
+    </update>
+</mapper>

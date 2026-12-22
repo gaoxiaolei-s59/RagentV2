@@ -15,6 +15,10 @@ knowledge:
     # 已确认的任务会保留到发布完成，过期清理仅处理未确认快照和终态快照。
     preview-hours: ${CHUNK_PREVIEW_HOURS:24}
     worker-enabled: ${CHUNK_WORKER_ENABLED:true}
+    preview-topic: ${CHUNK_PREVIEW_TOPIC:RagentChunkPreviewNormal}
+    embedding-topic: ${CHUNK_EMBEDDING_TOPIC:RagentChunkEmbeddingNormal}
+    preview-consumer-group: ${CHUNK_PREVIEW_CONSUMER_GROUP:ragent-chunk-preview-consumer}
+    embedding-consumer-group: ${CHUNK_EMBEDDING_CONSUMER_GROUP:ragent-chunk-embedding-consumer}
   storage:
     endpoint: ${RUSTFS_ENDPOINT:http://127.0.0.1:9000}
     access-key: ${RUSTFS_ACCESS_KEY:rustfsadmin}
@@ -22,3 +26,9 @@ knowledge:
     bucket: ${RUSTFS_BUCKET:ragent-documents}
     region: ${RUSTFS_REGION:us-east-1}
     max-file-size: 50MB
+
+rocketmq:
+  name-server: ${ROCKETMQ_NAME_SERVER:127.0.0.1:9876}
+  producer:
+    group: ${CHUNK_PRODUCER_GROUP:ragent-chunk-producer}
+    send-message-timeout: 3000

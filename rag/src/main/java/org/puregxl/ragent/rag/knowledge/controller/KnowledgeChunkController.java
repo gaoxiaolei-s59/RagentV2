@@ -18,9 +18,9 @@ import org.springframework.web.bind.annotation.*;
 public class KnowledgeChunkController {
     private final KnowledgeChunkService service;
 
-    /** 生成独立的只读快照，默认返回前十条。 */
+    /** 仅提交切分任务，完成后凭 taskId 分页查询预览。 */
     @PostMapping("/preview")
-    public Result<ChunkPageResponse> preview(@PathVariable("kb-id") Long kb, @PathVariable("document-id") Long doc,
+    public Result<ChunkTaskResponse> preview(@PathVariable("kb-id") Long kb, @PathVariable("document-id") Long doc,
             @Valid @RequestBody(required = false) ChunkPreviewRequest request) {
         return Results.success(service.preview(kb, doc, request == null ? new ChunkPreviewRequest() : request));
     }

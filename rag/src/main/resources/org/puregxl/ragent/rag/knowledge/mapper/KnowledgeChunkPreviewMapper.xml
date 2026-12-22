@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.puregxl.ragent.rag.knowledge.mapper.KnowledgeChunkPreviewMapper">
+
+    <resultMap id="publishRow" type="org.puregxl.ragent.rag.knowledge.entity.KnowledgeChunkPreview">
+        <result column="chunk_no" property="chunkNo"/>
+        <result column="content" property="content"/>
+        <result column="content_hash" property="contentHash"/>
+        <result column="token_count" property="tokenCount"/>
+        <result column="start_page" property="startPage"/>
+        <result column="end_page" property="endPage"/>
+        <result column="heading" property="heading"/>
+        <result column="metadata" property="metadata"
+                typeHandler="org.puregxl.ragent.rag.knowledge.config.ChunkMetadataHandler"/>
+        <result column="embedding" property="embedding"
+                typeHandler="org.puregxl.ragent.rag.knowledge.config.ChunkVectorHandler"/>
+    </resultMap>
+
+    <!-- 以任务内最后处理的切片序号为游标，跳过已完成的批次。 -->
+    <sql id="batchAfterCursor">
+        FROM knowledge_chunk_preview
+        WHERE task_id = #{taskId}
+          AND chunk_no &gt; #{afterChunkNo}
+        ORDER BY chunk_no ASC
+        LIMIT #{batchSize}
+    </sql>
+
+    <select id="selectEmbeddingBatch" resultType="org.puregxl.ragent.rag.knowledge.entity.KnowledgeChunkPreview">
+        SELECT id, content, chunk_no
+        <include refid="batchAfterCursor"/>
+    </select>
+
+    <select id="selectPublishBatch" resultMap="publishRow">
+        SELECT chunk_no, content, content_hash, token_count, start_page, end_page,
+               heading, metadata, embedding
+        <include refid="batchAfterCursor"/>
+    </select>
+</mapper>
