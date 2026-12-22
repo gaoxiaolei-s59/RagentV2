@@ -1,6 +1,6 @@
 # RAgent Bootstrap 启动模块
 
-`bootstrap` 是唯一可运行的 Spring Boot 4.0.1 / Java 17 启动模块，artifactId 为 `bootstrap`。依赖方向为 `bootstrap → rag → infra → framework`，由 `rag` 提供业务代码，启动类和应用配置统一位于 `bootstrap`。当前提供模型能力接口、知识库管理接口，原文件使用 RustFS，切片预览与正式发布使用 PostgreSQL。向量化和检索尚未接入。
+`bootstrap` 是唯一可运行的 Spring Boot 4.0.1 / Java 17 启动模块，artifactId 为 `bootstrap`。依赖方向为 `bootstrap → rag → infra → framework`，由 `rag` 提供业务代码，启动类和应用配置统一位于 `bootstrap`。当前提供模型能力接口、知识库管理接口，原文件使用 RustFS，切片预览与正式发布使用 PostgreSQL。切分和确认均通过 RocketMQ 投递，确认后用硅基流动生成文本向量，尚未接入聊天检索。
 
 ## 自动装配
 
@@ -106,8 +106,8 @@ java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=p
 {
   "name": "项目资料",
   "description": "项目知识库",
-  "embeddingModelId": "local-embedding",
-  "embeddingDimension": 768,
+  "embeddingModelId": "qwen3-vl-embedding-8b",
+  "embeddingDimension": 4096,
   "chunkSize": 800,
   "chunkOverlap": 100
 }
@@ -128,7 +128,7 @@ mvn -pl bootstrap -am -Dtest=KnowledgeBasePgsqlIntegrationTest \
 
 ## 文档管理与原文件访问
 
-升级前执行 [004 建表脚本](../rag/src/main/resources/db/pgsql/004_create_chunking.sql) 和 [004 校验脚本](../rag/src/main/resources/db/pgsql/004_verify_chunking.sql)。
+升级前执行 [004 建表脚本](../rag/src/main/resources/db/pgsql/004_create_chunking.sql) 和 [005 迁移](../rag/src/main/resources/db/pgsql/005_async_chunking.sql)，再执行 [007 任务投递迁移](../rag/src/main/resources/db/pgsql/007_chunk_delivery.sql)。RocketMQ 主题和硅基流动配置见[部署说明](../docs/knowledge/chunking.md#首次部署)。
 
 `KnowledgeDocumentController` 统一处理文件接口。路径前缀为 `/knowledge-base/{kb-id}/docs`，所有请求都需要 `s-token` 请求头。路径中的 `{id}` 是上传返回的文档 ID。前端应将 ID 保留为字符串。
 

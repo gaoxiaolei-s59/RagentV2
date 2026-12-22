@@ -173,4 +173,4 @@ flowchart LR
 
 ## 知识库管理
 
-启用 `pgsql` profile 后提供知识库创建、修改、逻辑删除、详情、分页及启用/禁用接口。默认连接本地 `ragent_v2` 数据库，数据库环境变量和接口说明见 [bootstrap/README.md](bootstrap/README.md#知识库管理)。[文档管理与原文件访问](bootstrap/README.md#文档管理与原文件访问)支持上传、查询、改名、启停、删除、下载与在线预览。[文档切块](docs/knowledge/chunking.md)支持试切预览、异步确认发布和分页查看。启动新版前请先执行 [004 数据库脚本](rag/src/main/resources/db/pgsql/004_create_chunking.sql)。
+启用 `pgsql` profile 后提供知识库创建、修改、逻辑删除、详情、分页及启用/禁用接口。默认连接本地 `ragent_v2` 数据库，数据库环境变量和接口说明见 [bootstrap/README.md](bootstrap/README.md#知识库管理)。[文档管理与原文件访问](bootstrap/README.md#文档管理与原文件访问)支持上传、查询、改名、启停、删除、下载与在线预览。[文档切块](docs/knowledge/chunking.md)通过 RocketMQ 异步试切，确认后使用硅基流动生成文本向量并发布到 pgvector。启动新版前请执行 004、[005 迁移](rag/src/main/resources/db/pgsql/005_async_chunking.sql) 和 [007 任务投递迁移](rag/src/main/resources/db/pgsql/007_chunk_delivery.sql)，并配置两个 RocketMQ 普通消息 Topic。
