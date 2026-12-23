@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.puregxl.ragent.rag.knowledge.mapper.KnowledgeChunkMapper">
+
+    <resultMap id="hit" type="org.puregxl.ragent.framework.retrieval.model.KnowledgeHit">
+        <id column="chunk_id" property="chunkId"/>
+        <result column="knowledge_base_id" property="knowledgeBaseId"/>
+        <result column="document_id" property="documentId"/>
+        <result column="document_name" property="documentName"/>
+        <result column="batch_id" property="batchId"/>
+        <result column="content" property="content"/>
+        <result column="heading" property="heading"/>
+        <result column="start_page" property="startPage"/>
+        <result column="end_page" property="endPage"/>
+        <result column="metadata" property="metadata"
+                typeHandler="org.puregxl.ragent.rag.knowledge.config.ChunkMetadataHandler"/>
+        <result column="score" property="score"/>
+    </resultMap>
+
+    <!-- 文档重新发布中或失败时，上一版正式切片仍然有效。只检查切片自身的向量状态。 -->
+    <select id="searchByVector" resultMap="hit">
+        SELECT ranked.*, 1.0 - ranked.distance AS score
+        FROM (
+            SELECT c.id AS chunk_id, c.knowledge_base_id, c.document_id, d.name AS document_name,
+                   c.batch_id, c.content, c.heading, c.start_page, c.end_page, c.metadata,
+                   c.embedding &lt;=&gt; #{queryVector,typeHandler=org.puregxl.ragent.rag.knowledge.config.ChunkVectorHandler}
+                       AS distance
+            FROM knowledge_chunk c
+            JOIN knowledge_document d ON d.id = c.document_id AND d.knowledge_base_id = c.knowledge_base_id
+            JOIN knowledge_base b ON b.id = c.knowledge_base_id
+            WHERE c.knowledge_base_id = #{knowledgeBaseId}
+              AND b.embedding_model_id = #{modelId} AND b.embedding_dimension = 4096
+              AND b.enabled AND b.del_flag = 0
+              AND d.enabled AND d.del_flag = 0
+              AND c.enabled AND c.del_flag = 0
+              AND c.vector_status = 'READY' AND c.embedding IS NOT NULL
+            ORDER BY distance, c.id
+            LIMIT #{topK}
+        ) ranked
+        <!-- 余弦距离为 NaN 的零向量排在有效距离之后，且不属于有效分数区间。 -->
+        WHERE 1.0 - ranked.distance BETWEEN #{scoreThreshold} AND 1.0
+        ORDER BY ranked.distance, ranked.chunk_id
+    </select>
+</mapper>

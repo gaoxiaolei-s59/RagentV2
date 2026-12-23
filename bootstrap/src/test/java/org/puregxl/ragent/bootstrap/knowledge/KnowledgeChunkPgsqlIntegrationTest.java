@@ -10,6 +10,8 @@ import org.puregxl.ragent.framework.config.DataBaseConfiguration;
 import org.puregxl.ragent.framework.context.UserContext;
 import org.puregxl.ragent.framework.context.UserInfoDTO;
 import org.puregxl.ragent.framework.exception.ClientException;
+import org.puregxl.ragent.framework.retrieval.RetrievalService;
+import org.puregxl.ragent.framework.retrieval.model.RetrievalRequest;
 import org.puregxl.ragent.infra.embedding.EmbeddingService;
 import org.puregxl.ragent.infra.token.HeuristicTokenCounterService;
 import org.puregxl.ragent.rag.knowledge.config.ChunkWorkerConfiguration;
@@ -27,6 +29,7 @@ import org.puregxl.ragent.rag.knowledge.mapper.*;
 import org.puregxl.ragent.rag.knowledge.mq.ChunkEmbeddingListener;
 import org.puregxl.ragent.rag.knowledge.mq.ChunkMessageSender;
 import org.puregxl.ragent.rag.knowledge.mq.ChunkPreviewListener;
+import org.puregxl.ragent.rag.rag.core.retrieval.DefaultRetrievalService;
 import org.puregxl.ragent.rag.knowledge.mq.ChunkTaskMessage;
 import org.puregxl.ragent.rag.knowledge.service.KnowledgeChunkService;
 import org.puregxl.ragent.rag.knowledge.service.impl.*;
@@ -69,7 +72,7 @@ class KnowledgeChunkPgsqlIntegrationTest {
     @ComponentScan("org.puregxl.ragent.rag.knowledge.ingestion")
     @Import({ChunkWorkerConfiguration.class, KnowledgeChunkServiceImpl.class, ChunkPublisher.class, ChunkAccess.class,
             ChunkPreviewWorker.class, ChunkEmbeddingWorker.class, ChunkTaskDispatcher.class, ChunkMessageSender.class,
-            ChunkPreviewListener.class, ChunkEmbeddingListener.class})
+            ChunkPreviewListener.class, ChunkEmbeddingListener.class, DefaultRetrievalService.class})
     static class Config {
         @Bean EmbeddingService embeddings() { return mock(EmbeddingService.class); }
         @Bean RocketMQTemplate template() { return mock(RocketMQTemplate.class); }
@@ -82,6 +85,7 @@ class KnowledgeChunkPgsqlIntegrationTest {
     @Autowired KnowledgeChunkTaskMapper tasks;
     @Autowired KnowledgeChunkPreviewMapper drafts;
     @Autowired KnowledgeChunkService service;
+    @Autowired RetrievalService retrieval;
     @Autowired ChunkPublisher publisher;
     @Autowired RocketMQTemplate template;
     @Autowired PlatformTransactionManager transactions;
@@ -301,6 +305,26 @@ class KnowledgeChunkPgsqlIntegrationTest {
             assertThat(row.getEmbedding()).hasSize(4096);
         });
         assertThat(drafts.selectPublishBatch(id, 2, 200)).isEmpty();
+    }
+
+    @Test void retrievalSeesOnlyCommittedBatchAcrossPreviewAndRepublication() {
+        UserContext.setUserContext(UserInfoDTO.builder().userId("alice").role("admin").build());
+        RetrievalRequest query = RetrievalRequest.builder().userId("alice")
+                .knowledgeBaseIds(List.of(kb)).query("张三几岁？").build();
+        Long first = preview();
+        assertThat(retrieval.retrieve(query).getHits()).isEmpty();
+        verifyNoInteractions(embeddings);
+        service.confirm(kb, doc, first);
+        embeddingListener.onMessage(latest(first));
+        when(embeddings.embed(query.getQuery(), "qwen3-vl-embedding-8b"))
+                .thenReturn(Collections.nCopies(4096, 0.25f));
+        Long next = preview();
+        service.confirm(kb, doc, next);
+        assertThat(retrieval.retrieve(query).getHits()).hasSize(2)
+                .allMatch(hit -> first.toString().equals(hit.getBatchId()));
+        embeddingListener.onMessage(latest(next));
+        assertThat(retrieval.retrieve(query).getHits()).hasSize(2)
+                .allMatch(hit -> next.toString().equals(hit.getBatchId()));
     }
 
     @Test void autoKeepsChapterPathsFromHttpPreviewThroughPublication() throws Exception {

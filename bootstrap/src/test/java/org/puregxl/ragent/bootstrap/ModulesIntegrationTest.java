@@ -17,6 +17,8 @@ import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
 import org.puregxl.ragent.rag.conversation.mapper.ChatTurnMapper;
 import org.puregxl.ragent.rag.conversation.mapper.ConversationMapper;
 import org.puregxl.ragent.rag.conversation.model.ConversationKey;
+import org.puregxl.ragent.rag.knowledge.entity.KnowledgeBase;
+import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeBaseMapper;
 import org.puregxl.ragent.rag.rag.core.memory.ShortTermMemoryService;
 import org.puregxl.ragent.rag.rag.core.memory.entity.ConversationSummary;
 import org.puregxl.ragent.rag.rag.core.memory.mapper.ConversationSummaryMapper;
@@ -205,8 +207,12 @@ class ModulesIntegrationTest {
         }
 
         private UserDO newAccount() {
+            return newAccount("user");
+        }
+
+        private UserDO newAccount(String role) {
             UserDO user = UserDO.builder().username("chat-" + UUID.randomUUID())
-                    .password(UUID.randomUUID().toString()).role("user").build();
+                    .password(UUID.randomUUID().toString()).role(role).build();
             users.insert(user);
             return user;
         }
@@ -222,6 +228,26 @@ class ModulesIntegrationTest {
             JsonObject result = JsonParser.parseString(response.body()).getAsJsonObject();
             assertThat(result.get("code").getAsString()).isEqualTo("0");
             return result.getAsJsonObject("data").get("token").getAsString();
+        }
+
+        @Test void retrievalRequiresAdminSessionBeforeReadingKnowledge() throws Exception {
+            KnowledgeBase base = new KnowledgeBase();
+            base.setName("检索权限验证");
+            context.getBean(KnowledgeBaseMapper.class).insert(base);
+            HttpRequest.Builder request = HttpRequest.newBuilder(uri("/knowledge-base/" + base.getId() + "/retrieve"))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString("{\"query\":\"预约\"}"));
+            assertThat(HTTP.send(request.build(), HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(401);
+            HttpResponse<String> denied = HTTP.send(request.setHeader("s-token", token).build(),
+                    HttpResponse.BodyHandlers.ofString());
+            assertThat(denied.body()).contains("权限不足").doesNotContain("\"hits\"");
+            String admin = login(newAccount("admin"));
+            try {
+                assertThat(responseCode(request.setHeader("s-token", admin).build())).isEqualTo("0");
+                assertThat(MODEL.received()).isEmpty();
+            } finally {
+                StpUtil.logoutByTokenValue(admin);
+            }
         }
 
         @Test void reloginRestoresOnlyTheOwnersHistory() throws Exception {
