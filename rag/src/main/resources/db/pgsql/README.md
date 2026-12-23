@@ -47,7 +47,7 @@ java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=p
 
 在目标数据库执行 `001_verify_knowledge_tables.sql`，核验四张表的字段、默认值、索引和 pgvector 运算。
 `PgvectorIntegrationTest` 使用事务内临时三维向量表验证余弦距离与 HNSW 建索引；不创建永久向量业务表。
-业务向量保存在预览表和正式切片表的 `embedding vector(4096)` 字段。聊天检索和近似向量索引未启用。
+业务向量保存在预览表和正式切片表的 `embedding vector(4096)` 字段。[管理员向量检索](../../../../../../docs/rag/retrieval.md)使用 pgvector 精确余弦距离查询，仅读取 `001`、`004`、`005` 已有的知识库、文档和正式切片字段。无需新增表、索引或数据迁移，回退应用即可撤销接口。聊天检索和近似向量索引未启用。
 
 ## 数据库变更审计
 

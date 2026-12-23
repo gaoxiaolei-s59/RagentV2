@@ -15,6 +15,8 @@ RAG 依赖方向为 `bootstrap → rag → infra → framework`，智能体模�
 
 会话记忆从 [memory.md](docs/memory/memory.md) 开始阅读，包含多轮问答示例、窗口裁剪规则、会话接口和 PostgreSQL 初始化步骤。
 
+[RAG 与 Agent 协作设计](docs/rag/rag.md) 介绍知识检索和对话的分工。管理员可通过[向量检索接口](docs/rag/retrieval.md)验证已发布的[文档切片](docs/knowledge/chunking.md)。聊天和 Agent 尚未接入检索。
+
 ## 构建
 
 项目通过 `.mvn/maven.config` 使用本项目的 `.mvn/settings.xml`，依赖仓库统一走 HTTPS Maven Central，避免其他项目的全局内网 HTTP 仓库配置影响此项目。不会修改用户全局 `~/.m2/settings.xml`。IDEA 应启用“使用 .mvn/maven.config 中的设置”，配置变更后执行“重新加载所有 Maven 项目”。

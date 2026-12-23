@@ -6,6 +6,8 @@
 
 ## 新增智能体
 
+要给智能体接入知识库，请先看[知识检索工具与会话设计](../docs/rag/agent.md)。下文介绍当前已有的注册和创建机制。
+
 先在 Spring 中提供 AgentScope 的 `io.agentscope.core.model.Model` Bean。当前项目的 `LLMService` 尚未适配该接口。然后在 `org.puregxl.ragent.agent` 或其子包中添加业务定义，例如下面的写作助手。
 
 ```java
