@@ -10,6 +10,7 @@ import org.puregxl.ragent.framework.context.UserInfoDTO;
 import org.puregxl.ragent.framework.exception.ClientException;
 import org.puregxl.ragent.framework.retrieval.RetrievalService;
 import org.puregxl.ragent.framework.retrieval.model.KnowledgeHit;
+import org.puregxl.ragent.framework.retrieval.model.RetrievalMode;
 import org.puregxl.ragent.framework.retrieval.model.RetrievalRequest;
 import org.puregxl.ragent.framework.web.GlobalExceptionHandler;
 import org.puregxl.ragent.infra.embedding.EmbeddingService;
@@ -23,7 +24,7 @@ import org.puregxl.ragent.rag.knowledge.enums.DocumentProcessStatus;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeBaseMapper;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeChunkMapper;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeDocumentMapper;
-import org.puregxl.ragent.rag.rag.core.retrieval.DefaultRetrievalService;
+import org.puregxl.ragent.rag.rag.core.retrieval.RetrievalConfiguration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.ConfigDataApplicationContextInitializer;
 import org.springframework.http.MediaType;
@@ -46,7 +47,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /** 使用真实 pgvector 计算距离，只替换远端模型。每个用例在事务中独立回滚。 */
 @SpringJUnitConfig(classes = {KnowledgeDataSourceConfiguration.class, DataBaseConfiguration.class,
-        DefaultRetrievalService.class, KnowledgeRetrievalController.class},
+        RetrievalConfiguration.class, KnowledgeRetrievalController.class},
         initializers = ConfigDataApplicationContextInitializer.class)
 @ActiveProfiles("pgsql")
 @EnabledIfSystemProperty(named = "retrieval.pgsql.test", matches = "true")
@@ -120,6 +121,51 @@ class RetrievalPgsqlIntegrationTest {
     }
 
     @Test
+    void keywordSearchPreservesIdentifiersAndFindsChineseInHeadingOrBody() {
+        KnowledgeChunk audio = chunk(document, 0, 1);
+        audio.setHeading("影音资料室");
+        audio.setContent("请先前往 HJ-07 取号。错误码 ERR_10086。");
+        chunks.insert(audio);
+        KnowledgeChunk other = chunk(document, 1, 0);
+        other.setContent("HJ-070 和 HJ-08 今天几点开放？ERR_10087");
+        chunks.insert(other);
+        request.setMode(RetrievalMode.KEYWORD);
+        for (String query : List.of("hj-07几点开放？", "err_10086", "影音资料", "前往")) {
+            request.setQuery(query);
+            assertThat(service.retrieve(request).getHits()).as(query)
+                    .extracting(KnowledgeHit::getChunkId).containsExactly(audio.getId().toString());
+        }
+        request.setQuery("! ' | & ( ) : *");
+        assertThat(service.retrieve(request).getHits()).isEmpty();
+        verifyNoInteractions(embeddings);
+    }
+
+    @Test
+    void hybridSearchCombinesBothRankingsBeforeTopKAndPreservesSources() {
+        KnowledgeChunk unrelated = chunk(document, 1, 0);
+        unrelated.setContent("借阅证");
+        unrelated.setHeading(null);
+        chunks.insert(unrelated);
+        KnowledgeChunk relevant = chunk(document, 0, 1);
+        chunks.insert(relevant);
+        request.setMode(RetrievalMode.HYBRID);
+        request.setTopK(1);
+        KnowledgeHit hit = service.retrieve(request).getHits().get(0);
+        assertThat(hit.getChunkId()).isEqualTo(relevant.getId().toString());
+        assertThat(hit.getScore()).isCloseTo(1.0 / 61 + 1.0 / 62, within(1e-12));
+        assertThat(hit.getVectorRank()).isEqualTo(2);
+        assertThat(hit.getKeywordRank()).isEqualTo(1);
+        assertThat(hit.getMetadata()).containsEntry("startRow", 7L);
+        request.setScoreThreshold(0.9);
+        request.setTopK(5);
+        assertThat(service.retrieve(request).getHits()).anySatisfy(keywordOnly -> {
+            assertThat(keywordOnly.getChunkId()).isEqualTo(relevant.getId().toString());
+            assertThat(keywordOnly.getVectorRank()).isNull();
+            assertThat(keywordOnly.getKeywordRank()).isOne();
+        });
+    }
+
+    @Test
     void ranksByCosineThenIdAndRetainsEvidenceDuringRepublication() {
         KnowledgeChunk other = chunk(document, 3, 4);
         chunks.insert(other);
@@ -171,8 +217,12 @@ class RetrievalPgsqlIntegrationTest {
         KnowledgeChunk missing = chunk(document, 1, 0);
         missing.setEmbedding(null);
         chunks.insert(missing);
+        request.setMode(RetrievalMode.KEYWORD);
+        assertThat(service.retrieve(request).getHits()).isEmpty();
+        request.setMode(RetrievalMode.VECTOR);
         chunks.insert(chunk(document, 0, 0));
         assertThat(service.retrieve(request).getHits()).isEmpty();
+        request.setMode(RetrievalMode.HYBRID);
 
         chunks.insert(chunk(document, 1, 0));
         document.setEnabled(false);
@@ -188,7 +238,19 @@ class RetrievalPgsqlIntegrationTest {
 
     @Test
     void rechecksBaseAfterEmbedding() {
+        recheckAfterEmbedding(RetrievalMode.VECTOR);
+    }
+
+    @Test
+    void hybridDropsEarlierKeywordHitsIfBaseDisabledDuringEmbedding() {
+        recheckAfterEmbedding(RetrievalMode.HYBRID);
+    }
+
+    private void recheckAfterEmbedding(RetrievalMode mode) {
         chunks.insert(chunk(document, 1, 0));
+        request.setMode(RetrievalMode.KEYWORD);
+        assertThat(service.retrieve(request).getHits()).hasSize(1);
+        request.setMode(mode);
         when(embeddings.embed(request.getQuery(), base.getEmbeddingModelId())).thenAnswer(call -> {
             base.setEnabled(false);
             bases.updateById(base);
@@ -209,10 +271,16 @@ class RetrievalPgsqlIntegrationTest {
                 .andExpect(jsonPath("$.data.hits[0].chunkId").value(saved.getId().toString()))
                 .andExpect(jsonPath("$.data.hits[0].score").value(1.0))
                 .andExpect(jsonPath("$.data.hits[0].embedding").doesNotExist());
+        String hybrid = """
+                {"query":"四个人能用讨论室吗？","mode":"HYBRID","topK":1}
+                """;
+        mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content(hybrid))
+                .andExpect(jsonPath("$.data.hits[0].vectorRank").value(1))
+                .andExpect(jsonPath("$.data.hits[0].keywordRank").value(1));
         UserContext.setUserContext(UserInfoDTO.builder().userId("bob").role("user").build());
-        mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content(body))
+        mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON).content(hybrid))
                 .andExpect(jsonPath("$.message").value("权限不足"))
                 .andExpect(jsonPath("$.data").doesNotExist());
-        verify(embeddings, times(1)).embed(anyString(), anyString());
+        verify(embeddings, times(2)).embed(anyString(), anyString());
     }
 }

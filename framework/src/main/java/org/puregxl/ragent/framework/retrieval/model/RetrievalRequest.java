@@ -19,12 +19,15 @@ public class RetrievalRequest {
     /** 本轮允许检索的范围。首版要求明确指定一个库，空集合不表示全部。 */
     private List<Long> knowledgeBaseIds;
 
-    /** 实际用于向量化的问题，可以是调用方改写后的查询。 */
+    /** 实际用于检索的问题，可以是调用方改写后的查询。 */
     private String query;
+
+    /** 省略时沿用向量检索。 */
+    private RetrievalMode mode;
 
     /** 返回数量上限，省略时取 5，最大 50。 */
     private Integer topK;
 
-    /** 余弦相似度下限，包含边界。省略时保留全部有效分数。 */
+    /** 向量通道的余弦相似度下限，包含边界。省略时保留全部有效分数。 */
     private Double scoreThreshold;
 }

@@ -7,6 +7,11 @@ server:
   port: ${SERVER_PORT:18080}
 
 rag:
+  retrieval:
+    # 混合召回每路的候选数，实际取该值与请求 topK 中较大者。
+    candidate-limit: 20
+    # RRF 平滑常数，名次从 1 开始。
+    rrf-k: 60
   memory:
     short-term:
       max-rounds: 6

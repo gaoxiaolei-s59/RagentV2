@@ -9,17 +9,24 @@ import org.puregxl.ragent.framework.context.UserInfoDTO;
 import org.puregxl.ragent.framework.exception.ClientException;
 import org.puregxl.ragent.framework.exception.ServiceException;
 import org.puregxl.ragent.framework.retrieval.RetrievalService;
+import org.puregxl.ragent.framework.retrieval.model.RetrievalMode;
 import org.puregxl.ragent.framework.retrieval.model.RetrievalRequest;
 import org.puregxl.ragent.framework.retrieval.model.RetrievalResult;
 import org.puregxl.ragent.infra.embedding.EmbeddingService;
 import org.puregxl.ragent.rag.knowledge.entity.KnowledgeBase;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeBaseMapper;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeChunkMapper;
+import org.puregxl.ragent.rag.rag.core.retrieval.fusion.RrfFusionService;
+import org.puregxl.ragent.rag.rag.core.retrieval.retriever.KeywordRetriever;
+import org.puregxl.ragent.rag.rag.core.retrieval.retriever.VectorRetriever;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CancellationException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.RejectedExecutionException;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -28,7 +35,9 @@ class DefaultRetrievalServiceTest {
     private final EmbeddingService embeddings = mock(EmbeddingService.class);
     private final KnowledgeBaseMapper bases = mock(KnowledgeBaseMapper.class);
     private final KnowledgeChunkMapper chunks = mock(KnowledgeChunkMapper.class);
-    private final RetrievalService service = new DefaultRetrievalService(bases, embeddings, chunks);
+    private final RetrievalService service = new DefaultRetrievalService(bases, chunks,
+            new VectorRetriever(embeddings, chunks), new KeywordRetriever(chunks),
+            new RrfFusionService(60), Runnable::run, 20);
     private final RetrievalRequest request = RetrievalRequest.builder()
             .userId("alice").knowledgeBaseIds(List.of(7L)).query("  讨论室  ").build();
     private final KnowledgeBase base = new KnowledgeBase();
@@ -76,6 +85,9 @@ class DefaultRetrievalServiceTest {
         request.setScoreThreshold(-1.1);
         assertInvalid();
         request.setScoreThreshold(1.1);
+        assertInvalid();
+        request.setMode(RetrievalMode.KEYWORD);
+        request.setScoreThreshold(0.1);
         assertInvalid();
         request.setScoreThreshold(null);
         request.setQuery("  ");
@@ -125,6 +137,26 @@ class DefaultRetrievalServiceTest {
         }
         assertThatThrownBy(() -> service.retrieve(request)).hasMessage("offline");
         verifyNoInteractions(chunks);
+    }
+
+    @Test
+    void hybridExpandsEachChannelForLargeTopKAndKeepsKeywordErrorsVisible() {
+        request.setMode(RetrievalMode.HYBRID);
+        request.setTopK(35);
+        when(embeddings.embed(anyString(), anyString())).thenReturn(Collections.nCopies(4096, 1f));
+        when(chunks.searchByKeyword(7L, base.getEmbeddingModelId(), "讨论室", 35))
+                .thenThrow(new IllegalStateException("keyword unavailable"));
+        assertThatThrownBy(() -> service.retrieve(request)).hasMessage("keyword unavailable");
+        verify(chunks).searchByVector(eq(7L), eq(base.getEmbeddingModelId()), any(float[].class), eq(35), eq(-1.0));
+    }
+
+    @Test
+    void shutdownRejectsKeywordWorkInsteadOfDroppingAnUnfinishedFuture() {
+        ThreadPoolTaskExecutor executor = new RetrievalConfiguration().keywordRetrievalExecutor();
+        executor.initialize();
+        executor.shutdown();
+        FutureTask<Integer> keywords = new FutureTask<>(() -> 1);
+        assertThatThrownBy(() -> executor.execute(keywords)).isInstanceOf(RejectedExecutionException.class);
     }
 
     @Test

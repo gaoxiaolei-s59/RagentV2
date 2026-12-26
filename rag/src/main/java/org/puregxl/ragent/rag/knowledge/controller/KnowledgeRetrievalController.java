@@ -30,6 +30,7 @@ public class KnowledgeRetrievalController {
                 .userId(UserContext.getUserId())
                 .knowledgeBaseIds(List.of(knowledgeBaseId))
                 .query(input.getQuery())
+                .mode(input.getMode())
                 .topK(input.getTopK())
                 .scoreThreshold(input.getScoreThreshold())
                 .build();

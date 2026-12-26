@@ -24,6 +24,12 @@ public class KnowledgeHit {
     private Integer endPage;
     private Map<String, Object> metadata;
 
-    /** 余弦相似度，范围 [-1, 1]，越大越相关。 */
+    /** 混合检索时记录两路原始分数和从 1 开始的名次，未命中的通道为空。 */
+    private Double vectorScore;
+    private Integer vectorRank;
+    private Double keywordScore;
+    private Integer keywordRank;
+
+    /** 当前模式的排序分数，分别为余弦相似度、ts_rank 或 RRF 分数。 */
     private Double score;
 }

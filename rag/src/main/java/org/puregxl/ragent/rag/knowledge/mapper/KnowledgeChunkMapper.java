@@ -7,7 +7,7 @@ import org.puregxl.ragent.rag.knowledge.entity.KnowledgeChunk;
 
 import java.util.List;
 
-/** 正式切片的持久化与向量检索。 */
+/** 正式切片的持久化与检索。 */
 public interface KnowledgeChunkMapper extends BaseMapper<KnowledgeChunk> {
 
     /** 按余弦距离取指定知识库的前 K 条切片，查询时重新核对模型和可见状态。 */
@@ -16,4 +16,15 @@ public interface KnowledgeChunkMapper extends BaseMapper<KnowledgeChunk> {
                                       @Param("queryVector") float[] queryVector,
                                       @Param("topK") int topK,
                                       @Param("scoreThreshold") double scoreThreshold);
+
+    /** 标题和正文使用同一套分词规则，返回全文匹配分数最高的候选。 */
+    List<KnowledgeHit> searchByKeyword(@Param("knowledgeBaseId") Long knowledgeBaseId,
+                                       @Param("modelId") String modelId,
+                                       @Param("query") String query,
+                                       @Param("topK") int topK);
+
+    /** 两路查询可能跨越一次重新发布，融合后核对候选是否仍然可见。 */
+    List<Long> selectVisibleIds(@Param("knowledgeBaseId") Long knowledgeBaseId,
+                                @Param("modelId") String modelId,
+                                @Param("ids") List<Long> ids);
 }

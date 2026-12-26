@@ -11,6 +11,7 @@ import org.puregxl.ragent.framework.context.UserContext;
 import org.puregxl.ragent.framework.context.UserInfoDTO;
 import org.puregxl.ragent.framework.exception.ClientException;
 import org.puregxl.ragent.framework.retrieval.RetrievalService;
+import org.puregxl.ragent.framework.retrieval.model.RetrievalMode;
 import org.puregxl.ragent.framework.retrieval.model.RetrievalRequest;
 import org.puregxl.ragent.infra.embedding.EmbeddingService;
 import org.puregxl.ragent.infra.token.HeuristicTokenCounterService;
@@ -29,7 +30,7 @@ import org.puregxl.ragent.rag.knowledge.mapper.*;
 import org.puregxl.ragent.rag.knowledge.mq.ChunkEmbeddingListener;
 import org.puregxl.ragent.rag.knowledge.mq.ChunkMessageSender;
 import org.puregxl.ragent.rag.knowledge.mq.ChunkPreviewListener;
-import org.puregxl.ragent.rag.rag.core.retrieval.DefaultRetrievalService;
+import org.puregxl.ragent.rag.rag.core.retrieval.RetrievalConfiguration;
 import org.puregxl.ragent.rag.knowledge.mq.ChunkTaskMessage;
 import org.puregxl.ragent.rag.knowledge.service.KnowledgeChunkService;
 import org.puregxl.ragent.rag.knowledge.service.impl.*;
@@ -72,7 +73,7 @@ class KnowledgeChunkPgsqlIntegrationTest {
     @ComponentScan("org.puregxl.ragent.rag.knowledge.ingestion")
     @Import({ChunkWorkerConfiguration.class, KnowledgeChunkServiceImpl.class, ChunkPublisher.class, ChunkAccess.class,
             ChunkPreviewWorker.class, ChunkEmbeddingWorker.class, ChunkTaskDispatcher.class, ChunkMessageSender.class,
-            ChunkPreviewListener.class, ChunkEmbeddingListener.class, DefaultRetrievalService.class})
+            ChunkPreviewListener.class, ChunkEmbeddingListener.class, RetrievalConfiguration.class})
     static class Config {
         @Bean EmbeddingService embeddings() { return mock(EmbeddingService.class); }
         @Bean RocketMQTemplate template() { return mock(RocketMQTemplate.class); }
@@ -320,11 +321,19 @@ class KnowledgeChunkPgsqlIntegrationTest {
                 .thenReturn(Collections.nCopies(4096, 0.25f));
         Long next = preview();
         service.confirm(kb, doc, next);
-        assertThat(retrieval.retrieve(query).getHits()).hasSize(2)
-                .allMatch(hit -> first.toString().equals(hit.getBatchId()));
+        assertPublishedBatch(query, first);
         embeddingListener.onMessage(latest(next));
+        assertPublishedBatch(query, next);
+    }
+
+    private void assertPublishedBatch(RetrievalRequest query, Long batch) {
+        query.setMode(RetrievalMode.VECTOR);
         assertThat(retrieval.retrieve(query).getHits()).hasSize(2)
-                .allMatch(hit -> next.toString().equals(hit.getBatchId()));
+                .allMatch(hit -> batch.toString().equals(hit.getBatchId()));
+        query.setMode(RetrievalMode.HYBRID);
+        assertThat(retrieval.retrieve(query).getHits()).hasSize(2)
+                .allMatch(hit -> batch.toString().equals(hit.getBatchId()))
+                .anyMatch(hit -> hit.getKeywordRank() != null && hit.getVectorRank() != null);
     }
 
     @Test void autoKeepsChapterPathsFromHttpPreviewThroughPublication() throws Exception {
