@@ -15,7 +15,7 @@ RAG 依赖方向为 `bootstrap → rag → infra → framework`，智能体模�
 
 会话记忆从 [memory.md](docs/memory/memory.md) 开始阅读，包含多轮问答示例、窗口裁剪规则、会话接口和 PostgreSQL 初始化步骤。
 
-[RAG 与 Agent 协作设计](docs/rag/rag.md) 介绍知识检索和对话的分工。管理员可通过[向量检索接口](docs/rag/retrieval.md)验证已发布的[文档切片](docs/knowledge/chunking.md)。聊天和 Agent 尚未接入检索。
+[RAG 与 Agent 协作设计](docs/rag/rag.md) 介绍知识检索和对话的分工。管理员可通过[向量、关键词和混合检索接口](docs/rag/retrieval.md)验证已发布的[文档切片](docs/knowledge/chunking.md)。聊天和 Agent 尚未接入检索。
 
 ## 构建
 
@@ -175,4 +175,4 @@ flowchart LR
 
 ## 知识库管理
 
-启用 `pgsql` profile 后提供知识库创建、修改、逻辑删除、详情、分页及启用/禁用接口。默认连接本地 `ragent_v2` 数据库，数据库环境变量和接口说明见 [bootstrap/README.md](bootstrap/README.md#知识库管理)。[文档管理与原文件访问](bootstrap/README.md#文档管理与原文件访问)支持上传、查询、改名、启停、删除、下载与在线预览。[文档切块](docs/knowledge/chunking.md)通过 RocketMQ 异步试切，确认后使用硅基流动生成文本向量并发布到 pgvector。启动新版前请执行 004、[005 迁移](rag/src/main/resources/db/pgsql/005_async_chunking.sql) 和 [007 任务投递迁移](rag/src/main/resources/db/pgsql/007_chunk_delivery.sql)，并配置两个 RocketMQ 普通消息 Topic。
+启用 `pgsql` profile 后提供知识库创建、修改、逻辑删除、详情、分页及启用/禁用接口。默认连接本地 `ragent_v2` 数据库，数据库环境变量和接口说明见 [bootstrap/README.md](bootstrap/README.md#知识库管理)。[文档管理与原文件访问](bootstrap/README.md#文档管理与原文件访问)支持上传、查询、改名、启停、删除、下载与在线预览。[文档切块](docs/knowledge/chunking.md)通过 RocketMQ 异步试切，确认后使用硅基流动生成文本向量并发布到 pgvector。启动新版前请执行 004、[005 迁移](rag/src/main/resources/db/pgsql/005_async_chunking.sql) 和 [007 任务投递迁移](rag/src/main/resources/db/pgsql/007_chunk_delivery.sql)，并配置两个 RocketMQ 普通消息 Topic。关键词和混合检索还需执行 [008 迁移](rag/src/main/resources/db/pgsql/008_keyword_search.sql)。

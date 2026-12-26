@@ -115,7 +115,7 @@ java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=p
 
 模型 ID 和维度是配置示例，需要与实际服务匹配。创建最少只需 `name`；切分默认 800 字符、重叠 100 字符。PUT 为完整修改：未传的可选字段清空，未传的切分参数使用默认值；启用状态通过独立接口修改。分页返回 `pageNum`、`pageSize`、`total`、`records`，每页最多 100 条，按创建时间、ID 倒序。
 
-已有成功向量索引时，直接修改向量模型或维度会被拒绝，需后续实现重建流程。禁用只改变知识库自身状态，保留子记录的启用设置；后续检索服务必须校验父级状态。删除目前只处理 PostgreSQL 逻辑标记，文件和向量物理清理由后续存储功能接入。
+已有成功向量索引时，直接修改向量模型或维度会被拒绝，需后续实现重建流程。禁用只改变知识库自身状态，保留子记录的启用设置；三种检索模式均校验父级状态。删除目前只处理 PostgreSQL 逻辑标记，文件和向量物理清理由后续存储功能接入。
 
 真实 PostgreSQL 集成测试（需先启动 PostgreSQL 并建表）：
 
@@ -128,7 +128,7 @@ mvn -pl bootstrap -am -Dtest=KnowledgeBasePgsqlIntegrationTest \
 
 ## 文档管理与原文件访问
 
-升级前执行 [004 建表脚本](../rag/src/main/resources/db/pgsql/004_create_chunking.sql) 和 [005 迁移](../rag/src/main/resources/db/pgsql/005_async_chunking.sql)，再执行 [007 任务投递迁移](../rag/src/main/resources/db/pgsql/007_chunk_delivery.sql)。RocketMQ 主题和硅基流动配置见[部署说明](../docs/knowledge/chunking.md#首次部署)。
+升级前执行 [004 建表脚本](../rag/src/main/resources/db/pgsql/004_create_chunking.sql) 和 [005 迁移](../rag/src/main/resources/db/pgsql/005_async_chunking.sql)，再执行 [007 任务投递迁移](../rag/src/main/resources/db/pgsql/007_chunk_delivery.sql)。启用[混合检索](../docs/rag/retrieval.md)前执行 [008 关键词索引迁移](../rag/src/main/resources/db/pgsql/008_keyword_search.sql)。RocketMQ 主题和硅基流动配置见[部署说明](../docs/knowledge/chunking.md#首次部署)。
 
 `KnowledgeDocumentController` 统一处理文件接口。路径前缀为 `/knowledge-base/{kb-id}/docs`，所有请求都需要 `s-token` 请求头。路径中的 `{id}` 是上传返回的文档 ID。前端应将 ID 保留为字符串。
 

@@ -19,6 +19,12 @@ docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d
   < rag/src/main/resources/db/pgsql/004_create_chunking.sql
 docker exec -i postgres psql -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 \
   < rag/src/main/resources/db/pgsql/005_async_chunking.sql
+docker exec -i postgres psql -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 \
+  < rag/src/main/resources/db/pgsql/007_chunk_delivery.sql
+docker exec -i postgres psql -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 \
+  < rag/src/main/resources/db/pgsql/008_keyword_search.sql
+docker exec -i postgres psql -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 \
+  < rag/src/main/resources/db/pgsql/008_verify_keyword_search.sql
 docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1' \
   < system/src/main/resources/db/pgsql/001_create_user.sql
 ```
@@ -47,7 +53,14 @@ java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=p
 
 在目标数据库执行 `001_verify_knowledge_tables.sql`，核验四张表的字段、默认值、索引和 pgvector 运算。
 `PgvectorIntegrationTest` 使用事务内临时三维向量表验证余弦距离与 HNSW 建索引；不创建永久向量业务表。
-业务向量保存在预览表和正式切片表的 `embedding vector(4096)` 字段。[管理员向量检索](../../../../../../docs/rag/retrieval.md)使用 pgvector 精确余弦距离查询，仅读取 `001`、`004`、`005` 已有的知识库、文档和正式切片字段。无需新增表、索引或数据迁移，回退应用即可撤销接口。聊天检索和近似向量索引未启用。
+业务向量保存在预览表和正式切片表的 `embedding vector(4096)` 字段。[管理员检索](../../../../../../docs/rag/retrieval.md)保留 pgvector 精确余弦查询，另支持 PostgreSQL 关键词检索和 RRF 融合。
+
+## 008 关键词检索迁移
+
+- 在业务 schema 执行 [008 迁移](008_keyword_search.sql)。首次生成 `knowledge_chunk.search_terms` 会锁表并回填已有正式切片，大表请预留维护窗口和磁盘空间。数据库自动维护生成列，应用无需写入该字段，也无需重新切分或请求向量模型。
+- 新增两个分词函数和部分 GIN 索引 `idx_chunk_search_terms`。不修改预览表、权限、序列和业务配置。后续若变更分词函数，需重新生成已有行的词元。
+- 执行 [008 校验](008_verify_keyword_search.sql)，确认生成列与索引检查均为真，缺失行数为 0，中文和编号样例三项均为真。
+- 回退时先停止关键词与混合检索，回退应用或只调用 `VECTOR`，再执行 [008 回滚](008_rollback_keyword_search.sql)。该脚本只移除派生列、索引和两个函数，保留正文、向量和发布记录。
 
 ## 数据库变更审计
 

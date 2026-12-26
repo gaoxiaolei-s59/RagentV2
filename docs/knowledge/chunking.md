@@ -1,6 +1,6 @@
 # 文档切块与向量化
 
-文档上传到 RustFS 后，点击「开始切分」提交异步任务。预览阶段不调用模型。点击「确认入库」后，后台把切片文本发送到硅基流动，向量和正文一起写入 PostgreSQL。管理员可以通过[向量检索接口](../rag/retrieval.md)检查正式切片的命中情况，当前聊天还未读取这些切片。
+文档上传到 RustFS 后，点击「开始切分」提交异步任务。预览阶段不调用模型。点击「确认入库」后，后台把切片文本发送到硅基流动，向量和正文一起写入 PostgreSQL。管理员可以通过[检索接口](../rag/retrieval.md)检查正式切片的命中情况，当前聊天还未读取这些切片。
 
 ## 从页面到正式切块
 
@@ -79,13 +79,15 @@ sequenceDiagram
 
 ## 首次部署
 
-按[数据源文档](../../rag/src/main/resources/db/pgsql/README.md)初始化 PostgreSQL 和 pgvector。新环境按顺序执行 001、004、005、007，跳过旧事务凭证脚本 006。已执行 005 或 006 的环境只需执行 007 和校验。切换前停止旧版进程，避免两套调度器同时运行。
+按[数据源文档](../../rag/src/main/resources/db/pgsql/README.md)初始化 PostgreSQL 和 pgvector。新环境按顺序执行 001、004、005、007、008，跳过旧事务凭证脚本 006。已执行 005 或 006 的环境继续执行 007、008 和各自的校验脚本。切换前停止旧版进程，避免两套调度器同时运行。
 
 007 复用 `knowledge_chunk_task`，旧排队任务立即可补投，执行中的任务保留租约。旧凭证表为空时移除，有历史数据则保留备份，应用不再读写。旧事务 Topic 不复用，已自定义环境变量的部署也需改用普通消息 Topic。
 
 ```bash
 psql -v ON_ERROR_STOP=1 -f rag/src/main/resources/db/pgsql/007_chunk_delivery.sql
 psql -v ON_ERROR_STOP=1 -f rag/src/main/resources/db/pgsql/007_verify_chunk_delivery.sql
+psql -v ON_ERROR_STOP=1 -f rag/src/main/resources/db/pgsql/008_keyword_search.sql
+psql -v ON_ERROR_STOP=1 -f rag/src/main/resources/db/pgsql/008_verify_keyword_search.sql
 docker start rmqnamesrv rmqbroker
 for topic in RagentChunkPreviewNormal RagentChunkEmbeddingNormal; do
   docker exec rmqbroker sh mqadmin updateTopic -n rmqnamesrv:9876 -b 127.0.0.1:10911 -t "$topic" -r 4 -w 4 -a +message.type=NORMAL
@@ -175,7 +177,7 @@ curl -sS -H "$auth" "$url?pageNum=1&pageSize=20" | jq .
 - PostgreSQL 的 `knowledge_chunk_task` 保存任务和参数，`knowledge_chunk_preview` 保存预览正文。默认有效期 24 小时，可用 `CHUNK_PREVIEW_HOURS` 调整。清理任务每分钟处理最多 100 份过期快照。排队和执行中的任务跳过清理。
 - 工作租约为 5 分钟，超时后由调度器重新投递。只有存在其他工作实例时才应设置 `CHUNK_WORKER_ENABLED=false`。
 - 同一文档同时只允许一个待发布或执行中的任务。原件或当前正式批次已变化时，旧快照需重新生成。正式发布按 200 条分批写入同一事务，成功时更新文档的长度和重叠参数。失败会回滚旧切片的逻辑删除，保留既有正式内容。已发布数量在事务成功后一次更新到总数。
-- 仅在独立、可丢弃且已执行 001、004、005 和 007 的测试库运行 `mvn -pl bootstrap -am -Dchunk.pgsql.test=true -Dtest=KnowledgeChunkPgsqlIntegrationTest -Dsurefire.failIfNoSpecifiedTests=false test`。测试跨事务提交，使用模拟对象存储，会留下测试记录。
+- 仅在独立、可丢弃且已执行 001、004、005、007 和 008 的测试库运行 `mvn -pl bootstrap -am -Dchunk.pgsql.test=true -Dtest=KnowledgeChunkPgsqlIntegrationTest -Dsurefire.failIfNoSpecifiedTests=false test`。测试跨事务提交，使用模拟对象存储，会留下测试记录。
 
 ### RocketMQ 联调
 
