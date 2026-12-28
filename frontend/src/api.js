@@ -79,11 +79,15 @@ export const remove = id => json(path(id), { method: 'DELETE' })
 export const rename = (id, title) => json(path(id), {
   method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title }),
 })
+// 来源 URL 仅由当前会话、任务和已验证的引用编号构造。
+export const citation = (id, taskId, ref) =>
+  json(path(id) + '/messages/' + encodeURIComponent(taskId) + '/citations/' + encodeURIComponent(ref))
 export const stop = taskId => json(base + '/chat/stop?' + new URLSearchParams({ taskId }), { method: 'POST' })
 
 // 使用 fetch 读取 SSE，避免 EventSource 断线重连时重复提交同一问题。
-export async function streamChat({ question, conversationId, deepThinking = false }, onEvent, signal) {
+export async function streamChat({ question, conversationId, knowledgeBaseId, deepThinking = false }, onEvent, signal) {
   const params = new URLSearchParams({ question, deepThinking })
+  if (knowledgeBaseId) params.set('knowledgeBaseId', knowledgeBaseId)
   if (conversationId) params.set('conversationId', conversationId)
   const res = await request(base + '/chat?' + params, { signal, headers: { Accept: 'text/event-stream' } })
   if (!res.ok || !res.headers.get('content-type')?.includes('text/event-stream')) {

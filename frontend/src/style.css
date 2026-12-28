@@ -176,3 +176,23 @@ footer button { padding: 6px 16px; }
   .chat .composer { padding: 8px 12px; }
   .chat .disclaimer { display: none; }
 }
+
+/* 知识库选择与本轮引用 */
+.rag-picker { margin-left: 8px; min-width: 0; max-width: 42%; }
+.rag-picker span, .rag-sources span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.composer .row > :not(.rag-picker) { flex-shrink: 0; }
+.rag-options { display: grid; max-height: 45vh; overflow: auto; margin-bottom: 12px; }
+.rag-options button { justify-content: flex-start; padding: 9px; text-align: left; }
+.rag-options .lucide-check { margin-left: auto; color: var(--active); }
+.rag-options button:hover, .rag-sources button:hover { background: var(--hover); }
+.rag-sources, .meta { display: flex; flex-wrap: wrap; }
+.rag-sources { gap: 6px; margin-top: 12px; }
+.rag-sources button { max-width: 100%; font-size: 13px; padding: 5px 10px; color: var(--mid); border: 1px solid var(--line); }
+.rag-sources strong, .rag-ref { color: var(--active); }
+.rag-ref { padding: 0 4px; margin-inline: 2px; font-size: .85em; background: var(--tint); }
+.rag-text { max-height: 50vh; overflow-y: auto; white-space: pre-wrap; line-height: 1.8; }
+@media (max-width: 490px) {
+  .rag-picker + .count { display: none; }
+  .composer .row .send { margin-left: auto; }
+  .rag-picker { max-width: calc(100% - 160px); }
+}

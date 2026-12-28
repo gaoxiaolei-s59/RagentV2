@@ -18,6 +18,6 @@ public class UserServiceImpl implements UserService {
         if (user == null) {
             throw new ClientException("当前用户信息不存在，请重新登录");
         }
-        return UserResponse.builder().userName(user.getUserName()).avatar(user.getAvatar()).build();
+        return UserResponse.builder().userName(user.getUserName()).avatar(user.getAvatar()).role(user.getRole()).build();
     }
 }

@@ -19,6 +19,7 @@ function App({ user, logout }) {
   const [help, setHelp] = useState(false)
   const [refresh, setRefresh] = useState(0)
   const [session, setSession] = useState(null)
+  const [base, setBase] = useState(null)
   const [turns, setTurns] = useState([])
   const [nextPage, setNextPage] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -90,6 +91,7 @@ function App({ user, logout }) {
     request.current?.abort()
     setLoading(false)
     setSession(item)
+    setBase(null)
     setTurns([])
     setNextPage(null)
     setNotice('')
@@ -115,21 +117,21 @@ function App({ user, logout }) {
     }
   }
 
-  async function send(question, deepThinking) {
+  async function send(question, deepThinking, knowledgeBaseId) {
     if (active.current || loading) return
     const task = { controller: new AbortController() }
     active.current = task
     stick.current = true
     setStreaming(true)
     setNotice('')
-    const turn = { question, deepThinking, status: 'GENERATING', answer: '', thinking: '' }
+    const turn = { question, deepThinking, knowledgeBaseId, citations: [], status: 'GENERATING', answer: '', thinking: '' }
     setTurns(rows => [...rows, { ...turn }])
     function update() {
       const snapshot = { ...turn }
       setTurns(rows => [...rows.slice(0, -1), snapshot])
     }
     try {
-      await api.streamChat({ question, deepThinking, conversationId: session?.conversationId }, (event, data) => {
+      await api.streamChat({ question, deepThinking, knowledgeBaseId, conversationId: session?.conversationId }, (event, data) => {
         switch (event) {
           case 'meta':
             task.id = data.taskId
@@ -138,6 +140,8 @@ function App({ user, logout }) {
             setRefresh(n => n + 1)
             if (task.stopRequested) cancel()
             break
+          case 'retrieval': turn.retrieval = data; break
+          case 'citation': turn.citations = [...turn.citations, data]; break
           case 'thinking': turn.thinking += data.delta; break
           case 'content': turn.answer += data.delta; break
           case 'done':
@@ -196,19 +200,21 @@ function App({ user, logout }) {
           {loading ? <p className="loading">正在加载对话…</p>
             : nextPage && <button className="older" disabled={streaming}
                 onClick={() => load(session, nextPage)}>{nextPage === 1 ? '重新加载' : '查看更早的消息'}</button>}
-          {turns.map((turn, i) => <Messages key={turn.taskId || i} turn={turn}
+          {turns.map((turn, i) => <Messages key={turn.taskId || i} turn={turn} conversationId={session?.conversationId}
             retry={i === turns.length - 1 && !streaming && !loading && ['FAILED', 'TIMEOUT'].includes(turn.status)
-              ? () => send(turn.question, turn.deepThinking) : null} />)}
+              ? () => send(turn.question, turn.deepThinking, turn.knowledgeBaseId) : null} />)}
         </div>
       </div>}
       {notice && <div role="alert">{notice}</div>}
       <Composer key={draftKey} welcome={welcome} busy={loading || streaming || nextPage === 1}
+        canSearch={user.role === 'admin'} base={base} onBase={setBase}
         streaming={streaming} stopping={stopping} onSend={send} onStop={cancel} />
       <div className="disclaimer">内容由 AI 生成，请注意甄别</div>
     </main>
     {help && <Dialog title="使用帮助" close={() => setHelp(false)}>
       <p>按 Enter 发送，Shift + Enter 换行。每次最多输入 500 个字符。</p>
       <p>开启深度思考后可展开查看模型返回的思考过程。点击方形停止按钮可中止生成。</p>
+      {user.role === 'admin' && <p>在输入框选择一个知识库即可依据原文提问。生成结束后，点击引用编号查看对应切片。切换会话会清空选库。</p>}
       <p>历史对话保存在当前账号下，重新打开原会话可以继续追问。新会话从空白上下文开始。</p>
     </Dialog>}
   </div>

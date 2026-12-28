@@ -20,4 +20,7 @@ public class UserResponse {
      * 头像地址
      */
     private String avatar;
+
+    /** 用于前端展示可用操作，实际权限由服务端校验。 */
+    private String role;
 }

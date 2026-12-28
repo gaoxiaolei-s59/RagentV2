@@ -83,3 +83,13 @@ test('没有终态就断开时，不能把回答当成完成，也不能自动�
   await assert.rejects(streamChat({ question: 'a' }, () => {}), /中断/)
   assert.equal(fetch.mock.callCount(), 1)
 })
+
+test('知识库 ID 按字符串透传，检索与引用事件保持顺序', async t => {
+  const frames = [['retrieval', { selected: 1 }], ['citation', { ref: 1 }], ['done', {}]]
+  stream(t, frames)
+  const seen = []
+  const knowledgeBaseId = '9007199254740993'
+  await streamChat({ question: 'test', knowledgeBaseId }, (type, data) => seen.push([type, data]))
+  assert.equal(new URL(fetch.mock.calls[0].arguments[0], 'http://local').searchParams.get('knowledgeBaseId'), knowledgeBaseId)
+  assert.deepEqual(seen, frames)
+})
