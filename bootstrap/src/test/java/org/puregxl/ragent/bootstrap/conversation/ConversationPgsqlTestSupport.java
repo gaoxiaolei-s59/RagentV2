@@ -40,6 +40,8 @@ public abstract class ConversationPgsqlTestSupport {
         assertThat(jdbc.queryForObject("SELECT current_schema()", String.class)).isEqualTo(schema);
         script("create");
         script("create");
+        new ResourceDatabasePopulator(new ClassPathResource("db/pgsql/009_chat_citations.sql")).execute(source);
+        assertThat(jdbc.queryForObject("SELECT current_schema()", String.class)).isEqualTo(schema);
     }
 
     protected void script(String operation) {
