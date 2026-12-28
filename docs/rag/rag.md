@@ -1,9 +1,10 @@
 # RAG 与 Agent 如何共用知识库
 
-**当前进度**　第二阶段已完成。[管理员检索接口](retrieval.md)支持在单个知识库中按向量、关键词或 RRF 混合方式召回正式切片。`/rag/v3/chat` 仍然只加载摘要和近期问答，再把本轮问题发给大模型。下文的三种对话模式、自动引用和 Agent 工具尚未接入，现有请求参数见[会话接口](../memory/api.md)。
+**当前进度**　第三阶段已完成。管理员在 `/rag/v3/chat` 指定 `knowledgeBaseId` 即可使用[单库混合检索、上下文构建和引用溯源](chat.md)。省略该参数保留普通对话。下文的统一模式路由和 Agent 工具属于后续设计。
 
 | 想了解什么 | 阅读入口 |
 | --- | --- |
+| 当前应用如何部署，任务、数据和会话如何流转 | [系统架构设计](../architecture.md) |
 | 从哪里取得可检索的正式切片 | [文档切块与向量化](../knowledge/chunking.md) |
 | 问题如何命中切片，来源如何进入回答 | [在线检索与引用](retrieval.md) |
 | Agent 如何调用同一个检索服务，用户中途停止怎么办 | [Agent 工具与会话](agent.md) |
@@ -55,12 +56,12 @@ flowchart TD
 
 ## 代码放在哪里
 
-当前 [RagChatServiceImpl](../../rag/src/main/java/org/puregxl/ragent/rag/rag/service/impl/RagChatServiceImpl.java) 管理登录用户、会话和任务，[RagChatPipeline](../../rag/src/main/java/org/puregxl/ragent/rag/rag/pipeline/RagChatPipeline.java) 负责加载历史和发起生成。[AgentRegistry](../../agent/src/main/java/org/puregxl/ragent/agent/AgentRegistry.java) 已能按名称创建智能体。两者都由 `bootstrap` 加载。
+当前 [RagChatServiceImpl](../../rag/src/main/java/org/puregxl/ragent/rag/rag/service/impl/RagChatServiceImpl.java) 管理登录用户、会话和任务，[RagChatPipeline](../../rag/src/main/java/org/puregxl/ragent/rag/rag/pipeline/RagChatPipeline.java) 负责加载历史、按需检索和发起生成。[AgentRegistry](../../agent/src/main/java/org/puregxl/ragent/agent/AgentRegistry.java) 已能按名称创建智能体。两者都由 `bootstrap` 加载。
 
-| 模块 | 建议增加的职责 | 依赖边界 |
+| 模块 | 职责与接入计划 | 依赖边界 |
 | --- | --- | --- |
-| `framework` | 在 `org.puregxl.ragent.framework.retrieval` 定义 `RetrievalService` 和请求、命中、结果 DTO | 公共类型只表达查询和证据，不引入 AgentScope、MyBatis 实体或 SSE |
-| `rag` | 在 `rag.core.retrieval` 实现检索，在 `knowledge` 的 Mapper XML 中写向量和关键词查询 | 复用 `infra` 的模型客户端。Prompt 组装和生成留在问答链路 |
+| `framework` | 已在 `org.puregxl.ragent.framework.retrieval` 定义 `RetrievalService` 和请求、命中、结果 DTO | 公共类型只表达查询和证据，不引入 AgentScope、MyBatis 实体或 SSE |
+| `rag` | 已在 `rag.core.retrieval` 实现检索，在 `knowledge` 的 Mapper XML 中写向量和关键词查询 | 复用 `infra` 的模型客户端。Prompt 组装和生成留在问答链路 |
 | `agent` | 在 `agent.tool` 增加 `KnowledgeSearchTool`，按请求绑定权限与取消信号 | 接入时增加对 `framework` 的依赖，通过接口检索，无需依赖 `rag` |
 | `bootstrap` | 装配实现和执行器，校验已启用模式的依赖 | 保持 `rag` 与 `agent` 互不依赖 |
 
@@ -72,7 +73,7 @@ flowchart TD
 | --- | --- | --- |
 | 1. 检索服务（已完成） | 管理员按问题向量查询单个知识库的正式切片 | 独立调用可命中讨论区，禁用或无权访问的资料不会出现 |
 | 2. 混合召回（已完成） | 抽象 Retriever，接入 PostgreSQL 关键词检索与 RRF | 编号整词匹配，两路重复切片合并，可查看各路名次与得分 |
-| 3. 基础 RAG | 接入现有 Pipeline，组装参考资料、控制 Token、返回来源 | 同一个问题能回答容量并定位原文，原有普通聊天和停止接口仍可用 |
+| 3. [基础 RAG](chat.md)（已完成） | 接入现有 Pipeline，组装参考资料、控制 Token、返回来源 | 同一个问题能回答容量并定位原文，原有普通聊天和停止接口仍可用 |
 | 4. 检索优化 | 用样例评估问题改写、融合参数和真实重排 | 对比追问、精确编号和无关问题的命中情况与耗时 |
 | 5. 模式路由 | 抽取 `ChatExecutor`，统一加载历史、注册任务和保存结果 | 切换模式时历史连续，当前问题只进入模型一次 |
 | 6. Agent 接入 | 适配模型、知识工具、事件和取消 | 同一轮多次调用工具只产生一个对话终态，取消后不再启动新工具 |

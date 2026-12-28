@@ -37,7 +37,7 @@ docker exec -i postgres sh -c 'PGPASSWORD=root psql -h 127.0.0.1 -U ragent_v2 -d
 
 文档切块依赖 [004 建表脚本](004_create_chunking.sql)。异步切分和向量化需要 [005 迁移](005_async_chunking.sql) 和 [005 校验](005_verify_async_chunking.sql)。普通消息投递复用任务表，执行 [007 迁移](007_chunk_delivery.sql) 和 [007 校验](007_verify_chunk_delivery.sql)。脚本自动回填旧任务的投递状态，无配置表 DML。新部署跳过 006。试切、任务恢复和回退说明见[文档切块](../../../../../../docs/knowledge/chunking.md)。
 
-流式问答、会话和会话摘要还需要依次执行 [002_create_conversation.sql](002_create_conversation.sql) 和 [003_create_memory.sql](003_create_memory.sql)。初始化与回滚步骤见[会话存储文档](../../../../../../docs/memory/storage.md)。
+流式问答、会话和会话摘要还需要依次执行 [002_create_conversation.sql](002_create_conversation.sql)、[003_create_memory.sql](003_create_memory.sql) 和 [009_chat_citations.sql](009_chat_citations.sql)。初始化与回滚步骤见[会话存储文档](../../../../../../docs/memory/storage.md)。
 
 使用 JDK 17：
 
@@ -61,6 +61,17 @@ java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar --spring.profiles.active=p
 - 新增两个分词函数和部分 GIN 索引 `idx_chunk_search_terms`。不修改预览表、权限、序列和业务配置。后续若变更分词函数，需重新生成已有行的词元。
 - 执行 [008 校验](008_verify_keyword_search.sql)，确认生成列与索引检查均为真，缺失行数为 0，中文和编号样例三项均为真。
 - 回退时先停止关键词与混合检索，回退应用或只调用 `VECTOR`，再执行 [008 回滚](008_rollback_keyword_search.sql)。该脚本只移除派生列、索引和两个函数，保留正文、向量和发布记录。
+
+## 009 问答引用迁移
+
+应用启动前在已有 002 的业务库执行。为 `rag_chat_turn` 增加可空的 `knowledge_base_id BIGINT` 和 `citations JSONB`，后者限定为数组。普通会话历史不回填。无需新表、索引、种子数据或重建向量。执行时需短暂获取表锁。
+
+```bash
+docker exec -i postgres psql -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 -1 -f - < rag/src/main/resources/db/pgsql/009_chat_citations.sql
+docker exec -i postgres psql -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 < rag/src/main/resources/db/pgsql/009_verify_chat_citations.sql
+```
+
+[校验](009_verify_chat_citations.sql)应返回上述两列和 `invalid_rows = 0`。可保留新列回退应用。需要删除字段时，先备份引用、回退应用，再执行 [009 回滚](009_rollback_chat_citations.sql)。回滚保留回答文字，原有编号会失去映射。
 
 ## 数据库变更审计
 

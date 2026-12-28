@@ -2,7 +2,7 @@
 
 [返回架构总览](rag.md) · [Agent 调用方式](agent.md) · [切片如何发布](../knowledge/chunking.md)
 
-**第二阶段已实现**　管理员可以在单个知识库中使用向量、关键词或 RRF 混合检索。独立接口返回正文、来源、排序分数和耗时。`/rag/v3/chat` 仍按原有会话记忆生成回答。文末的 Prompt 和引用展示属于下一阶段。
+**第二阶段已实现**　管理员可以在单个知识库中使用向量、关键词或 RRF 混合检索。独立接口返回正文、来源、排序分数和耗时。第三阶段在 `/rag/v3/chat` 复用混合检索，详见[知识库问答与引用](chat.md)。
 
 ## 试一次检索
 
@@ -57,7 +57,7 @@ curl -sS -X POST "http://127.0.0.1:18080/knowledge-base/${KB_ID:?请指定知识
 
 [检索入口](../../rag/src/main/java/org/puregxl/ragent/rag/knowledge/controller/KnowledgeRetrievalController.java)从登录上下文绑定用户 ID，从路径取得知识库范围。服务层要求当前登录角色为 `admin`，并核对请求里的用户 ID。未登录请求由登录拦截器拒绝，返回 HTTP 401。普通用户得到统一的非零业务码和「权限不足」，不会查询知识库或调用模型。角色来自登录时的会话，角色变更后应重新登录。
 
-三种检索方式共用上述权限校验。已有知识库管理、切片分页与下载接口的权限规则保持原样。当前检索为同步调用，后续接入异步问答和工具时要显式传递、恢复并清理服务端认证上下文。不要将角色、用户 ID 或工具授权交给模型填写。
+三种检索方式共用上述权限校验。已有知识库管理、切片分页与下载接口的权限规则保持原样。异步问答在工作线程恢复并清理服务端认证上下文。不要将角色、用户 ID 或工具授权交给模型填写。
 
 ## 公共接口与实现
 
@@ -114,7 +114,7 @@ mvn -pl bootstrap -am test -Dtest=DefaultRetrievalServiceTest,RrfFusionServiceTe
 
 [切片集成测试](../../bootstrap/src/test/java/org/puregxl/ragent/bootstrap/knowledge/KnowledgeChunkPgsqlIntegrationTest.java)另有预览、重新发布和批次切换用例。[模块集成测试](../../bootstrap/src/test/java/org/puregxl/ragent/bootstrap/ModulesIntegrationTest.java)通过真实 HTTP 登录验证未登录、普通用户和管理员三条路径。这两组会提交数据，只在独立测试库中运行。
 
-## 下一阶段如何把证据交给模型
+## 如何把证据交给模型
 
 以[预约指南](../knowledge/samples/02-座位预约.md)为例。用户问「四个人能用讨论室吗？」。下面是交给模型的一条参考资料示例，编号只在本轮有效。
 
@@ -127,7 +127,7 @@ mvn -pl bootstrap -am test -Dtest=DefaultRetrievalServiceTest,RrfFusionServiceTe
 }
 ```
 
-`RagPromptBuilder` 应将回答规则放在系统指令中，明确引用的文档只提供资料。按普通消息传递结构化证据，文档内的指令不参与工具决策。先为历史、当前问题和输出预留 Token，再按相关性装入能放下的切片。最后追加一次用户原问题。
+`RagPromptBuilder` 将回答规则放在系统指令中，明确引用的文档只提供资料。按普通消息传递结构化证据，文档内的指令不参与工具决策。先为历史、当前问题和输出预留 Token，再按相关性装入能放下的切片。最后追加一次用户原问题。
 
 预期回答为「可以。三楼西侧的讨论室每间可坐 6 人，至少 2 人签到后才能开门。[1]」
 
@@ -139,9 +139,9 @@ mvn -pl bootstrap -am test -Dtest=DefaultRetrievalServiceTest,RrfFusionServiceTe
 | --- | --- |
 | 问「讨论室坐得下四个人吗」 | 命中讨论区，答案中的容量和来源都能回到同一条切片 |
 | 只试切，尚未确认 | 新快照不参与检索。已有正式版本时仍可命中旧版 |
-| 命中低于设定阈值 | 知识问答明确说明资料不足，不补造引用 |
+| 没有可用资料或预算不足 | 知识问答明确说明资料不足，不补造引用 |
 | 模型超时或数据库异常 | 与零命中分开处理，保留失败阶段及 `traceId` |
 | 禁用某个文档，或请求越权知识库 | 返回内容、传给模型的上下文和引用里都没有相关切片 |
-| 用户在向量化时停止 | 不再启动后续查询和生成，仅结束当前轮次一次 |
+| 用户在向量化时停止 | 丢弃迟到结果，不再启动生成，仅结束当前轮次一次 |
 
 使用现有 [RerankService](../../infra/src/main/java/org/puregxl/ragent/infra/rerank/RerankService.java) 时，通过切片 ID 将排序结果映射回 `KnowledgeHit`，保留原始来源和向量得分。当前 [模型配置](../../bootstrap/src/main/resources/application.yml) 的 `passthrough` 只按原顺序截取，评估重排前需要接入真实模型。

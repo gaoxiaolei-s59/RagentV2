@@ -12,16 +12,18 @@
 
 ## 初始化 PostgreSQL
 
-在目标业务库使用有建表权限的业务角色执行，项目默认库为 `ragent_v2`。SQL 由部署者手动运行。已有会话表但缺少摘要表的环境只需执行 003 脚本。新环境可先阅读[基础库初始化说明](../../rag/src/main/resources/db/pgsql/README.md)。
+在目标业务库使用有建表权限的业务角色执行，项目默认库为 `ragent_v2`。SQL 由部署者手动运行。缺少摘要表时补执行 003。已有 002 和 003 的环境仍需执行 009。新环境可先阅读[基础库初始化说明](../../rag/src/main/resources/db/pgsql/README.md)。
 
 ```bash
 psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 -1 -f rag/src/main/resources/db/pgsql/002_create_conversation.sql
 psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 -f rag/src/main/resources/db/pgsql/002_verify_conversation.sql
 psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 -1 -f rag/src/main/resources/db/pgsql/003_create_memory.sql
 psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 -f rag/src/main/resources/db/pgsql/003_verify_memory.sql
+psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 -1 -f rag/src/main/resources/db/pgsql/009_chat_citations.sql
+psql -h 127.0.0.1 -U ragent_v2 -d ragent_v2 -v ON_ERROR_STOP=1 -f rag/src/main/resources/db/pgsql/009_verify_chat_citations.sql
 ```
 
-[建表 SQL](../../rag/src/main/resources/db/pgsql/002_create_conversation.sql) 可重复执行。已有同名对象时，使用[验证 SQL](../../rag/src/main/resources/db/pgsql/002_verify_conversation.sql) 核对结构。预期 13 列（会话 5 列、问答轮次 8 列）、5 个索引，最后一条查询返回 0 行。本次无需种子数据、额外扩展或业务配置表记录。
+[建表 SQL](../../rag/src/main/resources/db/pgsql/002_create_conversation.sql) 可重复执行。已有同名对象时，使用[验证 SQL](../../rag/src/main/resources/db/pgsql/002_verify_conversation.sql) 核对结构。执行 009 后新增 `knowledge_base_id` 与 `citations`，总计 15 列。仅执行 002 时预期 13 列（会话 5 列、问答轮次 8 列）、5 个索引，最后一条查询返回 0 行。本次无需种子数据、额外扩展或业务配置表记录。
 
 [003 建表脚本](../../rag/src/main/resources/db/pgsql/003_create_memory.sql) 只创建 `rag_conversation_summary`，不回填旧聊天。[核验脚本](../../rag/src/main/resources/db/pgsql/003_verify_memory.sql) 应返回 6 个字段、2 个外键，最后一条查询应为空。
 

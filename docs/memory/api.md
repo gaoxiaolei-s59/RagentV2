@@ -34,7 +34,8 @@ id=$("${client[@]}" -X POST "$base/conversations" -H 'Content-Type: application/
 | `GET /rag/v3/conversations/{id}/messages` | 路径中的会话 ID，查询参数同上 | `data` 按完整轮次分页，最新轮次优先 |
 | `PUT /rag/v3/conversations/{id}` | 必填 JSON `{"title":"新的标题"}` | `data` 为空 |
 | `DELETE /rag/v3/conversations/{id}` | 会话 ID | 删除会话和全部轮次，`data` 为空 |
-| `GET /rag/v3/chat` | 查询参数 `question`、`conversationId`、`deepThinking` | SSE 流 |
+| `GET /rag/v3/chat` | 查询参数 `question`、`conversationId`、`deepThinking`、可选 `knowledgeBaseId` | SSE 流 |
+| `GET /rag/v3/conversations/{id}/messages/{taskId}/citations/{ref}` | 本轮引用编号 | 校验管理员、归属和版本后返回原文切片 |
 | `POST /rag/v3/chat/stop` | 必填查询参数 `taskId` | 重复停止也成功，`data` 为空 |
 
 所有 JSON 请求体的媒体类型为 `application/json`。标题须为 1 至 128 个字符，纯空白无效。分页默认 `pageNum=1`、`pageSize=10`，页码从 1 开始，每页 1 至 100 条。删除会话会移除历史，正在运行的生成任务通过停止接口单独取消。
@@ -62,7 +63,7 @@ id=$("${client[@]}" -X POST "$base/conversations" -H 'Content-Type: application/
 
 ## 查询历史
 
-历史接口的分页结构与会话列表相同，`total` 按轮次统计。前端按 `sequence` 升序展示时，将每条记录拆成用户问题和助手回答。一个 `records` 元素示例如下。
+历史接口的分页结构与会话列表相同，`total` 按轮次统计。前端按 `sequence` 升序展示时，将每条记录拆成用户问题和助手回答。[知识库问答](../rag/chat.md)的管理员历史还包含字符串 `knowledgeBaseId` 和实际使用的 `citations`。下面是普通问答示例。
 
 ```json
 {
@@ -85,6 +86,8 @@ id=$("${client[@]}" -X POST "$base/conversations" -H 'Content-Type: application/
 | 事件 | data 示例 | 客户端处理 |
 | --- | --- | --- |
 | `meta` | `{"conversationId":"conv-1","taskId":"task-2","traceId":"trace-2"}` | 保存三个 ID。会话 ID 用于追问，任务 ID 用于停止，追踪 ID 用于排查 |
+| `retrieval` | `{"knowledgeBaseId":"42","mode":"HYBRID","hitCount":5,"selected":3,"elapsedMs":86}` | 仅选库后返回，展示检索耗时和入选数量 |
+| `citation` | `{"ref":1,"documentName":"预约指南","chunkId":"901"}`（节选） | 按轮次登记来源，回答保存后用编号打开原文 |
 | `thinking` | `{"delta":"分析中"}` | 可选的思考增量，仅本次展示 |
 | `content` | `{"delta":"299 元"}` | 按到达顺序拼接正文 |
 | `done` | `{"elapsedMs":845}` | 回答完成，停止监听 |
