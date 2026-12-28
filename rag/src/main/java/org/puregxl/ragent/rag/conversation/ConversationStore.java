@@ -6,6 +6,7 @@ import org.puregxl.ragent.rag.conversation.dto.response.ChatTurnResponse;
 import org.puregxl.ragent.rag.conversation.dto.response.ConversationPageResponse;
 import org.puregxl.ragent.rag.conversation.dto.response.ConversationResponse;
 import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
+import org.puregxl.ragent.rag.conversation.model.ChatCitation;
 import org.puregxl.ragent.rag.conversation.model.ConversationKey;
 
 import java.util.List;
@@ -52,6 +53,10 @@ public interface ConversationStore {
      * @return 只有首次成功写入终态时返回 true，删除或迟到的任务不能更新记忆
      */
     boolean finish(ConversationKey key, String taskId, String answer, ChatTurnStatus status);
+
+    /** 知识库问答结束时，使用同一轮次的条件更新原子写入答案与引用。 */
+    boolean finish(ConversationKey key, String taskId, String answer, ChatTurnStatus status,
+                   Long knowledgeBaseId, List<ChatCitation> citations);
 
     /**
      * 为短期记忆查询已完成且有回答正文的轮次，最新的在前。

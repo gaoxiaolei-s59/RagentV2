@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.PageDTO;
+import org.puregxl.ragent.framework.context.UserContext;
 import org.puregxl.ragent.rag.conversation.dto.request.ConversationPageRequest;
 import org.puregxl.ragent.rag.conversation.dto.response.ChatTurnResponse;
 import org.puregxl.ragent.rag.conversation.dto.response.ConversationPageResponse;
@@ -13,6 +14,7 @@ import org.puregxl.ragent.rag.conversation.entity.Conversation;
 import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
 import org.puregxl.ragent.rag.conversation.mapper.ChatTurnMapper;
 import org.puregxl.ragent.rag.conversation.mapper.ConversationMapper;
+import org.puregxl.ragent.rag.conversation.model.ChatCitation;
 import org.puregxl.ragent.rag.conversation.model.ConversationKey;
 import org.springframework.context.annotation.Profile;
 import org.springframework.dao.DuplicateKeyException;
@@ -104,7 +106,7 @@ public class PostgresConversationStore implements ConversationStore {
         PageDTO<ChatTurn> page = turns.selectPage(
                 new PageDTO<>(paging.getPageNum(), paging.getPageSize()), newestFirst(key));
         return new ConversationPageResponse<>(paging.getPageNum(), paging.getPageSize(), page.getTotal(),
-                page.getRecords().stream().map(PostgresConversationStore::toTurn).toList());
+                page.getRecords().stream().map(PostgresConversationStore::historyTurn).toList());
     }
 
     @Override
@@ -142,13 +144,24 @@ public class PostgresConversationStore implements ConversationStore {
     @Override
     @Transactional(isolation = Isolation.REPEATABLE_READ)
     public boolean finish(ConversationKey key, String taskId, String answer, ChatTurnStatus status) {
+        return finish(key, taskId, answer, status, null, List.of());
+    }
+
+    @Override
+    @Transactional(isolation = Isolation.REPEATABLE_READ)
+    public boolean finish(ConversationKey key, String taskId, String answer, ChatTurnStatus status,
+                          Long knowledgeBaseId, List<ChatCitation> citations) {
         if (conversations.exists(owned(key))) {
-            return turns.update(Wrappers.<ChatTurn>lambdaUpdate()
+            LambdaUpdateWrapper<ChatTurn> update = Wrappers.<ChatTurn>lambdaUpdate()
                     .eq(ChatTurn::getConversationId, key.getConversationId())
                     .eq(ChatTurn::getTaskId, taskId)
                     .eq(ChatTurn::getStatus, ChatTurnStatus.GENERATING)
                     .set(ChatTurn::getAnswer, answer)
-                    .set(ChatTurn::getStatus, status)) == 1;
+                    .set(ChatTurn::getStatus, status);
+            ChatTurn fields = new ChatTurn();
+            fields.setKnowledgeBaseId(knowledgeBaseId);
+            fields.setCitations(knowledgeBaseId == null ? null : citations);
+            return turns.update(fields, update) == 1;
         }
         return false;
     }
@@ -184,6 +197,17 @@ public class PostgresConversationStore implements ConversationStore {
         return Wrappers.<ChatTurn>lambdaQuery()
                 .eq(ChatTurn::getConversationId, key.getConversationId())
                 .orderByDesc(ChatTurn::getSeq);
+    }
+
+    /** 仅历史接口展开来源，短期记忆不带上轮的引用元数据。 */
+    private static ChatTurnResponse historyTurn(ChatTurn row) {
+        ChatTurnResponse turn = toTurn(row);
+        if (row.getKnowledgeBaseId() == null || UserContext.getUserContext() == null
+                || !"admin".equals(UserContext.getUserContext().getRole())) {
+            return turn;
+        }
+        return turn.toBuilder().knowledgeBaseId(row.getKnowledgeBaseId().toString())
+                .citations(row.getCitations()).build();
     }
 
     private static ChatTurnResponse toTurn(ChatTurn row) {

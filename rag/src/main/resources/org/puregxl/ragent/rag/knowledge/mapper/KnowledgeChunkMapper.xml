@@ -23,17 +23,39 @@
     </sql>
 
     <!-- 两路召回和融合后复查使用相同的发布范围。文档重发期间上一版正式切片仍然可见。 -->
-    <sql id="visibleChunks">
+    <sql id="publishedChunks">
         FROM knowledge_chunk c
         JOIN knowledge_document d ON d.id = c.document_id AND d.knowledge_base_id = c.knowledge_base_id
         JOIN knowledge_base b ON b.id = c.knowledge_base_id
-        WHERE c.knowledge_base_id = #{knowledgeBaseId}
-          AND b.embedding_model_id = #{modelId} AND b.embedding_dimension = 4096
+        WHERE b.embedding_dimension = 4096 AND b.embedding_model_id IS NOT NULL
           AND b.enabled AND b.del_flag = 0
           AND d.enabled AND d.del_flag = 0
           AND c.enabled AND c.del_flag = 0
           AND c.vector_status = 'READY' AND c.embedding IS NOT NULL
     </sql>
+
+    <sql id="visibleChunks">
+        <include refid="publishedChunks"/>
+          AND c.knowledge_base_id = #{knowledgeBaseId}
+          AND b.embedding_model_id = #{modelId}
+    </sql>
+
+    <!-- 查询时同时检查会话归属、引用编号、正式批次和当前可见性。历史批次允许为空。 -->
+    <select id="findCitation" resultMap="hit">
+        SELECT <include refid="hitColumns"/>
+        <include refid="publishedChunks"/>
+          AND EXISTS (
+              SELECT 1 FROM rag_chat_turn t
+              JOIN rag_conversation conv ON conv.id = t.conversation_id
+              CROSS JOIN LATERAL jsonb_array_elements(t.citations) AS refs(item)
+              WHERE conv.owner_id = #{ownerId} AND conv.id = #{conversationId}
+                AND t.task_id = #{taskId} AND t.knowledge_base_id = c.knowledge_base_id
+                AND (item->>'ref')::int = #{ref}
+                AND (item->>'documentId')::bigint = c.document_id
+                AND (item->>'chunkId')::bigint = c.id
+                AND (item->>'batchId')::bigint IS NOT DISTINCT FROM c.batch_id
+          )
+    </select>
 
     <select id="searchByVector" resultMap="hit">
         SELECT ranked.*, 1.0 - ranked.distance AS score

@@ -1,16 +1,20 @@
 package org.puregxl.ragent.rag.conversation.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
+import org.puregxl.ragent.rag.conversation.config.ChatCitationHandler;
 import org.puregxl.ragent.rag.conversation.enums.ChatTurnStatus;
+import org.puregxl.ragent.rag.conversation.model.ChatCitation;
 
 import java.time.Instant;
+import java.util.List;
 
 /** 每条记录保存一轮问答，正文与状态在生成结束时回写。 */
 @Data
-@TableName("rag_chat_turn")
+@TableName(value = "rag_chat_turn", autoResultMap = true)
 public class ChatTurn {
 
     /** 数据库主键为 (conversation_id, seq)，MyBatis-Plus 使用全局唯一的 task_id 定位单行。 */
@@ -31,6 +35,13 @@ public class ChatTurn {
 
     /** 任务结束时一次性回写的正文，不存储思考过程。 */
     private String answer;
+
+    /** 本轮选择的知识库。普通问答为空。 */
+    private Long knowledgeBaseId;
+
+    /** PostgreSQL JSONB，快照与回答在同一次条件更新中保存。 */
+    @TableField(typeHandler = ChatCitationHandler.class)
+    private List<ChatCitation> citations;
 
     /** 插入时由数据库默认设为 GENERATING，仅允许回写一次终态。 */
     private ChatTurnStatus status;

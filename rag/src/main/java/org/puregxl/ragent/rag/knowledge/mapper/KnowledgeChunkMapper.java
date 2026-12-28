@@ -23,6 +23,10 @@ public interface KnowledgeChunkMapper extends BaseMapper<KnowledgeChunk> {
                                        @Param("query") String query,
                                        @Param("topK") int topK);
 
+    /** 引用只能通过当前用户拥有的问答轮次回查，不接收客户端传入的切片 ID。 */
+    KnowledgeHit findCitation(@Param("ownerId") String ownerId, @Param("conversationId") String conversationId,
+                              @Param("taskId") String taskId, @Param("ref") int ref);
+
     /** 两路查询可能跨越一次重新发布，融合后核对候选是否仍然可见。 */
     List<Long> selectVisibleIds(@Param("knowledgeBaseId") Long knowledgeBaseId,
                                 @Param("modelId") String modelId,
