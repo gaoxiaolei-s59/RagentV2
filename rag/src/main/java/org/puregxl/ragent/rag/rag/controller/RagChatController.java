@@ -21,14 +21,15 @@ public class RagChatController {
     private final RagDefaultProperties ragDefaultProperties;
 
     /**
-     * 按会话流式回答用户问题，未传会话 ID 时通过 meta 事件返回新 ID。
+     * 指定知识库时使用混合检索，省略时保持普通对话。未传会话 ID 时通过 meta 事件返回新 ID。
      */
     @GetMapping(value = "/rag/v3/chat", produces = "text/event-stream;charset=UTF-8")
     public SseEmitter chat(@RequestParam @ChatQuestion String question,
                            @RequestParam(required = false) String conversationId,
+                           @RequestParam(required = false) Long knowledgeBaseId,
                            @RequestParam(required = false, defaultValue = "false") Boolean deepThinking) {
         SseEmitter sseEmitter = new SseEmitter(ragDefaultProperties.getSseTimeoutMs());
-        ragChatService.chat(question, conversationId, deepThinking, sseEmitter);
+        ragChatService.chat(question, conversationId, deepThinking, knowledgeBaseId, sseEmitter);
         return sseEmitter;
     }
 

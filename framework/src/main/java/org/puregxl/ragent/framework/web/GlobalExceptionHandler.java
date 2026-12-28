@@ -75,10 +75,10 @@ public class GlobalExceptionHandler {
      * 拦截应用内抛出的异常
      */
     @ExceptionHandler(value = {AbstractException.class})
-    public Result<Void> abstractException(HttpServletRequest request, AbstractException ex) {
+    public ResponseEntity<Result<Void>> abstractException(HttpServletRequest request, AbstractException ex) {
         if (ex.getCause() != null) {
             log.error("[{}] {} [ex] {}", request.getMethod(), request.getRequestURL().toString(), ex, ex.getCause());
-            return Results.failure(ex);
+            return jsonError(Results.failure(ex));
         }
         StringBuilder stackTraceBuilder = new StringBuilder();
         stackTraceBuilder.append(ex.getClass().getName()).append(": ").append(ex.getErrorMessage()).append("\n");
@@ -87,7 +87,7 @@ public class GlobalExceptionHandler {
             stackTraceBuilder.append("\tat ").append(stackTrace[i]).append("\n");
         }
         log.error("[{}] {} [ex] {} \n\n{}", request.getMethod(), request.getRequestURL().toString(), ex, stackTraceBuilder);
-        return Results.failure(ex);
+        return jsonError(Results.failure(ex));
     }
 
     /**
@@ -105,9 +105,14 @@ public class GlobalExceptionHandler {
      * 拦截无角色权限异常
      */
     @ExceptionHandler(value = NotRoleException.class)
-    public Result<Void> notRoleException(HttpServletRequest request, NotRoleException ex) {
+    public ResponseEntity<Result<Void>> notRoleException(HttpServletRequest request, NotRoleException ex) {
         log.warn("[{}] {} [auth] no-role: {}", request.getMethod(), getUrl(request), ex.getMessage());
-        return Results.failure(BaseErrorCode.CLIENT_ERROR.code(), "权限不足");
+        return jsonError(Results.failure(BaseErrorCode.CLIENT_ERROR.code(), "权限不足"));
+    }
+
+    // 建立 SSE 之前的业务错误仍走统一 JSON 格式，保留已有的业务错误码和 HTTP 状态。
+    private ResponseEntity<Result<Void>> jsonError(Result<Void> result) {
+        return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(result);
     }
 
     /**

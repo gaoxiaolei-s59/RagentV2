@@ -7,6 +7,10 @@ server:
   port: ${SERVER_PORT:18080}
 
 rag:
+  prompt:
+    # 包含历史、系统规则、证据、问题和输出预留，只用于知识库问答。
+    context-tokens: 12288
+    output-tokens: 2048
   retrieval:
     # 混合召回每路的候选数，实际取该值与请求 topK 中较大者。
     candidate-limit: 20
