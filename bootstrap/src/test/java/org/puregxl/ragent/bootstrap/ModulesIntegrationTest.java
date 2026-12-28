@@ -18,6 +18,11 @@ import org.puregxl.ragent.rag.conversation.mapper.ChatTurnMapper;
 import org.puregxl.ragent.rag.conversation.mapper.ConversationMapper;
 import org.puregxl.ragent.rag.conversation.model.ConversationKey;
 import org.puregxl.ragent.rag.knowledge.entity.KnowledgeBase;
+import org.puregxl.ragent.rag.knowledge.entity.KnowledgeChunk;
+import org.puregxl.ragent.rag.knowledge.entity.KnowledgeDocument;
+import org.puregxl.ragent.rag.knowledge.enums.ChunkVectorStatus;
+import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeChunkMapper;
+import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeDocumentMapper;
 import org.puregxl.ragent.rag.knowledge.mapper.KnowledgeBaseMapper;
 import org.puregxl.ragent.rag.rag.core.memory.ShortTermMemoryService;
 import org.puregxl.ragent.rag.rag.core.memory.entity.ConversationSummary;
@@ -41,6 +46,7 @@ import java.net.URLEncoder;
 import java.net.http.*;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
@@ -95,7 +101,9 @@ class ModulesIntegrationTest {
         candidate(properties, "chat", 0, "primary", "ollama", "primary-model");
         properties.add("ai.chat.candidates[0].supports-thinking", () -> true);
         candidate(properties, "chat", 1, "backup", "ollama", "backup-model");
+        properties.add("ai.embedding.default-model", () -> "embedding");
         candidate(properties, "embedding", 0, "embedding", "ollama", "embedding-model");
+        candidate(properties, "embedding", 1, "qwen3-vl-embedding-8b", "ollama", "Qwen/Qwen3-VL-Embedding-8B");
         candidate(properties, "rerank", 0, "rerank", "bailian", "rerank-model");
     }
 
@@ -228,6 +236,88 @@ class ModulesIntegrationTest {
             JsonObject result = JsonParser.parseString(response.body()).getAsJsonObject();
             assertThat(result.get("code").getAsString()).isEqualTo("0");
             return result.getAsJsonObject("data").get("token").getAsString();
+        }
+
+        @Test void hybridChatPersistsOnlyValidCitationsAndRechecksVisibility() throws Exception {
+            KnowledgeBase base = new KnowledgeBase();
+            base.setName("知识问答测试");
+            base.setEmbeddingModelId("qwen3-vl-embedding-8b");
+            base.setEmbeddingDimension(4096);
+            context.getBean(KnowledgeBaseMapper.class).insert(base);
+            KnowledgeDocument doc = new KnowledgeDocument();
+            doc.setKnowledgeBaseId(base.getId());
+            doc.setName("预约指南");
+            doc.setOriginalFilename("guide.md");
+            doc.setFileExtension("md");
+            doc.setContentType("text/markdown");
+            doc.setFileSize(40L);
+            doc.setStorageKey("guide/" + base.getId());
+            doc.setSha256("a".repeat(64));
+            doc.setChunkSize(800);
+            doc.setChunkOverlap(100);
+            KnowledgeDocumentMapper docs = context.getBean(KnowledgeDocumentMapper.class);
+            docs.insert(doc);
+            KnowledgeChunk chunk = new KnowledgeChunk();
+            chunk.setKnowledgeBaseId(base.getId());
+            chunk.setDocumentId(doc.getId());
+            chunk.setBatchId(555L);
+            chunk.setChunkNo(1);
+            chunk.setContent("reservation 讨论室容量为六人");
+            chunk.setContentHash("b".repeat(64));
+            chunk.setVectorStatus(ChunkVectorStatus.READY);
+            float[] vector = new float[4096];
+            Arrays.fill(vector, 0.25f);
+            chunk.setEmbedding(vector);
+            KnowledgeChunkMapper chunks = context.getBean(KnowledgeChunkMapper.class);
+            chunks.insert(chunk);
+            String admin = login(newAccount("admin"));
+            String anotherAdmin = login(newAccount("admin"));
+            try {
+                String id = UUID.randomUUID().toString();
+                String query = "question=reservation&conversationId=" + id + "&knowledgeBaseId=" + base.getId();
+                HttpRequest denied = HttpRequest.newBuilder(uri("/rag/v3/chat?" + query))
+                        .header("s-token", token).header("Accept", "text/event-stream").GET().build();
+                assertThat(HTTP.send(denied, HttpResponse.BodyHandlers.ofString()).body()).contains("权限不足");
+                HttpRequest invalid = HttpRequest.newBuilder(uri("/rag/v3/chat?question=test&knowledgeBaseId=0"))
+                        .header("s-token", admin).header("Accept", "text/event-stream").GET().build();
+                assertThat(HTTP.send(invalid, HttpResponse.BodyHandlers.ofString()).body()).contains("知识库 ID 无效");
+                assertThat(conversations.selectById(id)).isNull();
+                assertThat(MODEL.received()).isEmpty();
+                String events = chatWith(admin, query);
+                assertThat(events).contains("event:retrieval", "event:citation", "预约指南", "event:done")
+                        .doesNotContain("[99]", "容量为六人", "event:error");
+                assertThat(MODEL.received()).hasSize(2);
+                JsonArray messages = MODEL.received().get(1).body().getAsJsonArray("messages");
+                assertThat(messages.toString()).contains("容量为六人");
+                assertThat(messages.get(messages.size() - 1).getAsJsonObject().get("content").getAsString())
+                        .isEqualTo("reservation");
+                JsonObject turn = conversationRequest(admin, "GET", "/" + id + "/messages", null)
+                        .getAsJsonObject("data").getAsJsonArray("records").get(0).getAsJsonObject();
+                assertThat(turn.get("answer").getAsString()).isEqualTo("可坐六人[1]。");
+                assertThat(turn.getAsJsonArray("citations")).hasSize(1);
+                assertThat(turn.get("knowledgeBaseId").getAsString()).isEqualTo(base.getId().toString());
+                String route = "/" + id + "/messages/" + turn.get("taskId").getAsString() + "/citations/1";
+                assertThat(conversationRequest(admin, "GET", route, null).toString()).contains("容量为六人");
+                assertThat(conversationRequest(anotherAdmin, "GET", route, null).toString()).doesNotContain("容量为六人");
+                chunk.setBatchId(556L);
+                chunks.updateById(chunk);
+                assertThat(conversationRequest(admin, "GET", route, null).toString()).contains("引用已失效");
+                chunk.setBatchId(555L);
+                chunks.updateById(chunk);
+                docs.deleteById(doc.getId());
+                assertThat(conversationRequest(admin, "GET", route, null).toString()).doesNotContain("容量为六人");
+                MODEL.clear();
+                String empty = chatWith(admin, "question=reservation&knowledgeBaseId=" + base.getId());
+                assertThat(empty).contains("event:retrieval", "资料不足", "event:done").doesNotContain("event:citation");
+                assertThat(MODEL.received()).hasSize(1);
+                context.getBean(KnowledgeBaseMapper.class).deleteById(base.getId());
+                assertThat(chatWith(admin, query)).contains("event:error", "知识库检索失败")
+                        .doesNotContain("资料不足", "event:done");
+                assertThat(MODEL.received()).hasSize(1);
+            } finally {
+                StpUtil.logoutByTokenValue(admin);
+                StpUtil.logoutByTokenValue(anotherAdmin);
+            }
         }
 
         @Test void retrievalRequiresAdminSessionBeforeReadingKnowledge() throws Exception {

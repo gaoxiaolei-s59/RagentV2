@@ -99,6 +99,15 @@ final class LocalModelServer implements AutoCloseable {
             send(exchange, 500, "application/json", "{\"error\":\"模拟上游失败\"}");
         } else if (prompt.equals("wait-first") || prompt.equals("wait-next")) {
             waitForCancellation(exchange, prompt.equals("wait-next"));
+        } else if (prompt.equals("reservation")) {
+            send(exchange, 200, "text/event-stream", """
+                data: {"choices":[{"delta":{"content":"可坐六人["}}]}
+
+                data: {"choices":[{"delta":{"content":"1][99]。"}}]}
+
+                data: [DONE]
+
+                """);
         } else if (body.has("stream") && body.get("stream").getAsBoolean()) {
             send(exchange, 200, "text/event-stream", """
                 data: {"choices":[{"delta":{"reasoning_content":"分析中"}}]}
