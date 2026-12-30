@@ -6,9 +6,13 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.puregxl.ragent.agent.AgentRegistry;
 import org.puregxl.ragent.framework.convention.ChatRequest;
+import org.puregxl.ragent.framework.convention.RetrievedChunk;
 import org.puregxl.ragent.framework.web.GlobalExceptionHandler;
 import org.puregxl.ragent.infra.chat.*;
+import org.puregxl.ragent.infra.config.AIModelProperties;
 import org.puregxl.ragent.infra.embedding.EmbeddingService;
+import org.puregxl.ragent.infra.model.ModelTarget;
+import org.puregxl.ragent.infra.rerank.BaiLianRerankClient;
 import org.puregxl.ragent.infra.rerank.RerankService;
 import org.puregxl.ragent.infra.token.TokenCounterService;
 import org.puregxl.ragent.rag.conversation.ConversationStore;
@@ -49,6 +53,7 @@ import java.time.Duration;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
@@ -90,13 +95,12 @@ class ModulesIntegrationTest {
         if (testUrl != null && !testUrl.isBlank()) {
             properties.add("spring.datasource.url", () -> testUrl);
         }
-        for (String provider : List.of("ollama", "bailian")) {
+        for (String provider : List.of("ollama", "siliconflow")) {
             properties.add("ai.providers." + provider + ".url", MODEL::baseUrl);
             properties.add("ai.providers." + provider + ".api-key", () -> "local-test-key");
         }
         properties.add("ai.providers.ollama.endpoints.chat", () -> "/v1/chat/completions");
         properties.add("ai.providers.ollama.endpoints.embedding", () -> "/v1/embeddings");
-        properties.add("ai.providers.bailian.endpoints.rerank", () -> "/rerank");
         properties.add("ai.chat.default-model", () -> "primary");
         candidate(properties, "chat", 0, "primary", "ollama", "primary-model");
         properties.add("ai.chat.candidates[0].supports-thinking", () -> true);
@@ -104,7 +108,6 @@ class ModulesIntegrationTest {
         properties.add("ai.embedding.default-model", () -> "embedding");
         candidate(properties, "embedding", 0, "embedding", "ollama", "embedding-model");
         candidate(properties, "embedding", 1, "qwen3-vl-embedding-8b", "ollama", "Qwen/Qwen3-VL-Embedding-8B");
-        candidate(properties, "rerank", 0, "rerank", "bailian", "rerank-model");
     }
 
     private static void candidate(DynamicPropertyRegistry registry, String capability, int index,
@@ -170,6 +173,21 @@ class ModulesIntegrationTest {
             .containsExactly(List.of(0.1f, 0.2f, 0.3f), List.of(0.1f, 0.2f, 0.3f));
         assertThat(MODEL.received()).hasSize(1);
         assertThat(MODEL.received().get(0).body().getAsJsonArray("input")).hasSize(2);
+    }
+
+    @Test void bailianStillReadsNestedResults() {
+        AIModelProperties.ProviderConfig provider = new AIModelProperties.ProviderConfig();
+        provider.setUrl(MODEL.baseUrl());
+        provider.setApiKey("local-test-key");
+        provider.setEndpoints(Map.of("rerank", "/rerank"));
+        AIModelProperties.ModelCandidate candidate = new AIModelProperties.ModelCandidate();
+        candidate.setModel("rerank-model");
+        List<RetrievedChunk> ranked = context.getBean(BaiLianRerankClient.class).rerank("问题", List.of(
+                new RetrievedChunk("chunk-1", "doc-1", "片段一", null),
+                new RetrievedChunk("chunk-2", "doc-2", "片段二", null)),
+                1, new ModelTarget("rerank", candidate, provider));
+        assertThat(ranked).extracting(RetrievedChunk::getDocId).containsExactly("doc-2");
+        assertThat(MODEL.received().get(0).authorization()).isEqualTo("Bearer local-test-key");
     }
 
     @Test void rerankPreservesDocumentIdAndUsesProviderAuthentication() throws Exception {
@@ -286,8 +304,14 @@ class ModulesIntegrationTest {
                 String events = chatWith(admin, query);
                 assertThat(events).contains("event:retrieval", "event:citation", "预约指南", "event:done")
                         .doesNotContain("[99]", "容量为六人", "event:error");
-                assertThat(MODEL.received()).hasSize(2);
-                JsonArray messages = MODEL.received().get(1).body().getAsJsonArray("messages");
+                assertThat(MODEL.received()).extracting(LocalModelServer.Received::path)
+                        .containsExactly("/v1/embeddings", "/v1/rerank", "/v1/chat/completions");
+                JsonObject rank = MODEL.received().get(1).body();
+                assertThat(rank.get("model").getAsString()).isEqualTo("Qwen/Qwen3-Reranker-8B");
+                assertThat(rank.get("query").getAsString()).isEqualTo("reservation");
+                assertThat(rank.getAsJsonArray("documents").get(0).getAsString()).contains("容量为六人");
+                assertThat(rank.get("top_n").getAsInt()).isOne();
+                JsonArray messages = MODEL.received().get(2).body().getAsJsonArray("messages");
                 assertThat(messages.toString()).contains("容量为六人");
                 assertThat(messages.get(messages.size() - 1).getAsJsonObject().get("content").getAsString())
                         .isEqualTo("reservation");
@@ -299,6 +323,27 @@ class ModulesIntegrationTest {
                 String route = "/" + id + "/messages/" + turn.get("taskId").getAsString() + "/citations/1";
                 assertThat(conversationRequest(admin, "GET", route, null).toString()).contains("容量为六人");
                 assertThat(conversationRequest(anotherAdmin, "GET", route, null).toString()).doesNotContain("容量为六人");
+                MODEL.clear();
+                String followUp = chatWith(admin, query.replace("question=reservation", "question=capacity"));
+                assertThat(followUp).contains("event:done", "\"rewritten\":true");
+                assertThat(MODEL.received()).extracting(LocalModelServer.Received::path)
+                        .containsExactly("/v1/chat/completions", "/v1/embeddings", "/v1/rerank", "/v1/chat/completions");
+                assertThat(MODEL.received().get(0).body().toString()).contains("reservation", "capacity");
+                assertThat(MODEL.received().get(1).body().get("input").toString()).contains("reservation capacity");
+                assertThat(MODEL.received().get(2).body().get("query").getAsString()).isEqualTo("reservation capacity");
+                JsonArray answer = MODEL.received().get(3).body().getAsJsonArray("messages");
+                assertThat(answer.get(answer.size() - 1).getAsJsonObject().get("content").getAsString())
+                        .isEqualTo("capacity");
+                MODEL.clear();
+                String refusal = chatWith(admin, "question=unrelated&knowledgeBaseId=" + base.getId());
+                assertThat(refusal).contains("资料不足", "event:done", "\"selected\":0", "\"relevantCount\":0")
+                        .doesNotContain("event:citation", "event:error");
+                assertThat(MODEL.received()).extracting(LocalModelServer.Received::path)
+                        .containsExactly("/v1/embeddings", "/v1/rerank");
+                MODEL.clear();
+                assertThat(chatWith(admin, "question=broken&knowledgeBaseId=" + base.getId()))
+                        .contains("event:error", "精排失败").doesNotContain("资料不足", "event:done");
+                assertThat(MODEL.received()).hasSize(2);
                 chunk.setBatchId(556L);
                 chunks.updateById(chunk);
                 assertThat(conversationRequest(admin, "GET", route, null).toString()).contains("引用已失效");
@@ -311,7 +356,8 @@ class ModulesIntegrationTest {
                 assertThat(empty).contains("event:retrieval", "资料不足", "event:done").doesNotContain("event:citation");
                 assertThat(MODEL.received()).hasSize(1);
                 context.getBean(KnowledgeBaseMapper.class).deleteById(base.getId());
-                assertThat(chatWith(admin, query)).contains("event:error", "知识库检索失败")
+                assertThat(chatWith(admin, "question=reservation&knowledgeBaseId=" + base.getId()))
+                        .contains("event:error", "知识库检索失败")
                         .doesNotContain("资料不足", "event:done");
                 assertThat(MODEL.received()).hasSize(1);
             } finally {

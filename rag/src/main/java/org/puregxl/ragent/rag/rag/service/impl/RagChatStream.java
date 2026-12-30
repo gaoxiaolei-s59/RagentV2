@@ -10,6 +10,7 @@ import org.puregxl.ragent.rag.conversation.model.ConversationKey;
 import org.puregxl.ragent.rag.rag.core.memory.MemoryService;
 import org.puregxl.ragent.rag.rag.pipeline.RagChatPipeline;
 import org.puregxl.ragent.rag.rag.pipeline.RagStreamCallback;
+import org.puregxl.ragent.rag.rag.pipeline.RetrievalStats;
 import org.puregxl.ragent.rag.rag.task.ChatTask;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
@@ -71,14 +72,16 @@ final class RagChatStream implements RagStreamCallback {
     }
 
     @Override
-    public synchronized void onRetrieval(int hitCount, long elapsedMs, List<ChatCitation> sources) {
+    public synchronized void onRetrieval(RetrievalStats stats, List<ChatCitation> sources) {
         if (task.isFinished()) {
             return;
         }
         references = new CitationFilter(sources);
         sender.sendEvent("retrieval", Map.of("knowledgeBaseId", knowledgeBaseId.toString(),
-                "mode", "HYBRID", "hitCount", hitCount, "selected", sources.size(), "elapsedMs", elapsedMs));
-        log.info("知识库检索 traceId={} hits={} selected={} elapsedMs={}", traceId, hitCount, sources.size(), elapsedMs);
+                "mode", "HYBRID", "hitCount", stats.getHitCount(), "selected", sources.size(),
+                "elapsedMs", stats.elapsedMs(), "rewritten", stats.isRewritten(), "rewriteMs", stats.getRewriteMs(),
+                "recallMs", stats.getRecallMs(), "rerankMs", stats.getRerankMs(), "relevantCount", stats.getRelevantCount()));
+        log.info("知识库检索 traceId={} stats={} selected={}", traceId, stats, sources.size());
     }
 
     @Override

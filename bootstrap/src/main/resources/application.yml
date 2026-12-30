@@ -16,6 +16,12 @@ rag:
     candidate-limit: 20
     # RRF 平滑常数，名次从 1 开始。
     rrf-k: 60
+    # 只影响知识库问答。独立试检索保留原始分数和排序。
+    rewrite-enabled: true
+    rerank-candidates: 15
+    rerank-top-n: 5
+    # Qwen3 精排分数的初始阈值，需结合业务评测集调整。
+    min-relevance: 0.5
   memory:
     short-term:
       max-rounds: 6
@@ -33,6 +39,7 @@ ai:
       endpoints:
         chat: /v1/chat/completions
         embedding: /v1/embeddings
+        rerank: /v1/rerank
     ollama:
       url: ${OLLAMA_BASE_URL:http://localhost:11434}
       endpoints:
@@ -68,10 +75,12 @@ ai:
         model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
         priority: 20
   rerank:
-    default-model: passthrough
+    default-model: qwen3-reranker-8b
     candidates:
-      - id: passthrough
-        provider: noop
+      - id: qwen3-reranker-8b
+        provider: siliconflow
+        model: Qwen/Qwen3-Reranker-8B
+        priority: 10
 
 # Sa-Token 登录凭证在后端重启后失效，重新登录即可读取 PostgreSQL 中的会话。
 sa-token:

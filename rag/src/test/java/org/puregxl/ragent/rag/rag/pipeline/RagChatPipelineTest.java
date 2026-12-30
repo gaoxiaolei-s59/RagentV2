@@ -62,18 +62,44 @@ class RagChatPipelineTest {
         AtomicBoolean cancelled = new AtomicBoolean();
         when(stream.isFinished()).thenAnswer(call -> cancelled.get());
         when(memory.load(key, 2L)).thenReturn(List.of());
+        EvidenceReranker reranker = mock(EvidenceReranker.class);
+        when(reranker.candidateLimit()).thenReturn(15);
         when(retrieval.retrieve(any())).thenAnswer(call -> {
             RetrievalRequest request = call.getArgument(0);
             assertEquals("alice", request.getUserId());
             assertEquals(List.of(27L), request.getKnowledgeBaseIds());
             assertEquals(RetrievalMode.HYBRID, request.getMode());
+            assertEquals(15, request.getTopK());
             cancelled.set(true);
             return new RetrievalResult("问题", List.of(hit("7", "正文")), 5L);
         });
         RagChatPipeline pipeline = new RagChatPipeline(llm, memory, retrieval,
-                new RagPromptBuilder(String::length, 560, 100));
+                new RagPromptBuilder(String::length, 560, 100), new QueryRewriter(llm, true), reranker);
         assertThrows(CancellationException.class, () -> pipeline.execute(key, 2, "问题", false, 27L, stream));
-        verify(stream, never()).onRetrieval(anyInt(), anyLong(), anyList());
+        verify(stream, never()).onRetrieval(any(), anyList());
+        verify(reranker, never()).rank(anyLong(), anyString(), anyList());
+        verifyNoInteractions(llm);
+    }
+
+    @Test
+    void cancellationDuringRerankDoesNotStartGeneration() {
+        LLMService llm = mock(LLMService.class);
+        MemoryService memory = mock(MemoryService.class);
+        RetrievalService retrieval = mock(RetrievalService.class);
+        EvidenceReranker reranker = mock(EvidenceReranker.class);
+        RagStreamCallback stream = mock(RagStreamCallback.class);
+        ConversationKey key = new ConversationKey("alice", "conversation");
+        List<KnowledgeHit> hits = List.of(hit("7", "正文"));
+        when(memory.load(key, 1L)).thenReturn(List.of());
+        when(retrieval.retrieve(any())).thenReturn(new RetrievalResult("问题", hits, 3L));
+        when(reranker.rank(27L, "问题", hits)).thenAnswer(call -> {
+            when(stream.isFinished()).thenReturn(true);
+            return hits;
+        });
+        RagChatPipeline pipeline = new RagChatPipeline(llm, memory, retrieval,
+                new RagPromptBuilder(String::length, 560, 100), new QueryRewriter(llm, true), reranker);
+        assertThrows(CancellationException.class, () -> pipeline.execute(key, 1, "问题", false, 27L, stream));
+        verify(stream, never()).onRetrieval(any(), anyList());
         verifyNoInteractions(llm);
     }
 

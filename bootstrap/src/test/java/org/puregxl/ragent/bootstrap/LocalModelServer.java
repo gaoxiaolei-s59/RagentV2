@@ -16,7 +16,7 @@ import java.util.concurrent.Executors;
 
 /**
  * 仅绑定本机随机端口的模型模拟服务，不访问外网。
- * 模拟 OpenAI 聊天/Embedding、百炼 Rerank 和 SSE 协议，并保存收到的请求供断言。
+ * 模拟 OpenAI 聊天/Embedding、硅基流动与百炼 Rerank 和 SSE 协议，并保存收到的请求供断言。
  */
 final class LocalModelServer implements AutoCloseable {
     record Received(String path, JsonObject body, String authorization) {}
@@ -81,6 +81,15 @@ final class LocalModelServer implements AutoCloseable {
                 JsonObject response = new JsonObject();
                 response.add("data", data);
                 send(exchange, 200, "application/json", response.toString());
+            } else if (path.equals("/v1/rerank")) {
+                String query = body.get("query").getAsString();
+                String result = switch (query) {
+                    case "unrelated" -> "{\"index\":0,\"relevance_score\":0.03}";
+                    case "broken" -> "{\"index\":3,\"relevance_score\":0.99}";
+                    case "问题" -> "{\"index\":1,\"relevance_score\":0.99}";
+                    default -> "{\"index\":0,\"relevance_score\":0.89}";
+                };
+                send(exchange, 200, "application/json", "{\"results\":[" + result + "]}");
             } else if (path.equals("/rerank")) {
                 send(exchange, 200, "application/json", """
                     {"output":{"results":[{"index":1,"relevance_score":0.99}]}}
@@ -122,7 +131,9 @@ final class LocalModelServer implements AutoCloseable {
         } else {
             JsonObject message = new JsonObject();
             message.addProperty("role", "assistant");
-            if (messages.size() == 2 && messages.get(0).getAsJsonObject().get("content").getAsString()
+            if (messages.get(0).getAsJsonObject().get("content").getAsString().contains("检索问题重写")) {
+                message.addProperty("content", "{\"query\":\"reservation capacity\"}");
+            } else if (messages.size() == 2 && messages.get(0).getAsJsonObject().get("content").getAsString()
                     .contains("增量压缩")) {
                 JsonObject input = JsonParser.parseString(prompt).getAsJsonObject();
                 message.addProperty("content", input.get("previous").getAsString().isEmpty() ? "首轮摘要" : "合并摘要");
