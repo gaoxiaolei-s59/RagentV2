@@ -130,6 +130,12 @@ public class InfraConfiguration {
     }
 
     @Bean
+    @ConditionalOnMissingBean(value = SiliconFlowRerankClient.class, name = "siliconFlowRerankClient")
+    public SiliconFlowRerankClient siliconFlowRerankClient(@Qualifier("syncHttpClient") OkHttpClient sync) {
+        return new SiliconFlowRerankClient(sync);
+    }
+
+    @Bean
     @ConditionalOnMissingBean(value = NoopRerankClient.class, name = "noopRerankClient")
     public NoopRerankClient noopRerankClient() {
         return new NoopRerankClient();

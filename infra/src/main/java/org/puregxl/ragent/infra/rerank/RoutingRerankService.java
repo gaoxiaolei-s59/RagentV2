@@ -43,7 +43,7 @@ public class RoutingRerankService implements RerankService {
         this.selector = selector;
         this.executor = executor;
         this.clientsByProvider = ProviderClientRegistry.index(clients, RerankClient::provider,
-                BaiLianRerankClient.class, NoopRerankClient.class);
+                BaiLianRerankClient.class, SiliconFlowRerankClient.class, NoopRerankClient.class);
     }
 
     @Override
