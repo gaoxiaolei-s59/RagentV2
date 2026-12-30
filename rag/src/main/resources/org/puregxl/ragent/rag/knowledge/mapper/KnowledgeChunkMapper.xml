@@ -89,12 +89,22 @@
         LIMIT #{topK}
     </select>
 
-    <select id="selectVisibleIds" resultType="java.lang.Long">
+    <sql id="publishedIds">
         SELECT c.id
-        <include refid="visibleChunks"/>
+        <include refid="publishedChunks"/>
+          AND c.knowledge_base_id = #{knowledgeBaseId}
           AND c.id IN
           <foreach collection="ids" item="id" open="(" separator="," close=")">
               #{id}
           </foreach>
+    </sql>
+
+    <select id="selectPublishedIds" resultType="java.lang.Long">
+        <include refid="publishedIds"/>
+    </select>
+
+    <select id="selectVisibleIds" resultType="java.lang.Long">
+        <include refid="publishedIds"/>
+          AND b.embedding_model_id = #{modelId}
     </select>
 </mapper>

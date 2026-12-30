@@ -27,6 +27,9 @@ public interface KnowledgeChunkMapper extends BaseMapper<KnowledgeChunk> {
     KnowledgeHit findCitation(@Param("ownerId") String ownerId, @Param("conversationId") String conversationId,
                               @Param("taskId") String taskId, @Param("ref") int ref);
 
+    /** 远程精排完成后复查候选的当前发布状态。 */
+    List<Long> selectPublishedIds(@Param("knowledgeBaseId") Long knowledgeBaseId, @Param("ids") List<Long> ids);
+
     /** 两路查询可能跨越一次重新发布，融合后核对候选是否仍然可见。 */
     List<Long> selectVisibleIds(@Param("knowledgeBaseId") Long knowledgeBaseId,
                                 @Param("modelId") String modelId,
