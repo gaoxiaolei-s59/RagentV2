@@ -84,6 +84,11 @@ flowchart TD
 ```yaml
 ai:
   providers:
+    siliconflow:
+      url: https://api.siliconflow.cn
+      api-key: ${SILICONFLOW_API_KEY:}
+      endpoints:
+        rerank: /v1/rerank
     ollama:
       url: ${OLLAMA_BASE_URL:http://localhost:11434}
       endpoints:
@@ -104,10 +109,11 @@ ai:
         provider: ollama
         model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
   rerank:
-    default-model: passthrough
+    default-model: qwen3-reranker-8b
     candidates:
-      - id: passthrough
-        provider: noop
+      - id: qwen3-reranker-8b
+        provider: siliconflow
+        model: Qwen/Qwen3-Reranker-8B
   selection:
     failure-threshold: 2
     open-duration-ms: 30000

@@ -86,7 +86,7 @@ id=$("${client[@]}" -X POST "$base/conversations" -H 'Content-Type: application/
 | 事件 | data 示例 | 客户端处理 |
 | --- | --- | --- |
 | `meta` | `{"conversationId":"conv-1","taskId":"task-2","traceId":"trace-2"}` | 保存三个 ID。会话 ID 用于追问，任务 ID 用于停止，追踪 ID 用于排查 |
-| `retrieval` | `{"knowledgeBaseId":"42","mode":"HYBRID","hitCount":5,"selected":3,"elapsedMs":86}` | 仅选库后返回，展示检索耗时和入选数量 |
+| `retrieval` | `{"knowledgeBaseId":"42","mode":"HYBRID","rewritten":true,"hitCount":15,"relevantCount":4,"selected":3,"rewriteMs":200,"recallMs":86,"rerankMs":110,"elapsedMs":396}` | 仅选库后返回，展示检索耗时和入选数量 |
 | `citation` | `{"ref":1,"documentName":"预约指南","chunkId":"901"}`（节选） | 按轮次登记来源，回答保存后用编号打开原文 |
 | `thinking` | `{"delta":"分析中"}` | 可选的思考增量，仅本次展示 |
 | `content` | `{"delta":"299 元"}` | 按到达顺序拼接正文 |

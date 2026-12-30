@@ -144,4 +144,4 @@ mvn -pl bootstrap -am test -Dtest=DefaultRetrievalServiceTest,RrfFusionServiceTe
 | 禁用某个文档，或请求越权知识库 | 返回内容、传给模型的上下文和引用里都没有相关切片 |
 | 用户在向量化时停止 | 丢弃迟到结果，不再启动生成，仅结束当前轮次一次 |
 
-使用现有 [RerankService](../../infra/src/main/java/org/puregxl/ragent/infra/rerank/RerankService.java) 时，通过切片 ID 将排序结果映射回 `KnowledgeHit`，保留原始来源和向量得分。当前 [模型配置](../../bootstrap/src/main/resources/application.yml) 的 `passthrough` 只按原顺序截取，评估重排前需要接入真实模型。
+使用现有 [RerankService](../../infra/src/main/java/org/puregxl/ragent/infra/rerank/RerankService.java) 时，通过切片 ID 将排序结果映射回 `KnowledgeHit`，保留原始来源和向量得分。知识库问答使用硅基流动 `Qwen/Qwen3-Reranker-8B` 对 RRF 返回的候选打分，默认保留分数不低于 0.5 的前 5 条。详见[追问、精排与拒答](chat.md#追问精排与拒答)。

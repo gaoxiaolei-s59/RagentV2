@@ -42,7 +42,7 @@ java -jar bootstrap/target/bootstrap-1.0-SNAPSHOT.jar
 - `OLLAMA_BASE_URL`：默认 `http://localhost:11434`。
 - `OLLAMA_CHAT_MODEL`：本地兜底模型默认 `qwen3:8b`，需要自己在模型服务准备。
 - `OLLAMA_EMBEDDING_MODEL`：默认 `nomic-embed-text`，需要自己在模型服务准备。
-- 默认重排使用 `noop`，保持原始顺序并按 topN 截取。
+- 默认重排使用硅基流动 `Qwen/Qwen3-Reranker-8B`，复用 `SILICONFLOW_API_KEY`，请求 `/v1/rerank`。详见[重写、精排与拒答](../docs/rag/chat.md)。
 
 ## 接口
 
@@ -75,7 +75,7 @@ mvn -pl bootstrap -am test
 
 模型集成测试位于 bootstrap，使用正式 `BootstrapApplication` 和 rag 的正式 Controller。模型端通过绑定 127.0.0.1 随机端口的 `LocalModelServer` 模拟，无需真实模型密钥。
 
-覆盖：消费者自动装配、同步聊天、HTTP 500 后切换、单条/批量向量化、百炼重排及 docId 保留、SSE 回调、Token 估算、参数校验、业务异常、全部候选失败。
+覆盖：消费者自动装配、同步聊天、HTTP 500 后切换、单条/批量向量化、硅基流动与百炼重排及 docId 保留、SSE 回调、Token 估算、参数校验、业务异常、全部候选失败。
 
 用于业务异常测试的 `/api/rag/business-error` 仅由测试配置导入，不包含在正式 JAR 中。应用集成测试、模拟模型服务及测试配置位于 `bootstrap/src/test`；上传业务单测及上传 demo 位于 `rag/src/test`。
 
